@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -14,6 +15,7 @@ from mark_core.runtime import SupervisedRuntime
 from mark_core.security.control import Cancelled
 from mark_core.security.persistent import PersistentStopSupervisor
 from mark_core.security.process import ProcessFailure, ProcessSupervisor
+from tests.operator_fixture import running_operator
 
 
 @unittest.skipUnless(sys.platform == 'linux', 'Linux worker support required')
@@ -22,7 +24,8 @@ class SupervisedRuntimeTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.controller = PersistentStopSupervisor.initialize(Path(tmp.name)/'control.db')
-        self.runtime = SupervisedRuntime(self.controller)
+        path = self.enterContext(running_operator(Path(tmp.name)/'operator.sock', self.controller))
+        self.runtime = SupervisedRuntime(self.controller, operator_socket=path, operator_uid=os.geteuid())
         self.p = Principal('lab', 'tester', Audience.INTERNAL,
                            frozenset({Grant('Neko', 'general', Effort.LOW)}), laboratory=True)
         self.r = Request('lab', 'Neko', 'general', Effort.LOW)

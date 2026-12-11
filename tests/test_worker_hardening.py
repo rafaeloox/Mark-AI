@@ -12,6 +12,7 @@ from mark_core.contracts import Audience, Effort, Grant, Principal, Request
 from mark_core.runtime import SupervisedRuntime
 from mark_core.security.persistent import PersistentStopSupervisor
 from mark_core.security.process import ProcessSupervisor
+from tests.operator_fixture import running_operator
 
 
 @unittest.skipUnless(sys.platform == 'linux', 'Linux worker support required')
@@ -29,7 +30,8 @@ class WorkerHardeningTests(unittest.TestCase):
         payload = f'from pathlib import Path; Path({str(marker)!r}).touch(); raise RuntimeError("shadow")'
         (shadow/'__init__.py').write_text(payload)
         (self.root/'sitecustomize.py').write_text(payload)
-        runtime = SupervisedRuntime(self.controller)
+        path = self.enterContext(running_operator(self.root/'operator.sock', self.controller))
+        runtime = SupervisedRuntime(self.controller, operator_socket=path, operator_uid=os.geteuid())
         principal = Principal('lab', 'tester', Audience.INTERNAL,
                               frozenset({Grant('Neko','general',Effort.LOW)}), laboratory=True)
         request = Request('lab','Neko','general',Effort.LOW)

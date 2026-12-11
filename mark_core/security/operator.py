@@ -52,7 +52,7 @@ def operator_listener(path):
 
 
 def serve_one(listener, controller, *, allowed_uid):
-    """Handle exactly one bounded stop request; never accept restart commands."""
+    """Handle one bounded stop or health request; never accept restart commands."""
     _require_linux()
     allowed_uid = _uid(allowed_uid)
     with listener.accept()[0] as connection:
@@ -68,15 +68,17 @@ def serve_one(listener, controller, *, allowed_uid):
                 controller.stop_all()
             elif packet.startswith(b"TASK "):
                 controller.stop_task(_task_id(packet[5:].decode("utf-8")))
+            elif packet.startswith(b"CHECK "):
+                controller.require_running(packet[6:].decode("ascii"))
             else:
-                raise ValueError("Invalid stop request.")
+                raise ValueError("Invalid operator request.")
         except (OSError, ValueError, Cancelled):
             try:
                 connection.sendall(b"REJECTED")
             except OSError:
                 pass
             return False
-        # Commit has already happened. Lost acknowledgement does not undo stop.
+        # Stop has committed, or health was observed. A lost ACK does not undo stop.
         try:
             connection.sendall(b"OK")
         except OSError:
@@ -84,20 +86,34 @@ def serve_one(listener, controller, *, allowed_uid):
         return True
 
 
-def request_stop(path, *, server_uid, task_id=None):
-    """Require the expected server UID and an explicit committed-stop ACK."""
+def _exchange(path, *, server_uid, packet, timeout):
     _require_linux()
     server_uid = _uid(server_uid)
-    packet = b"STOP" if task_id is None else b"TASK " + _task_id(task_id).encode("utf-8")
     with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as connection:
-        connection.settimeout(2.0)
+        connection.settimeout(timeout)
         connection.connect(os.fspath(path))
         if _peer_uid(connection) != server_uid:
             raise PermissionError("Unexpected operator service identity.")
         connection.sendall(packet)
         response, _, flags, _ = connection.recvmsg(32)
         if flags & socket.MSG_TRUNC or response != b"OK":
-            raise Cancelled("Stop not acknowledged; inspect controller state.")
+            raise Cancelled("Operator request not acknowledged; inspect controller state.")
+
+
+def request_stop(path, *, server_uid, task_id=None):
+    """Require the expected server UID and an explicit committed-stop ACK."""
+    packet = b"STOP" if task_id is None else b"TASK " + _task_id(task_id).encode("utf-8")
+    _exchange(path, server_uid=server_uid, packet=packet, timeout=2.0)
+
+
+def require_operator(path, *, server_uid, epoch):
+    """Fail closed when the expected operator cannot confirm controller health."""
+    if type(epoch) is not str or len(epoch) != 32 or any(c not in "0123456789abcdef" for c in epoch):
+        raise ValueError("Invalid controller identity.")
+    try:
+        _exchange(path, server_uid=server_uid, packet=b"CHECK " + epoch.encode("ascii"), timeout=0.2)
+    except OSError as exc:
+        raise Cancelled("Operator service unavailable or untrusted.") from exc
 
 
 def main():
