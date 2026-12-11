@@ -5,6 +5,7 @@ Documentação normativa por responsabilidade. [Arquitetura](../ARQUITETURA.md),
 - [Escala neural e contabilidade de parâmetros](architecture/SCALING.md)
 - [ADR 0002 — Meta neural](adr/0002-neural-scale.md)
 - [Cognição, world model e raciocínio](cognition/COGNITION.md)
+- [Intenção, esclarecimento, decisão e entrega](cognition/INTENT-DECISION.md)
 - [Pipeline e treinamento futuro](training/TRAINING.md)
 - [Currículo, internet, vídeo e biblioteca](learning/KNOWLEDGE.md)
 - [Governança de dados](data/DATA-GOVERNANCE.md)

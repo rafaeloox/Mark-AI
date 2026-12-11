@@ -19,3 +19,5 @@ Estes são papéis da equipe de desenvolvimento, não os Flowers do produto. Use
 - Para cada mudança: especificação, menor implementação verificável, testes independentes, revisão de segurança, registro de decisão e reversão.
 
 - Eficiência computacional, energética, de dados e raciocínio é requisito transversal: siga [EFFICIENCY.md](docs/architecture/EFFICIENCY.md), compare qualidade e custo, não economize removendo segurança/verificação e não invente medições de energia.
+
+- Compreender intenção, questionar dúvidas materiais e decisões não delegadas, verificar a entrega e preservar autorização independente conforme [INTENT-DECISION.md](docs/cognition/INTENT-DECISION.md).

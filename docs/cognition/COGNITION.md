@@ -4,3 +4,5 @@ Raciocínio lógico, dedutivo, indutivo, abdutivo, matemático, crítico, cient�
 World model: representações físicas, digitais, humanas, temporais, espaciais e econômicas; prever alternativas com incerteza, comparar com observações e simuladores. Nunca tratar previsão como fato. Router considera modalidade, especialidade, risco, identidade, latência, custo e orçamento herdado; não contornar acesso via delegação. Testar tarefas inéditas, contrafactuais simples, correção de premissas, calibração, abstensão e respeito a limites.
 
 Eficiência de pensamento: escolher esforço mínimo suficiente, limitar repetições e escalar verificação quando necessário, respeitando incerteza, risco e autorização conforme [EFFICIENCY.md](../architecture/EFFICIENCY.md). Limites de laboratório não equivalem à cognição treinada.
+
+Compreensão multimodal de entradas, prompts, comandos, decisões e verificação de entregas: aplicar [INTENT-DECISION.md](INTENT-DECISION.md) como contrato cognitivo canônico.
