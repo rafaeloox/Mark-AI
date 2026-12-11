@@ -56,18 +56,22 @@ class TokenResult:
     stop_reason: str
 
 
-def generate_tokens(decoder, prompt, *, max_new_tokens, config=SamplingConfig(), backend=None, token=None):
-    """Synthetic test harness; caller owns authorization and backend budget."""
-    if token is not None:
-        token.checkpoint()
-    if (not isinstance(prompt, (tuple, list)) or not 1 <= len(prompt) < decoder.config.context
+def validate_prompt(prompt, max_new_tokens, *, context):
+    if (not isinstance(prompt, (tuple, list)) or not 1 <= len(prompt) < context
             or type(max_new_tokens) is not int or not 1 <= max_new_tokens <= 64
-            or len(prompt)+max_new_tokens > decoder.config.context
+            or len(prompt)+max_new_tokens > context
             or any(type(i) is not int or not 0 <= i < ByteTokenizer.vocab_size
                    or i == ByteTokenizer.PAD for i in prompt)):
         raise ValueError("Invalid prompt or generation budget.")
     if ByteTokenizer.EOS in prompt or ByteTokenizer.BOS in prompt[1:]:
         raise ValueError("Invalid prompt framing.")
+
+
+def generate_tokens(decoder, prompt, *, max_new_tokens, config=SamplingConfig(), backend=None, token=None):
+    """Synthetic test harness; caller owns authorization and backend budget."""
+    if token is not None:
+        token.checkpoint()
+    validate_prompt(prompt, max_new_tokens, context=decoder.config.context)
     sampler = Sampler(config)
     session = IncrementalDecoder(decoder, backend=backend, token=token)
     try:
