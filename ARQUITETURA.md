@@ -1,10 +1,10 @@
 # Proposta de arquitetura do Mark-AI
 
-A primeira tarefa é resolver em português problemas matemáticos de criptografia da internet. Os [casos de desenvolvimento](avaliacao/criptografia.jsonl) incluem aritmética modular, curvas elípticas e expansão de chaves. A seleção do modelo depende do exemplo de uso da fase 1 do [plano](PLANO.md). Se a entrada principal for áudio, imagem ou uma tabela para previsão numérica, Brainiac deve rever essa hipótese.
+A primeira tarefa é resolver em inglês dos EUA problemas matemáticos de criptografia da internet. Os [casos de desenvolvimento](evaluation/cryptography.jsonl) incluem aritmética modular, curvas elípticas e expansão de chaves. A seleção do modelo depende do exemplo de uso da fase 1 do [plano](PLANO.md). Se a entrada principal for áudio, imagem ou uma tabela para previsão numérica, Brainiac deve rever essa hipótese.
 
 ## Decisões para o protótipo
 
-Para geração de texto em português, começar pelo NVIDIA Nemotron Nano 9B v2 pré-treinado em Linux com NVIDIA CUDA, PyTorch e Transformers. Avaliar o mesmo lote de exemplos com raciocínio ligado e desligado e usar Qwen2.5-7B-Instruct como referência local. Medir cada configuração separadamente, com um modelo por execução. Se a equipe dispuser de uma GPU AMD compatível, validar o caminho ROCm descrito abaixo. O GPT-4.1 mini é uma comparação opcional por API quando houver acesso, orçamento e permissão para enviar os exemplos.
+Para geração de texto em inglês dos EUA, começar pelo NVIDIA Nemotron Nano 9B v2 pré-treinado em Linux com NVIDIA CUDA, PyTorch e Transformers. Avaliar o mesmo lote de exemplos com raciocínio ligado e desligado e usar Qwen2.5-7B-Instruct como referência local. Medir cada configuração separadamente, com um modelo por execução. Se a equipe dispuser de uma GPU AMD compatível, validar o caminho ROCm descrito abaixo. O GPT-4.1 mini é uma comparação opcional por API quando houver acesso, orçamento e permissão para enviar os exemplos.
 
 A escolha para o piloto depende da avaliação da fase 2. Usar PEFT com LoRA somente se os erros observados justificarem ajuste fino. Executar os experimentos em blocos conforme o [fluxo por janela](FLUXO.md).
 
@@ -18,7 +18,7 @@ O NVIDIA Nemotron Nano 9B v2 também gera texto de forma autorregressiva e combi
 
 | Caminho | Candidato | Como experimentar |
 | --- | --- | --- |
-| Local com raciocínio configurável | NVIDIA Nemotron Nano 9B v2 | Avaliar os modos de raciocínio ligado e desligado nas mesmas tarefas em português. Pontuar a resposta final e medir tokens gerados, latência e pico de memória em cada modo. [Ficha oficial da NVIDIA](https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2) |
+| Local com raciocínio configurável | NVIDIA Nemotron Nano 9B v2 | Avaliar os modos de raciocínio ligado e desligado nas mesmas tarefas em inglês dos EUA. Pontuar a resposta final e medir tokens gerados, latência e pico de memória em cada modo. [Ficha oficial da NVIDIA](https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2) |
 | Local de referência | Qwen2.5-7B-Instruct | Usar Python, PyTorch e Hugging Face Transformers. Fixar a revisão do modelo e medir pico de memória e latência no equipamento disponível. Se usar quantização, registrar a precisão e avaliar a qualidade nessa configuração. [Ficha do modelo](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) |
 | API | GPT-4.1 mini | Usar o SDK Python da OpenAI se o modelo estiver disponível na conta, houver orçamento e os dados puderem ser enviados ao provedor. Registrar o identificador da versão usada e o consumo por chamada. [Documentação do modelo](https://platform.openai.com/docs/models/gpt-4.1-mini) |
 
@@ -32,7 +32,7 @@ Dimensionar a memória pela carga real. Com cerca de 7,6 bilhões de parâmetros
 
 ## Aplicação, avaliação e ajuste
 
-Começar com um comando Python que receba texto, monte a instrução, chame o candidato selecionado e devolva a resposta. Reaproveitar o mesmo comando para avaliar exemplos em JSONL. Usar pytest para verificar o comportamento do código e uma rubrica em português para pontuar a qualidade das respostas. Adicionar FastAPI quando a tarefa exigir acesso por outro aplicativo.
+Começar com um comando Python que receba texto, monte a instrução, chame o candidato selecionado e devolva a resposta. Reaproveitar o mesmo comando para avaliar exemplos em JSONL. Usar pytest para verificar o comportamento do código e uma rubrica em inglês dos EUA para pontuar a qualidade das respostas. Adicionar FastAPI quando a tarefa exigir acesso por outro aplicativo.
 
 Comparar os candidatos nos mesmos exemplos, com igual limite de saída e as metas da fase 2. Registrar taxa de respostas aceitas, latência e custo por tarefa aceita, incluindo o custo de computação na execução local. Priorizar execução local se os dados precisarem permanecer na máquina. Entre opções viáveis que atingirem a qualidade e a latência desejadas, escolher a de menor custo medido.
 

@@ -7,11 +7,11 @@ Atualize este arquivo no lugar ao encerrar uma etapa ou antes de pausar. Mantenh
 | Etapa | Preparar a avaliação de matemática aplicada à criptografia da internet |
 | Situação | Três casos de desenvolvimento com gabarito preparados |
 | Responsável | Charada |
-| Critério de aceite | Resposta em português com resultado exato e método de conferência coerente |
+| Critério de aceite | Resposta em inglês dos EUA com resultado exato e método de conferência coerente |
 | Concluído | Papéis da equipe e fluxo por janela documentados em [AGENTS.md](AGENTS.md) e [FLUXO.md](FLUXO.md) |
 | Planejamento | [Fases de desenvolvimento e treinamento](PLANO.md) documentadas. Fase 2 em andamento. |
 | Arquitetura | [Decisões para o protótipo](ARQUITETURA.md#decisões-para-o-protótipo) consolidadas. Primeiro teste previsto com Nemotron. Escolha para o piloto pendente de medição. |
-| Evidência | [Exemplos com resultados esperados](avaliacao/criptografia.jsonl) |
+| Evidência | [Exemplos com resultados esperados](evaluation/cryptography.jsonl) |
 | Verificação pendente | Medir a qualidade das respostas do modelo |
 | Cota disponível e renovação | Desconhecidas |
-| Próxima ação | Preparar casos inéditos separados e comparar as respostas finais usando apenas o campo entrada como prompt. |
+| Próxima ação | Preparar casos inéditos separados e comparar as respostas finais usando apenas o campo `input` como prompt. |

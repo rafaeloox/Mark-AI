@@ -1,5 +1,7 @@
 # Mark-AI · Equipe Dot Legião do Mal
 
+O lançamento é voltado aos Estados Unidos. Use inglês dos EUA no produto, no código, nos exemplos de avaliação e nos novos commits. Os guias internos em Markdown podem ser escritos em português.
+
 Ao iniciar uma sessão, leia [o estado atual](ESTADO.md) e siga [o fluxo por janela de uso](FLUXO.md). Use o pedido mais recente do usuário para definir a entrega. Se o objetivo do produto ainda estiver em aberto, peça um exemplo de tarefa que o Mark-AI deverá resolver antes de escolher a arquitetura.
 
 | Agente | Responsabilidade | O que entrega |
