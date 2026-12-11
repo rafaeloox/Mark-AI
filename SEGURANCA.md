@@ -2,7 +2,7 @@
 
 ## Escopo e estado
 
-Este documento propõe controles para a ferramenta local de matemática criptográfica e para uma futura API nos EUA. O repositório contém planejamento e três exercícios. A implementação, os testes operacionais e a decisão de lançamento estão pendentes. Registre a versão testada, a data, o ambiente e o resultado de cada controle antes de promover uma versão.
+Em 11 de dezembro de 2026, o responsável pelo projeto aprovou o plano da revisão `a99fb2e`. Este documento define os controles para a ferramenta local de matemática criptográfica e para uma futura API nos EUA. O repositório contém planejamento e três exercícios. A implementação, os testes operacionais e a decisão de lançamento estão pendentes. Registre a versão testada, a data, o ambiente e o resultado de cada controle antes de promover uma versão.
 
 ## Dados e fronteiras de confiança
 
@@ -18,7 +18,7 @@ No modo local, a aplicação recebe o enunciado, valida formato e tamanho, execu
 
 ## Perfil criptográfico
 
-| Uso | Parâmetro proposto | Como verificar |
+| Uso | Parâmetro aprovado | Como verificar |
 | --- | --- | --- |
 | Conexões de rede | TLS 1.3 para a API e para conexões entre serviços em máquinas distintas. Usar biblioteca mantida, validação de cadeia e nome do certificado, renovação automática e alerta de expiração. Suítes de referência TLS_AES_128_GCM_SHA256 e TLS_AES_256_GCM_SHA384. | Conferir protocolo negociado no ambiente de homologação. Conexões com certificado inválido ou protocolo abaixo da política devem falhar. |
 | Armazenamento | Habilitar criptografia gerenciada em volumes, objetos, snapshots e backups. Para objetos que precisem de cifra na aplicação, usar AES-256-GCM por biblioteca de alto nível, nonce de 96 bits único por chave e tag de 128 bits. Delegar a geração de chaves e o controle de nonces ao mecanismo de criptografia gerenciada quando disponível. | Inventariar recursos, recuperar backup de teste e verificar que conteúdo ou tag alterados são rejeitados antes de liberar texto claro. |
