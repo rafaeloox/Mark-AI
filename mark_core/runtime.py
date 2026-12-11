@@ -8,6 +8,7 @@ from .contracts import Audience, Effort, Principal, Request, authorize
 from .security.control import StopSupervisor
 from .neural.decoder import SyntheticDecoder
 from .neural.incremental import IncrementalDecoder
+from .neural.sampling import SamplingConfig, generate_tokens
 
 # Temporary CPU-lab caps, not semantic reasoning quality or production quotas.
 LIMITS = MappingProxyType({Effort.LOW: (32, 100_000), Effort.MEDIUM: (48, 1_000_000),
@@ -35,12 +36,7 @@ class DevelopmentRuntime:
 
     def inspect_profile(self, principal: Principal, request: Request, ids, *, task_id: str,
                         last_only: bool = False, incremental: bool = False):
-        decision = authorize(principal, request)
-        if not decision.allowed:
-            raise PermissionError(decision.reason)
-        if (principal.audience is not Audience.INTERNAL or principal.laboratory is not True
-                or request.model != "Neko" or request.capability != "general"):
-            raise PermissionError("Synthetic decoder is restricted to the internal laboratory.")
+        self._authorize(principal, request)
         token = self._supervisor.admit(task_id)
         try:
             token.checkpoint()
@@ -69,5 +65,30 @@ class DevelopmentRuntime:
             values = sum(map(len, result))
             token.checkpoint()
             return Inspection(result, backend.stats(), elapsed, len(ids), values, values*8)
+        finally:
+            self._supervisor.stop_task(task_id)
+
+    @staticmethod
+    def _authorize(principal, request):
+        decision = authorize(principal, request)
+        if not decision.allowed:
+            raise PermissionError(decision.reason)
+        if (principal.audience is not Audience.INTERNAL or principal.laboratory is not True
+                or request.model != "Neko" or request.capability != "general"):
+            raise PermissionError("Synthetic decoder is restricted to the internal laboratory.")
+
+    def sample_tokens(self, principal, request, ids, *, task_id, max_new_tokens, config=SamplingConfig()):
+        self._authorize(principal, request)
+        token = self._supervisor.admit(task_id)
+        try:
+            token.checkpoint()
+            max_tokens, max_work = LIMITS[request.effort]
+            if (not isinstance(ids, (list, tuple)) or type(max_new_tokens) is not int
+                    or max_new_tokens < 1):
+                raise ValueError("Invalid generation request.")
+            if len(ids)+max_new_tokens > max_tokens:
+                raise BudgetExceeded("Combined token budget exceeded.")
+            return generate_tokens(self._decoder, ids, max_new_tokens=max_new_tokens,
+                                   config=config, backend=CPUBackend(max_work), token=token)
         finally:
             self._supervisor.stop_task(task_id)
