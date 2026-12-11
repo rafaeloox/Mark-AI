@@ -2,6 +2,8 @@
 import os
 import selectors
 import subprocess
+import tempfile
+from contextlib import nullcontext
 from time import monotonic
 
 from .persistent import PersistentStopSupervisor
@@ -34,22 +36,28 @@ class ProcessSupervisor:
         self._timeout = timeout
         self._max_bytes = max_bytes
 
-    def run(self, task_id, *, verify, parent=None):
+    def run(self, task_id, *, verify, parent=None, input_data=None):
         if not callable(verify):
             raise ValueError("Trusted result verifier required.")
+        if input_data is not None and (type(input_data) is not bytes or len(input_data) > 4096):
+            raise ValueError("Invalid bounded worker input.")
         token = self._controller.admit(task_id, parent=parent)
         completed = False
         try:
             token.checkpoint()
             deadline = monotonic() + self._timeout
-            with subprocess.Popen(self._argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                                  stderr=subprocess.DEVNULL, close_fds=True) as child:
-                try:
-                    output = self._collect(child, token, deadline)
-                finally:
-                    if child.poll() is None:
-                        child.kill()
-                    child.wait()
+            with (tempfile.TemporaryFile() if input_data is not None else nullcontext()) as source:
+                if source is not None:
+                    source.write(input_data)
+                    source.seek(0)
+                with subprocess.Popen(self._argv, stdin=source if source is not None else subprocess.DEVNULL,
+                                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, close_fds=True) as child:
+                    try:
+                        output = self._collect(child, token, deadline)
+                    finally:
+                        if child.poll() is None:
+                            child.kill()
+                        child.wait()
             token.checkpoint()
             if verify(output) is not True:
                 raise ProcessFailure("Result rejected.")

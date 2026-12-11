@@ -1,6 +1,8 @@
 """Trusted, in-process laboratory harness; not a public inference API."""
 from dataclasses import dataclass
 import math
+import json
+import sys
 from time import perf_counter_ns
 from types import MappingProxyType
 
@@ -8,9 +10,12 @@ from .cognition.intent import Evidence, Gate, Intent, assess, assess_delivery
 from .compute.backend import CPUBackend, BudgetExceeded, WorkStats
 from .contracts import Audience, Effort, Principal, Request, authorize
 from .security.control import StopSupervisor
-from .neural.decoder import SyntheticDecoder
+from .neural.decoder import DecoderConfig, SyntheticDecoder
 from .neural.incremental import IncrementalDecoder
-from .neural.sampling import SamplingConfig, generate_tokens
+from .neural.sampling import SamplingConfig, TokenResult, generate_tokens, validate_prompt
+from .neural.worker import decode_object
+from .security.persistent import PersistentStopSupervisor
+from .security.process import ProcessSupervisor
 from .neural.tokenizer import ByteTokenizer
 
 # Temporary CPU-lab caps, not semantic reasoning quality or production quotas.
@@ -122,3 +127,59 @@ class DevelopmentRuntime:
                   "finite": Evidence.PASS if finite else Evidence.FAIL}
         gate = assess_delivery(("shape", "finite"), checks)
         return VerifiedInspection(gate, result if gate is Gate.DELIVER else None)
+
+
+@dataclass(frozen=True)
+class VerifiedTokens:
+    gate: Gate
+    result: TokenResult | None = None
+
+
+class SupervisedRuntime:
+    """Trusted synthetic sampling entry point; no caller-selected executable."""
+    def __init__(self, controller: PersistentStopSupervisor):
+        self._runner = ProcessSupervisor(controller, (sys.executable, "-m", "mark_core.neural.worker"),
+                                         timeout=5.0, max_bytes=4096)
+
+    def sample_verified(self, principal, request, ids, *, task_id, intent: Intent,
+                        max_new_tokens, config=SamplingConfig()):
+        DevelopmentRuntime._authorize(principal, request)
+        gate = assess(intent)
+        if gate is not Gate.READY:
+            return VerifiedTokens(gate)
+        if not isinstance(ids, (list, tuple)) or not 1 <= len(ids) <= 32:
+            raise ValueError("Invalid bounded prompt.")
+        ids = tuple(ids)
+        if not isinstance(config, SamplingConfig):
+            raise ValueError("Invalid sampling configuration.")
+        max_tokens, work = LIMITS[request.effort]
+        validate_prompt(ids, max_new_tokens, context=DecoderConfig().context)
+        if len(ids)+max_new_tokens > max_tokens:
+            raise BudgetExceeded("Combined token budget exceeded.")
+        payload = json.dumps({"version": 1, "ids": ids, "max_new_tokens": max_new_tokens,
+                              "temperature": config.temperature, "top_k": config.top_k,
+                              "seed": config.seed, "work": work}, separators=(",", ":")).encode()
+        result = None
+
+        def verify(raw):
+            nonlocal result
+            try:
+                obj = decode_object(raw, ("version", "token_ids", "stop_reason"))
+            except (ValueError, RecursionError):
+                return False
+            values, reason = obj["token_ids"], obj["stop_reason"]
+            valid = (type(obj["version"]) is int and obj["version"] == 1
+                     and type(values) is list and 1 <= len(values) <= max_new_tokens
+                     and all(type(i) is int and (0 <= i < 256 or i == ByteTokenizer.EOS) for i in values)
+                     and ByteTokenizer.EOS not in values[:-1]
+                     and ((reason == "eos" and values[-1] == ByteTokenizer.EOS)
+                          or (reason == "limit" and len(values) == max_new_tokens
+                              and values[-1] != ByteTokenizer.EOS)))
+            gate = assess_delivery(("token_sequence",), {"token_sequence": Evidence.PASS if valid else Evidence.FAIL})
+            if gate is Gate.DELIVER:
+                result = TokenResult(tuple(values), reason)
+                return True
+            return False
+
+        self._runner.run(task_id, verify=verify, input_data=payload)
+        return VerifiedTokens(Gate.DELIVER, result)
