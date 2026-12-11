@@ -1,7 +1,6 @@
-"""Offline math tools and a loopback-only model evaluation client for Mark-AI."""
+"""Offline math tools and historical media fixtures for Mark-AI."""
 import argparse
 import hashlib
-import http.client
 import json
 import math
 from pathlib import Path
@@ -47,42 +46,8 @@ def hkdf_blocks(algorithm, length):
 
 
 def ask(port, model, question, mode, *, benchmark=False):
-    if not question.strip() or len(question.encode()) > 8192:
-        raise ValueError("Enter a question between 1 and 8192 bytes.")
-    instructions = ("Answer in US English. Give only the final result. For modular powers, "
-                    "give the decimal integer. For point doubling, use 'Slope = S. 2P = (X, Y).'. "
-                    "For HKDF, use 'N blocks, including B bytes from the final block.'")
-    if not benchmark:
-        instructions = ("Answer the math question in US English. Give the result and a concise "
-                        "method the user can use to check it.")
-    if mode != "default":
-        instructions += " " + {"on": "/think", "off": "/no_think"}[mode]
-    payload = {"model": model, "messages": [{"role": "system", "content": instructions},
-                                            {"role": "user", "content": question}],
-               "max_tokens": 2048, "stream": False}
-    connection = http.client.HTTPConnection("127.0.0.1", port, timeout=120)
-    try:
-        connection.request("POST", "/v1/chat/completions", json.dumps(payload),
-                           {"Content-Type": "application/json"})
-        response = connection.getresponse()
-        if response.status != 200:
-            raise ValueError(f"Local inference server returned HTTP {response.status}.")
-        body = response.read(131073)
-        if len(body) > 131072:
-            raise ValueError("Model response exceeds 128 KiB.")
-        try:
-            choice = json.loads(body)["choices"][0]
-            answer = choice["message"]["content"]
-            if not isinstance(answer, str) or choice.get("finish_reason") != "stop":
-                raise ValueError("Incomplete model response.")
-            final = answer.rsplit("</think>", 1)[-1].strip()
-            if not final or "<think>" in final:
-                raise ValueError("Model did not provide a final answer.")
-            return final
-        except (KeyError, IndexError, TypeError, UnicodeError, json.JSONDecodeError) as exc:
-            raise ValueError("Invalid local inference response.") from exc
-    finally:
-        connection.close()
+    """Keep the historical interface for mocked regression tests only."""
+    raise ValueError("Legacy external inference is disabled. Mark-AI requires its own weights.")
 
 
 def score(case, port, model, mode):
@@ -140,19 +105,19 @@ def main():
     math_commands(commands)
     isaac = commands.add_parser("isaac", help="Run Isaac's exact math tools.")
     math_commands(isaac.add_subparsers(dest="math_operation", required=True))
-    media = commands.add_parser("generate", help="Generate a local media sample.")
+    media = commands.add_parser("generate", help="Generate a historical procedural media fixture (not a Cats Model).")
     media.add_argument("name", type=str.lower, choices=sorted(FORMATS))
     media.add_argument("output")
     media.add_argument("--seed", type=int, default=0)
-    bench = commands.add_parser("evaluate", help="Score a local model on exact output format.")
-    chat = commands.add_parser("ask", help="Ask a local model a math question.")
+    bench = commands.add_parser("evaluate", help="Disabled historical inference command.")
+    chat = commands.add_parser("ask", help="Disabled historical inference command.")
     chat.add_argument("question")
     for command in (chat, bench):
         command.add_argument("--model", required=True)
         command.add_argument("--port", type=int, default=8000)
         command.add_argument("--mode", choices=("default", "on", "off"), default="default")
     bench.add_argument("--suite", choices=("cryptography.jsonl", "heldout.jsonl"), default="cryptography.jsonl")
-    paired = commands.add_parser("compare", help="Compare two local model configurations on development cases.")
+    paired = commands.add_parser("compare", help="Disabled historical inference command.")
     for role in ("baseline", "candidate"):
         paired.add_argument(f"--{role}", required=True, metavar="MODEL")
         paired.add_argument(f"--{role}-port", type=int, default=8000)
@@ -165,19 +130,8 @@ def main():
             return 0
         if args.operation == "isaac":
             args.operation = args.math_operation
-        if args.operation == "compare":
-            if not all(1 <= port <= 65535 for port in (args.baseline_port, args.candidate_port)):
-                raise ValueError("Invalid port.")
-            return compare(args)
-        if args.operation in ("ask", "evaluate"):
-            if not 1 <= args.port <= 65535:
-                raise ValueError("Invalid port.")
-            if args.operation == "evaluate":
-                return evaluate(args)
-            answer = ask(args.port, args.model, args.question, args.mode)
-            print("Model answer (unverified):")
-            print("".join(c for c in answer if c.isprintable() or c == "\n"))
-            return 0
+        if args.operation in ("compare", "ask", "evaluate"):
+            raise ValueError("Legacy external inference is disabled. Mark-AI requires its own weights.")
         if args.operation == "modexp":
             result = modexp(args.base, args.exponent, args.modulus)
         elif args.operation == "double":
@@ -186,7 +140,7 @@ def main():
             result = hkdf_blocks(args.algorithm, args.length)
         print(result)
         return 0
-    except (ValueError, OSError, subprocess.SubprocessError, http.client.HTTPException) as exc:
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
         parser.exit(2, f"Error: {exc}\n")
 
 
