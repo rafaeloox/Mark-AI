@@ -3,10 +3,10 @@ from dataclasses import dataclass
 from time import perf_counter_ns
 from types import MappingProxyType
 
-from .backend import CPUBackend, BudgetExceeded, WorkStats
+from .compute.backend import CPUBackend, BudgetExceeded, WorkStats
 from .contracts import Audience, Effort, Principal, Request, authorize
-from .control import StopSupervisor
-from .decoder import SyntheticDecoder
+from .security.control import StopSupervisor
+from .neural.decoder import SyntheticDecoder
 
 # Temporary CPU-lab caps, not semantic reasoning quality or production quotas.
 LIMITS = MappingProxyType({Effort.LOW: (32, 100_000), Effort.MEDIUM: (48, 1_000_000),

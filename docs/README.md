@@ -16,6 +16,7 @@ Documentação normativa por responsabilidade. [Arquitetura](../ARQUITETURA.md),
 - [Comunicação entre IAs](interoperability/INTEROPERABILITY.md)
 - [Hardware e portabilidade](compute/COMPUTE.md)
 - [Stack tecnológica](engineering/STACK.md)
+- [Organização de código e dependências](engineering/CODE-ORGANIZATION.md)
 - [Criptografia e segurança defensiva](cybersecurity/CRYPTOGRAPHY.md)
 - [Parada independente](safety/SWITCH-OFF.md)
 - [Método científico](science/SCIENTIFIC-METHOD.md)

@@ -2,7 +2,7 @@
 import argparse
 import json
 from .contracts import MODELS
-from .tokenizer import ByteTokenizer
+from .neural.tokenizer import ByteTokenizer
 
 
 def main():

@@ -2,8 +2,8 @@
 import random
 from dataclasses import dataclass
 
-from .backend import CPUBackend, TensorBackend, linear, rms_norm, rotary, residual, silu
-from .control import CancellationToken
+from ..compute.backend import CPUBackend, TensorBackend, linear, rms_norm, rotary, residual, silu
+from ..security.control import CancellationToken
 from .tokenizer import ByteTokenizer
 
 

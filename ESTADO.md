@@ -7,12 +7,11 @@
 | Cronograma | Desenvolvimento agora; treinamento previsto fim/2027; lançamento pretendido 2030 |
 | Meta neural | 600 trilhões de pesos únicos treinados; objetivo expandido 1,8 quadrilhão; [ADR 0002](docs/adr/0002-neural-scale.md). Viabilidade física em escala não demonstrada. |
 | Infraestrutura | CPU-first; investimento de escala adiado até capacidade financeira |
-| Base anterior | Catálogo, permissões, tokenizer, decoder causal sintético de 2.736 parâmetros, manifestos de escala e integridade; inferência externa desativada |
-| Revisão anterior | Backend tensorial de referência, orçamento de trabalho por esforço, profiling, oráculo independente de um token, projeção final seletiva e requisitos de eficiência/qualidade. [Escopo](docs/architecture/EFFICIENCY.md) |
-| Trabalho desta revisão | Diretriz de compreensão, esclarecimento, decisões e entrega; contrato determinístico de intenção/evidência com negação de estados inválidos. [Escopo](docs/cognition/INTENT-DECISION.md) |
-| Verificação | Python 3.13.5 CPU: python -m unittest discover -v; 47 testes aprovados, zero falhas/skips, 5.167 s. Seis novos testes; os 41 anteriores preservados. |
-| Limitações | Sem interpretação semântica treinada, classificação de risco, autorização autenticada ou integração dos gates no runtime; zero pesos treinados; backend CPU não acelerado, métricas proxy, sem medição de energia/heap, KV cache, geração ou checkpoint loader; supervisor ainda cooperativo em processo confiável. |
-| Próxima ação | KV cache e inferência incremental com paridade independente multi-token, amostragem limitada e checkpoint sintético; supervisor independente persistente e integração dos gates de intenção antes de serviço. |
+| Base anterior | Catálogo, permissões, tokenizer, decoder causal sintético de 2.736 parâmetros, manifestos de escala, backend tensorial, orçamento computacional, contratos de intenção e evidência; inferência externa desativada |
+| Trabalho desta revisão | Reorganização por domínio, testes em pacote próprio, isolamento de experimentos, extração da matemática exata, compatibilidade de comandos históricos, regras de dependência e .gitignore. [Especificação](docs/engineering/CODE-ORGANIZATION.md) |
+| Verificação | Python 3.13.5 CPU: antes da mudança 47 testes passaram (4.501 s); após a reorganização e três novos testes de arquitetura, 50 passaram (5.323 s), sem falhas/skips. Compileall, CLI models/tokenize e Isaac modexp também passaram. |
+| Limitações | Zero pesos treinados; sem interpretação semântica treinada, aprovação autenticada, KV cache, geração, checkpoint loader, aceleração GPU ou medição de energia/heap; supervisor cooperativo. Guard de imports estáticos, não uma fronteira de segurança. |
+| Próxima ação | KV cache e inferência incremental em neural/ e compute/ com paridade independente multi-token; amostragem limitada, checkpoint sintético em storage/ e supervisor independente persistente; integrar intenção antes de serviço. |
 | Bloqueios futuros | Orçamento, hardware, corpus autorizado, métricas quantitativas de inteligência, medição de energia, isolamento de produção e certificações não definidos |
 | Responsável da etapa | Senhor Frio; execução individual, sem alegação de delegação |
 
