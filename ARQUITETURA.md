@@ -2,6 +2,12 @@
 
 A hipótese inicial é uma tarefa de geração de texto em português. A seleção do modelo depende do exemplo de uso da fase 1 do [plano](PLANO.md). Se a entrada principal for áudio, imagem ou uma tabela para previsão numérica, Brainiac deve rever essa hipótese.
 
+## Decisões para o protótipo
+
+Para geração de texto em português, começar pelo NVIDIA Nemotron Nano 9B v2 pré-treinado em Linux com NVIDIA CUDA, PyTorch e Transformers. Avaliar o mesmo lote de exemplos com raciocínio ligado e desligado e usar Qwen2.5-7B-Instruct como referência local. Medir cada configuração separadamente, com um modelo por execução. Se a equipe dispuser de uma GPU AMD compatível, validar o caminho ROCm descrito abaixo. O GPT-4.1 mini é uma comparação opcional por API quando houver acesso, orçamento e permissão para enviar os exemplos.
+
+A escolha para o piloto depende da avaliação da fase 2. Usar PEFT com LoRA somente se os erros observados justificarem ajuste fino. Executar os experimentos em blocos conforme o [fluxo por janela](FLUXO.md).
+
 ## Estrutura neural
 
 O Qwen de referência usa um Transformer autorregressivo pré-treinado. O tokenizador divide a entrada em tokens. Uma camada de embeddings converte cada token em um vetor. Em cada bloco, a atenção causal combina informações dos tokens anteriores e do token atual, e uma rede feed-forward transforma essa representação. A camada de saída calcula os escores do próximo token. A geração repete esse processo até o encerramento da resposta ou o limite configurado.
@@ -34,4 +40,4 @@ Se os testes mostrarem erros recorrentes que exemplos supervisionados possam cor
 
 ## Próxima decisão
 
-Lex Luthor registra uma entrada realista e a resposta esperada. Brainiac verifica hardware disponível, orçamento e restrições de envio de dados antes de escolher qual candidato medir primeiro. Os experimentos seguem o [fluxo por janela](FLUXO.md).
+Lex Luthor registra uma entrada realista e a resposta esperada. Brainiac verifica hardware disponível, orçamento e restrições de envio de dados para confirmar a viabilidade do primeiro teste. Os experimentos seguem o [fluxo por janela](FLUXO.md).
