@@ -5,3 +5,5 @@ Escopos S1 tarefa, S2 Flower, S3 modelo, S4 ferramentas/conectores, S5 comunica�
 Implementação atual: [controle persistente local](PERSISTENT-CONTROL.md). S1/S7 cooperativos com comando em processo separado; os demais requisitos de produção acima continuam pendentes.
 
 [Supervisor de subprocesso](PROCESS-SUPERVISOR.md): interrupção forçada de filho direto e aceite transacional experimental; autenticação, contenção de descendentes e integração neural permanecem pendentes.
+
+[Interface administrativa local](OPERATOR-CONTROL.md): valida identidade de conta Linux nos dois lados do socket e reutiliza a parada persistente. MFA, separação de privilégios e disponibilidade obrigatória permanecem pendentes.
