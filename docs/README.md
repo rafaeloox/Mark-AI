@@ -23,6 +23,7 @@ Documentação normativa por responsabilidade. [Arquitetura](../ARQUITETURA.md),
 - [Criptografia e segurança defensiva](cybersecurity/CRYPTOGRAPHY.md)
 - [Parada independente](safety/SWITCH-OFF.md)
 - [Controle persistente local e inspeção guardada](safety/PERSISTENT-CONTROL.md)
+- [Supervisor de subprocesso](safety/PROCESS-SUPERVISOR.md)
 - [Método científico](science/SCIENTIFIC-METHOD.md)
 - [Pesquisa e evolução supervisionada](research/RESEARCH.md)
 - [Avaliação e gates](evaluation/RELEASE-GATES.md)
