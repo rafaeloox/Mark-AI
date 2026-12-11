@@ -1,7 +1,27 @@
 """Trusted, in-process laboratory harness; not a public inference API."""
-from .contracts import Audience, Principal, Request, authorize
+from dataclasses import dataclass
+from time import perf_counter_ns
+from types import MappingProxyType
+
+from .backend import CPUBackend, BudgetExceeded, WorkStats
+from .contracts import Audience, Effort, Principal, Request, authorize
 from .control import StopSupervisor
 from .decoder import SyntheticDecoder
+
+# Temporary CPU-lab caps, not semantic reasoning quality or production quotas.
+LIMITS = MappingProxyType({Effort.LOW: (32, 100_000), Effort.MEDIUM: (48, 1_000_000),
+                           Effort.HIGH: (64, 32_000_000)})
+
+
+@dataclass(frozen=True)
+class Inspection:
+    logits: list
+    work: WorkStats
+    elapsed_ns: int
+    input_tokens: int
+    output_values: int
+    logical_output_bytes: int
+    energy_joules: float | None = None
 
 
 class DevelopmentRuntime:
@@ -10,6 +30,10 @@ class DevelopmentRuntime:
         self._supervisor = supervisor
 
     def inspect_logits(self, principal: Principal, request: Request, ids, *, task_id: str):
+        return self.inspect_profile(principal, request, ids, task_id=task_id).logits
+
+    def inspect_profile(self, principal: Principal, request: Request, ids, *, task_id: str,
+                        last_only: bool = False):
         decision = authorize(principal, request)
         if not decision.allowed:
             raise PermissionError(decision.reason)
@@ -18,8 +42,16 @@ class DevelopmentRuntime:
             raise PermissionError("Synthetic decoder is restricted to the internal laboratory.")
         token = self._supervisor.admit(task_id)
         try:
-            result = self._decoder.forward(ids, token=token)
             token.checkpoint()
-            return result
+            max_tokens, max_work = LIMITS[request.effort]
+            if isinstance(ids, (list, tuple)) and len(ids) > max_tokens:
+                raise BudgetExceeded("Input token budget exceeded.")
+            backend = CPUBackend(max_work)
+            start = perf_counter_ns()
+            result = self._decoder.forward(ids, token=token, backend=backend, last_only=last_only)
+            elapsed = perf_counter_ns() - start
+            values = sum(map(len, result))
+            token.checkpoint()
+            return Inspection(result, backend.stats(), elapsed, len(ids), values, values*8)
         finally:
             self._supervisor.stop_task(task_id)

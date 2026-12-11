@@ -17,3 +17,5 @@ Estes são papéis da equipe de desenvolvimento, não os Flowers do produto. Use
 - Não contratar infraestrutura, usar dados privados para treinamento, executar sistemas físicos ou liberar capacidades sensíveis sem autorização e validação.
 - Não modificar controles de segurança para obter ganhos. Todo acesso é negado por padrão. Não declarar testes, treinamento, agentes ou implantação realizados sem evidência.
 - Para cada mudança: especificação, menor implementação verificável, testes independentes, revisão de segurança, registro de decisão e reversão.
+
+- Eficiência computacional, energética, de dados e raciocínio é requisito transversal: siga [EFFICIENCY.md](docs/architecture/EFFICIENCY.md), compare qualidade e custo, não economize removendo segurança/verificação e não invente medições de energia.

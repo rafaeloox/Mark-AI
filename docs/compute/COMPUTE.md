@@ -4,3 +4,5 @@ Ravena estuda transistores, CPU/GPU/NPU/ASIC, ARM/x86/RISC-V, caches/HBM, SIMD/S
 Acompanhar Tesla/SpaceX/Terafab, chips futuros, fotônica, neuromórfica, quântica e computação espacial trimestralmente. Não inventar SDK, ISA ou linguagem não publicada; incorporar somente após especificação pública, licença e benchmark. Referências: https://docs.nvidia.com/cuda/ , https://rocm.docs.amd.com/ , https://mlir.llvm.org/.
 
 Para metas de escala, seguir [SCALING.md](../architecture/SCALING.md): topologia, sharding, comunicação, armazenamento hierárquico, recuperação e contagem única. Medir throughput sustentado e custo, não assumir desempenho de hardware futuro. Nenhum recurso pago nesta fase.
+
+Aplicar [EFFICIENCY.md](../architecture/EFFICIENCY.md) em todos os backends e experimentos. Distinguir métricas proxy, energia medida e estimativas; comparar qualidade e custo total.
