@@ -19,7 +19,7 @@ ALLOWED = {
     "storage": {"contracts", "neural"},
     "science": set(),
     "legacy": {"science"},
-    "runtime": {"contracts", "compute", "neural", "security"},
+    "runtime": {"contracts", "compute", "neural", "security", "cognition"},
     "__main__": {"contracts", "neural"},
     "__init__": set(),
 }

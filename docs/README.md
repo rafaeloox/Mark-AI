@@ -21,6 +21,7 @@ Documentação normativa por responsabilidade. [Arquitetura](../ARQUITETURA.md),
 - [Organização de código e dependências](engineering/CODE-ORGANIZATION.md)
 - [Criptografia e segurança defensiva](cybersecurity/CRYPTOGRAPHY.md)
 - [Parada independente](safety/SWITCH-OFF.md)
+- [Controle persistente local e inspeção guardada](safety/PERSISTENT-CONTROL.md)
 - [Método científico](science/SCIENTIFIC-METHOD.md)
 - [Pesquisa e evolução supervisionada](research/RESEARCH.md)
 - [Avaliação e gates](evaluation/RELEASE-GATES.md)

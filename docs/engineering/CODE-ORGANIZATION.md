@@ -11,7 +11,7 @@ Owner directive, 2026-12-11: keep implementation organized from the beginning, a
 | mark_core/compute/ | CPU mathematical kernels and tensor backend contract; future hardware adapters here |
 | mark_core/neural/ | Tokenizer, decoder, future model blocks, attention integration and incremental inference |
 | mark_core/cognition/ | Structured intent, decisions, clarification and delivery gates |
-| mark_core/security/ | Cooperative cancellation and future independent security controls |
+| mark_core/security/ | Cooperative cancellation, persistent local stop control and future independent security controls |
 | mark_core/storage/ | Tensor and shard manifests, bounded synthetic checkpoint adapter |
 | mark_core/science/ | Reusable bounded exact mathematical operations |
 | mark_core/legacy/ | Historical procedural media and evaluation CLI, isolated from the new core |
@@ -29,7 +29,7 @@ Allowed cross-domain static imports (intra-domain imports allowed):
 - compute → security (cancellation contract).
 - neural → compute, security.
 - storage → contracts, neural (checkpoint adapter only; neural must not import storage).
-- runtime → contracts, compute, neural, security.
+- runtime → contracts, compute, neural, security, cognition.
 - legacy → science.
 - package CLI → contracts, neural.
 
