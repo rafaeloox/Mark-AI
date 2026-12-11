@@ -41,3 +41,7 @@ Se os testes mostrarem erros recorrentes que exemplos supervisionados possam cor
 ## Próxima decisão
 
 Brainiac verifica hardware disponível, orçamento e restrições de envio de dados para confirmar a viabilidade do primeiro teste. Os experimentos seguem o [fluxo por janela](FLUXO.md).
+
+## Segurança do piloto
+
+Aplicar os [controles de dados, criptografia e inferência](SEGURANCA.md) ao caminho de execução escolhido.

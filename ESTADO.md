@@ -11,6 +11,7 @@ Atualize este arquivo no lugar ao encerrar uma etapa ou antes de pausar. Mantenh
 | Concluído | Papéis da equipe e fluxo por janela documentados em [AGENTS.md](AGENTS.md) e [FLUXO.md](FLUXO.md) |
 | Planejamento | [Fases de desenvolvimento e treinamento](PLANO.md) documentadas. Fase 2 em andamento. |
 | Arquitetura | [Decisões para o protótipo](ARQUITETURA.md#decisões-para-o-protótipo) consolidadas. Primeiro teste previsto com Nemotron. Escolha para o piloto pendente de medição. |
+| Segurança | [Controles e evidências de aceite](SEGURANCA.md) propostos. Implementação e validação pendentes. |
 | Evidência | [Exemplos com resultados esperados](evaluation/cryptography.jsonl) |
 | Verificação pendente | Medir a qualidade das respostas do modelo |
 | Cota disponível e renovação | Desconhecidas |
