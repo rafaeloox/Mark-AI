@@ -1,5 +1,4 @@
 import json
-import os
 import sys
 import tempfile
 import unittest
@@ -17,7 +16,7 @@ from mark_core.security.persistent import PersistentStopSupervisor
 from mark_core.security.process import ProcessFailure, ProcessSupervisor
 
 
-@unittest.skipUnless(os.name == 'posix', 'POSIX support required')
+@unittest.skipUnless(sys.platform == 'linux', 'Linux worker support required')
 class SupervisedRuntimeTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
