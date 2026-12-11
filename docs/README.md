@@ -1,6 +1,8 @@
 # Índice técnico
 Documentação normativa por responsabilidade. [Arquitetura](../ARQUITETURA.md), [família](../FAMILIA.md), [plano](../PLANO.md), [Constituição](../CONSTITUTION.md), [segurança](../SEGURANCA.md).
 - [Arquitetura neural e laboratório](architecture/NEURAL.md)
+- [Escala neural e contabilidade de parâmetros](architecture/SCALING.md)
+- [ADR 0002 — Meta neural](adr/0002-neural-scale.md)
 - [Cognição, world model e raciocínio](cognition/COGNITION.md)
 - [Pipeline e treinamento futuro](training/TRAINING.md)
 - [Currículo, internet, vídeo e biblioteca](learning/KNOWLEDGE.md)

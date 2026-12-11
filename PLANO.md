@@ -16,5 +16,8 @@ Aprovado pelo proprietário em 11/12/2026. O foco imediato é desenvolvimento; t
 
 Datas são metas, não garantia. Se o financiamento faltar, continuar desenvolvimento e avaliação em CPU; não substituir o Mark por IA alugada. Não prometer certificação industrial, médica ou de condução em 2030. Ver [gates de avaliação](docs/evaluation/RELEASE-GATES.md) e [custos](docs/finance/COMPUTE-BUDGET.md).
 
+## Meta neural estratégica
+Objetivo 2030: 600 trilhões de parâmetros únicos efetivamente treinados no ecossistema, buscando 1,8 quadrilhão. Não é garantia de viabilidade nem mero limite de endereçamento. Aplicar [ADR 0002](docs/adr/0002-neural-scale.md) e [especificação de escala](docs/architecture/SCALING.md); metas intermediárias, recursos e resultados exigem evidência. Lançamento seletivo continua condicionado aos gates.
+
 ## Ordem do trabalho
 Começar por interfaces e segurança mínima, núcleo matemático e tokenizer, representação neural, runtime, roteamento, aquisição de dados, agentes e ferramentas. Pesquisa de Isaac pode reaproveitar matemática exata existente. Ravena, Minnie e mídia evoluem em trilhas com contratos comuns. Uma hipótese, uma variável, um teste por etapa. Atualizar ESTADO.md com evidência e próxima ação.
