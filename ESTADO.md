@@ -12,6 +12,7 @@ Atualize este arquivo no lugar ao encerrar uma etapa ou antes de pausar. Mantenh
 | Planejamento | [Fases de desenvolvimento e treinamento](PLANO.md) documentadas. Fases 2 e 3 em andamento. Rubrica de explicação e metas quantitativas ainda precisam de validação. |
 | Arquitetura | [Decisões para o protótipo](ARQUITETURA.md#decisões-para-o-protótipo) consolidadas. Primeiro teste previsto com Nemotron. Escolha para o piloto pendente de medição. |
 | Segurança | [Controles e evidências de aceite](SEGURANCA.md) aprovados em 11 de dezembro de 2026. Implementação e validação pendentes. |
+| Melhoria contínua | Comparação pareada implementada. Testes com respostas simuladas cobrem ganhos, regressões e falhas persistentes. Primeiro experimento real pendente. |
 | Evidência | [Instruções do protótipo](README.md), [casos de desenvolvimento](evaluation/cryptography.jsonl), [casos reservados](evaluation/heldout.jsonl) e [testes](test_mark.py) |
 | Verificação pendente | Aritmética e integração testadas com servidor simulado. Medição de modelos reais e validação de segurança pendentes. |
 | Cota disponível e renovação | Desconhecidas |

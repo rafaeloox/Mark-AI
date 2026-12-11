@@ -12,3 +12,9 @@ Ao iniciar uma sessão, leia [o estado atual](ESTADO.md) e siga [o fluxo por jan
 | Charada | Avaliação de IA e qualidade | Resultado da verificação e falhas que ainda precisam de correção |
 
 Escolha um responsável por etapa. Os papéis orientam quem faz o trabalho quando a delegação estiver autorizada. Um único agente pode seguir o mesmo fluxo. Registre decisões e resultados diretamente no estado do projeto para que a próxima sessão consiga continuar.
+
+## Ciclo de melhoria do Mark
+
+Comece por uma falha observada no conjunto de desenvolvimento. Registre o identificador do caso, o comportamento esperado e uma hipótese verificável. Altere uma variável e execute o comando de [comparação pareada](README.md#compare-a-proposed-change). Examine também os casos em que ambas as versões falharam. Confirme se a diferença veio da matemática, do formato ou da explicação antes de decidir a próxima mudança.
+
+Registre a revisão testada, os resultados e a decisão em ESTADO.md. Reserve o conjunto final para avaliar a versão selecionada. Mantenha a configuração anterior disponível para reversão. Considere o ajuste de pesos quando os experimentos previstos no plano indicarem que exemplos supervisionados podem corrigir um erro recorrente.

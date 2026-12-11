@@ -82,18 +82,43 @@ def ask(port, model, question, mode, *, benchmark=False):
         connection.close()
 
 
+def score(case, port, model, mode):
+    start = time.monotonic()
+    answer = ask(port, model, case["input"], mode, benchmark=True)
+    return {"case": case["id"], "model": model, "mode": mode,
+            "exact_match": answer == case["expected"],
+            "seconds": round(time.monotonic() - start, 3)}
+
+
+def read_cases(suite):
+    path = Path(__file__).resolve().parent / "evaluation" / suite
+    for line in path.read_text(encoding="utf-8").splitlines():
+        yield json.loads(line)
+
+
 def evaluate(args):
-    cases = Path(__file__).resolve().parent / "evaluation" / args.suite
     failures = 0
-    for line in cases.read_text(encoding="utf-8").splitlines():
-        case = json.loads(line)
-        start = time.monotonic()
-        answer = ask(args.port, args.model, case["input"], args.mode, benchmark=True)
-        matched = answer == case["expected"]
-        failures += int(not matched)
-        print(json.dumps({"case": case["id"], "model": args.model, "mode": args.mode,
-                          "exact_match": matched, "seconds": round(time.monotonic()-start, 3)}))
+    for case in read_cases(args.suite):
+        result = score(case, args.port, args.model, args.mode)
+        failures += int(not result["exact_match"])
+        print(json.dumps(result))
     return int(failures > 0)
+
+
+def compare(args):
+    """Run paired development cases and flag every loss, even if total accuracy rises."""
+    counts = dict(gained=0, regressed=0, both_passed=0, both_failed=0)
+    for case in read_cases("cryptography.jsonl"):
+        baseline = score(case, args.baseline_port, args.baseline, args.baseline_mode)
+        candidate = score(case, args.candidate_port, args.candidate, args.candidate_mode)
+        outcomes = {(True, True): "both_passed", (True, False): "regressed",
+                    (False, True): "gained", (False, False): "both_failed"}
+        outcome = outcomes[baseline["exact_match"], candidate["exact_match"]]
+        counts[outcome] += 1
+        print(json.dumps({"case": case["id"], "baseline": baseline,
+                          "candidate": candidate, "outcome": outcome}))
+    print(json.dumps({"summary": counts}))
+    return int(counts["regressed"] > 0)
 
 
 def main():
@@ -115,8 +140,17 @@ def main():
         command.add_argument("--port", type=int, default=8000)
         command.add_argument("--mode", choices=("default", "on", "off"), default="default")
     bench.add_argument("--suite", choices=("cryptography.jsonl", "heldout.jsonl"), default="cryptography.jsonl")
+    paired = commands.add_parser("compare", help="Compare two local model configurations on development cases.")
+    for role in ("baseline", "candidate"):
+        paired.add_argument(f"--{role}", required=True, metavar="MODEL")
+        paired.add_argument(f"--{role}-port", type=int, default=8000)
+        paired.add_argument(f"--{role}-mode", choices=("default", "on", "off"), default="default")
     args = parser.parse_args()
     try:
+        if args.operation == "compare":
+            if not all(1 <= port <= 65535 for port in (args.baseline_port, args.candidate_port)):
+                raise ValueError("Invalid port.")
+            return compare(args)
         if args.operation in ("ask", "evaluate"):
             if not 1 <= args.port <= 65535:
                 raise ValueError("Invalid port.")
