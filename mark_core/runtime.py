@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 import math
 import json
+import os
 from functools import partial
 import sys
 from pathlib import Path
@@ -145,10 +146,12 @@ class SupervisedRuntime:
             raise NotImplementedError("Supervised neural worker currently requires Linux.")
         root = str(Path(__file__).resolve().parents[1])
         bootstrap = ("import sys; sys.path.insert(0, sys.argv[1]); "
+                     "from mark_core.security.limits import bind_worker_lifetime; "
+                     "bind_worker_lifetime(int(sys.argv[2])); "
                      "from mark_core.neural.worker import main; main()")
         liveness = partial(require_operator, Path(operator_socket).absolute(),
                            server_uid=operator_uid, epoch=controller.epoch)
-        self._runner = ProcessSupervisor(controller, (sys.executable, "-I", "-S", "-B", "-c", bootstrap, root),
+        self._runner = ProcessSupervisor(controller, (sys.executable, "-I", "-S", "-B", "-c", bootstrap, root, str(os.getpid())),
                                          timeout=5.0, max_bytes=4096, clean_environment=True, cwd=root, liveness=liveness)
 
     def sample_verified(self, principal, request, ids, *, task_id, intent: Intent,
