@@ -19,6 +19,7 @@ Documentação normativa por responsabilidade. [Arquitetura](../ARQUITETURA.md),
 - [Hardware e portabilidade](compute/COMPUTE.md)
 - [Stack tecnológica](engineering/STACK.md)
 - [Organização de código e dependências](engineering/CODE-ORGANIZATION.md)
+- [Revisão crítica e seleção tecnológica](engineering/TECHNICAL-REVIEW.md)
 - [Criptografia e segurança defensiva](cybersecurity/CRYPTOGRAPHY.md)
 - [Parada independente](safety/SWITCH-OFF.md)
 - [Controle persistente local e inspeção guardada](safety/PERSISTENT-CONTROL.md)

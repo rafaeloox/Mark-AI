@@ -16,3 +16,5 @@ Base inicial: Python, standard library, unittest/pytest, NumPy, PyTorch (quando 
 | Testes | unittest/pytest, Hypothesis, GoogleTest, Cargo test, Vitest, Playwright, k6, sanitizers/fuzzing |
 | Observabilidade | OpenTelemetry, Prometheus, Grafana, Loki, Tempo, Linux perf, Nsight, ROCm profiler |
 Escolher por licença, necessidade, manutenção, segurança, compatibilidade, custo e evidência. Registrar ADR para dependência nova. Separar desenvolvimento e produção; não armazenar segredos, prompts ou pesos no Git. Ver [compute](../compute/COMPUTE.md) e [segurança](../../SEGURANCA.md).
+
+A ordem de avaliação e os critérios de seleção estão em [TECHNICAL-REVIEW.md](TECHNICAL-REVIEW.md). A lista acima é catálogo de candidatos, não dependências instaladas. Revisar versões/licenças/compatibilidade no momento da adoção; PyTorch e JAX são alternativas experimentais, não escolhas definitivas para todos os modelos.
