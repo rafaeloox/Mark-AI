@@ -1,0 +1,3 @@
+{"id": "inverse-base", "input": "Compute (-3)^19 modulo 101. Give the least nonnegative residue.", "expected": "73", "criterion": "Check with exact integer arithmetic."}
+{"id": "second-curve", "input": "On y\u00b2 = x\u00b3 + x + 6 over F\u2081\u2081, double P = (2, 4). Give the slope and coordinates.", "expected": "Slope = 3. 2P = (5, 9).", "criterion": "Check the tangent slope and curve membership."}
+{"id": "full-block", "input": "For TLS 1.3 HKDF-Expand-Label using SHA-384, how many blocks supply 96 bytes, and how many bytes come from the final block?", "expected": "2 blocks, including 48 bytes from the final block.", "criterion": "The final 48-byte block is used in full."}
