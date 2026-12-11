@@ -15,6 +15,14 @@ O candidato local usa a arquitetura publicada pelo fornecedor. Quantidade de cam
 | Local | Qwen2.5-7B-Instruct | Usar Python, PyTorch e Hugging Face Transformers. Fixar a revisão do modelo e medir pico de memória e latência no equipamento disponível. Se usar quantização, registrar a precisão e avaliar a qualidade nessa configuração. [Ficha do modelo](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) |
 | API | GPT-4.1 mini | Usar o SDK Python da OpenAI se o modelo estiver disponível na conta, houver orçamento e os dados puderem ser enviados ao provedor. Registrar o identificador da versão usada e o consumo por chamada. [Documentação do modelo](https://platform.openai.com/docs/models/gpt-4.1-mini) |
 
+## Frameworks e infraestrutura de GPU
+
+Para o primeiro protótipo com pesos locais, adotar Linux e uma GPU NVIDIA com a distribuição CUDA do PyTorch. Essa escolha concentra a validação inicial de Transformers e PEFT em uma única combinação de hardware e software. A configuração física depende do equipamento disponível e do orçamento. Na modalidade de API, o provedor executa o modelo e a aplicação cliente pode rodar em CPU.
+
+Se houver uma GPU AMD disponível, verificar o modelo exato da placa, a distribuição Linux e a versão de PyTorch na matriz de compatibilidade do ROCm. Usar a distribuição ROCm do PyTorch e manter a mesma aplicação Python. Antes de adotar esse ambiente, executar a mesma avaliação de inferência usada como referência. Se houver ajuste fino, verificar também uma etapa de treinamento e o carregamento do adaptador salvo. [Compatibilidade do ROCm](https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html)
+
+Dimensionar a memória pela carga real. Com cerca de 7,6 bilhões de parâmetros, o candidato Qwen ocupa aproximadamente 15,2 GB só em pesos de 16 bits. O contexto, o lote e as operações intermediárias também consomem memória. Medir a inferência com entradas do tamanho esperado e dimensionar o treino separadamente. Registrar GPU, VRAM, driver, versões das bibliotecas, precisão, pico de memória e tokens por segundo para reproduzir a decisão.
+
 ## Aplicação, avaliação e ajuste
 
 Começar com um comando Python que receba texto, monte a instrução, chame o candidato selecionado e devolva a resposta. Reaproveitar o mesmo comando para avaliar exemplos em JSONL. Usar pytest para verificar o comportamento do código e uma rubrica em português para pontuar a qualidade das respostas. Adicionar FastAPI quando a tarefa exigir acesso por outro aplicativo.
