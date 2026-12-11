@@ -20,7 +20,7 @@ class ProcessSupervisor:
     Persistent completion is the result acceptance point, not external publication.
     """
     def __init__(self, controller, argv, *, timeout=5.0, max_bytes=65536,
-                 clean_environment=False, cwd=None):
+                 clean_environment=False, cwd=None, liveness=None):
         if os.name != "posix":
             raise NotImplementedError("POSIX pipe selection required.")
         if not isinstance(controller, PersistentStopSupervisor):
@@ -35,6 +35,9 @@ class ProcessSupervisor:
         if type(clean_environment) is not bool or (cwd is not None and
                 (type(cwd) is not str or not os.path.isabs(cwd) or "\x00" in cwd)):
             raise ValueError("Invalid trusted launch configuration.")
+        if liveness is not None and not callable(liveness):
+            raise ValueError("Invalid trusted liveness check.")
+        self._liveness = liveness
         self._environment = {} if clean_environment else None
         self._cwd = cwd
         self._controller = controller
@@ -47,6 +50,7 @@ class ProcessSupervisor:
             raise ValueError("Trusted result verifier required.")
         if input_data is not None and (type(input_data) is not bytes or len(input_data) > 4096):
             raise ValueError("Invalid bounded worker input.")
+        self._check_liveness()
         token = self._controller.admit(task_id, parent=parent)
         completed = False
         try:
@@ -68,6 +72,7 @@ class ProcessSupervisor:
             token.checkpoint()
             if verify(output) is not True:
                 raise ProcessFailure("Result rejected.")
+            self._check_liveness()
             if monotonic() >= deadline:
                 raise ProcessFailure("Process deadline exceeded.")
             self._controller.complete_task(task_id)
@@ -76,6 +81,10 @@ class ProcessSupervisor:
         finally:
             if not completed:
                 self._controller.stop_task(task_id)
+
+    def _check_liveness(self):
+        if self._liveness is not None:
+            self._liveness()
 
     def _collect(self, child, token, deadline):
         output = bytearray()
@@ -88,6 +97,8 @@ class ProcessSupervisor:
                     raise ProcessFailure("Process deadline exceeded.")
                 if now >= next_check:
                     token.checkpoint()
+                    self._check_liveness()
+                    now = monotonic()
                     next_check = now + 0.02
                 if not selector.get_map():
                     # EOF may precede process exit; wait without busy-spinning.

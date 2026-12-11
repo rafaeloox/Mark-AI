@@ -77,6 +77,17 @@ class PersistentStopSupervisor:
             raise Cancelled("Controller identity changed.")
         return epoch, bool(stopped)
 
+    @property
+    def epoch(self):
+        return self._epoch
+
+    def require_running(self, expected_epoch):
+        """Read a live snapshot of the expected controller without mutating it."""
+        with self._transaction() as db:
+            epoch, stopped = self._state(db)
+            if stopped or epoch != expected_epoch:
+                raise Cancelled("Controller is stopped or identity differs.")
+
     def _lineage(self, db, task_id):
         depth = 0
         while task_id is not None:

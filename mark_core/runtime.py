@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 import math
 import json
+from functools import partial
 import sys
 from pathlib import Path
 from time import perf_counter_ns
@@ -15,6 +16,7 @@ from .neural.decoder import DecoderConfig, SyntheticDecoder
 from .neural.incremental import IncrementalDecoder
 from .neural.sampling import SamplingConfig, TokenResult, generate_tokens, validate_prompt
 from .neural.worker import decode_object
+from .security.operator import require_operator
 from .security.persistent import PersistentStopSupervisor
 from .security.process import ProcessSupervisor
 from .neural.tokenizer import ByteTokenizer
@@ -138,14 +140,16 @@ class VerifiedTokens:
 
 class SupervisedRuntime:
     """Trusted synthetic sampling entry point; no caller-selected executable."""
-    def __init__(self, controller: PersistentStopSupervisor):
+    def __init__(self, controller: PersistentStopSupervisor, *, operator_socket, operator_uid):
         if sys.platform != "linux":
             raise NotImplementedError("Supervised neural worker currently requires Linux.")
         root = str(Path(__file__).resolve().parents[1])
         bootstrap = ("import sys; sys.path.insert(0, sys.argv[1]); "
                      "from mark_core.neural.worker import main; main()")
+        liveness = partial(require_operator, Path(operator_socket).absolute(),
+                           server_uid=operator_uid, epoch=controller.epoch)
         self._runner = ProcessSupervisor(controller, (sys.executable, "-I", "-S", "-B", "-c", bootstrap, root),
-                                         timeout=5.0, max_bytes=4096, clean_environment=True, cwd=root)
+                                         timeout=5.0, max_bytes=4096, clean_environment=True, cwd=root, liveness=liveness)
 
     def sample_verified(self, principal, request, ids, *, task_id, intent: Intent,
                         max_new_tokens, config=SamplingConfig()):
