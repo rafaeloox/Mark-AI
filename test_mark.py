@@ -1,13 +1,11 @@
-import io
 import json
 import unittest
-from contextlib import redirect_stdout
-from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
-from threading import Thread
-from types import SimpleNamespace
 
-from mark import ask, double_point, evaluate, hkdf_blocks, modexp
+from mark import ask, double_point, hkdf_blocks, modexp
+import subprocess
+import sys
+from unittest.mock import patch
 
 
 class MathTests(unittest.TestCase):
@@ -37,35 +35,12 @@ class MathTests(unittest.TestCase):
                 fn(*args)
 
     def test_model_boundary(self):
-        requests = []
-
-        class Handler(BaseHTTPRequestHandler):
-            def do_POST(self):
-                requests.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
-                self.send_response(200)
-                self.end_headers()
-                self.wfile.write(b'{"choices":[{"message":{"content":"fixture"},"finish_reason":"stop"}]}')
-
-            def log_message(self, *args):
-                pass
-
-        with HTTPServer(("127.0.0.1", 0), Handler) as server:
-            worker = Thread(target=server.serve_forever)
-            worker.start()
-            try:
-                args = SimpleNamespace(port=server.server_port, model="fixture", mode="off",
-                                       suite="cryptography.jsonl")
-                self.assertEqual(ask(args.port, args.model, "What is 2 + 2?", "on"), "fixture")
-                out = io.StringIO()
-                with redirect_stdout(out):
-                    self.assertEqual(evaluate(args), 1)
-                cases = list(map(json.loads, Path("evaluation/cryptography.jsonl").read_text().splitlines()))
-                for case, data in zip(cases, requests[1:], strict=True):
-                    system, user = data["messages"]
-                    self.assertIn("/no_think", system["content"])
-                    self.assertEqual(user["content"], case["input"])
-                    self.assertNotIn(case["expected"], json.dumps(data))
-                self.assertTrue(all(not r["exact_match"] for r in map(json.loads, out.getvalue().splitlines())))
-            finally:
-                server.shutdown()
-                worker.join()
+        with patch("socket.create_connection", side_effect=AssertionError("Network access")):
+            with self.assertRaisesRegex(ValueError, "Legacy external inference is disabled"):
+                ask(8000, "fixture", "What is 2 + 2?", "on")
+        for args in (["ask", "--model", "fixture", "test"],
+                     ["evaluate", "--model", "fixture"],
+                     ["compare", "--baseline", "fixture", "--candidate", "fixture"]):
+            result = subprocess.run([sys.executable, "mark.py", *args], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("Legacy external inference is disabled", result.stderr)
