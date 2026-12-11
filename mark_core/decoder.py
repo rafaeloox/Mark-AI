@@ -1,9 +1,8 @@
 """Bounded, untrained decoder reference. No training, downloads, or external inference."""
-import math
 import random
 from dataclasses import dataclass
 
-from .attention import causal_attention
+from .backend import CPUBackend, TensorBackend, linear, rms_norm, rotary, residual, silu
 from .control import CancellationToken
 from .tokenizer import ByteTokenizer
 
@@ -29,35 +28,6 @@ class DecoderConfig:
         d, f = self.width, self.ff_width
         return ByteTokenizer.vocab_size * d + self.layers * (4*d*d + 3*d*f + 2*d) + d
 
-
-def linear(row, weights):
-    return [math.fsum(x*w for x, w in zip(row, out, strict=True)) for out in weights]
-
-
-def rms_norm(row, scale):
-    rms = math.sqrt(math.fsum(x*x for x in row) / len(row) + 1e-5)
-    return [x*s/rms for x, s in zip(row, scale, strict=True)]
-
-
-def rotary(row, position):
-    result = []
-    for j in range(0, len(row), 2):
-        angle = position / (10000 ** (j / len(row)))
-        c, s = math.cos(angle), math.sin(angle)
-        a, b = row[j:j+2]
-        result.extend((a*c - b*s, a*s + b*c))
-    return result
-
-
-def residual(left, right):
-    return [x+y for x, y in zip(left, right, strict=True)]
-
-
-def silu(x):
-    if x >= 0:
-        return x / (1 + math.exp(-x))
-    z = math.exp(x)
-    return x*z / (1 + z)
 
 
 @dataclass(frozen=True)
@@ -97,47 +67,51 @@ class SyntheticDecoder:
                        for _ in range(config.layers))
         return cls(config, embeddings, blocks, (1.0,)*d)
 
-    def forward(self, ids, *, token: CancellationToken | None = None):
+    def forward(self, ids, *, token: CancellationToken | None = None,
+                backend: TensorBackend | None = None, last_only: bool = False):
         if token is not None:
             token.checkpoint()
         if (not isinstance(ids, (list, tuple)) or not 1 <= len(ids) <= self.config.context
                 or any(type(i) is not int or not 0 <= i < ByteTokenizer.vocab_size
                        or i == ByteTokenizer.PAD for i in ids)):
             raise ValueError("Invalid unpadded token sequence.")
+        if type(last_only) is not bool:
+            raise ValueError("Invalid output selection.")
+        backend = CPUBackend() if backend is None else backend
         x = [list(self.embeddings[i]) for i in ids]
         for block in self.blocks:
             if token is not None:
                 token.checkpoint()
-            x = self._block(x, block, token)
+            x = self._block(x, block, token, backend)
         logits = []
-        for row in x:
+        for row in (x[-1:] if last_only else x):
             if token is not None:
                 token.checkpoint()
-            logits.append(linear(rms_norm(row, self.final_norm), self.embeddings))
+            logits.append(backend.linear(backend.rms_norm(row, self.final_norm), self.embeddings))
         if token is not None:
             token.checkpoint()
         return logits
 
-    def _block(self, rows, w, token):
-        normalized = [rms_norm(row, w.attention_norm) for row in rows]
-        q, k, v = ([linear(row, matrix) for row in normalized] for matrix in (w.q, w.k, w.v))
+    def _block(self, rows, w, token, backend):
+        normalized = [backend.rms_norm(row, w.attention_norm) for row in rows]
+        q, k, v = ([backend.linear(row, matrix) for row in normalized] for matrix in (w.q, w.k, w.v))
         size = self.config.width // self.config.heads
         joined = [[] for _ in rows]
         for head in range(self.config.heads):
             if token is not None:
                 token.checkpoint()
             start, end = head*size, (head+1)*size
-            qh = [rotary(row[start:end], i) for i, row in enumerate(q)]
-            kh = [rotary(row[start:end], i) for i, row in enumerate(k)]
+            qh = [backend.rotary(row[start:end], i) for i, row in enumerate(q)]
+            kh = [backend.rotary(row[start:end], i) for i, row in enumerate(k)]
             vh = [row[start:end] for row in v]
-            for out, part in zip(joined, causal_attention(qh, kh, vh, token=token), strict=True):
+            for out, part in zip(joined, backend.attention(qh, kh, vh, token=token), strict=True):
                 out.extend(part)
         result = []
         for row, attn in zip(rows, joined, strict=True):
             if token is not None:
                 token.checkpoint()
-            x = residual(row, linear(attn, w.out))
-            norm = rms_norm(x, w.ff_norm)
-            hidden = [silu(g)*u for g, u in zip(linear(norm, w.gate), linear(norm, w.up), strict=True)]
-            result.append(residual(x, linear(hidden, w.down)))
+            x = backend.residual(row, backend.linear(attn, w.out))
+            norm = backend.rms_norm(x, w.ff_norm)
+            hidden = backend.swiglu(backend.linear(norm, w.gate), backend.linear(norm, w.up))
+            result.append(backend.residual(x, backend.linear(hidden, w.down)))
         return result
