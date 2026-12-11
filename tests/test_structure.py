@@ -17,6 +17,7 @@ ALLOWED = {
     "security": set(),
     "cognition": set(),
     "storage": {"contracts", "neural"},
+    "training": {"compute", "neural"},
     "science": set(),
     "legacy": {"science"},
     "runtime": {"contracts", "compute", "neural", "security", "cognition"},

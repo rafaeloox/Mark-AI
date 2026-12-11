@@ -13,6 +13,7 @@ Owner directive, 2026-12-11: keep implementation organized from the beginning, a
 | mark_core/cognition/ | Structured intent, decisions, clarification and delivery gates |
 | mark_core/security/ | Cooperative cancellation, persistent local stop control, bounded trusted subprocess supervisor and future independent security controls |
 | mark_core/storage/ | Tensor and shard manifests, bounded synthetic checkpoint adapter |
+| mark_core/training/ | Bounded synthetic objectives and dry-run training mathematics; no weight updates |
 | mark_core/science/ | Reusable bounded exact mathematical operations |
 | mark_core/legacy/ | Historical procedural media and evaluation CLI, isolated from the new core |
 | tests/ | Current unit and laboratory integration tests |
@@ -29,6 +30,7 @@ Allowed cross-domain static imports (intra-domain imports allowed):
 - compute → security (cancellation contract).
 - neural → compute, security.
 - storage → contracts, neural (checkpoint adapter only; neural must not import storage).
+- training → compute, neural (dry-run consumer; neither imports training).
 - runtime → contracts, compute, neural, security, cognition.
 - legacy → science.
 - package CLI → contracts, neural.
