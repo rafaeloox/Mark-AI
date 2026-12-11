@@ -20,3 +20,5 @@ mark_core/cognition/intent.py implements deterministic gates on already structur
 
 ## Evidence
 Python 3.13.5 CPU: python -m unittest discover -v, 47 passed, zero failures/skips (5.167 s). Six new tests cover clear/delegated requests, ambiguity and nondelegated decisions, approval/prohibited states, malformed contracts, evidence completeness and invalid evidence. No neural training, GPU or infrastructure acquired. Next neural slice remains incremental inference and KV cache; integrate intent/decision gates before tool execution or public service.
+
+Atualização: [controle persistente e inspeção guardada](../safety/PERSISTENT-CONTROL.md) integra os gates em uma entrada de laboratório explícita. Entradas diretas continuam restritas a chamadores confiáveis; entendimento semântico, aprovação autenticada e enforcement obrigatório permanecem pendentes.

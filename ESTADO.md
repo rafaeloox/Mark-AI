@@ -8,10 +8,10 @@
 | Meta neural | 600 trilhões de pesos únicos treinados; objetivo expandido 1,8 quadrilhão; [ADR 0002](docs/adr/0002-neural-scale.md). Viabilidade física em escala não demonstrada. |
 | Infraestrutura | CPU-first; investimento de escala adiado até capacidade financeira |
 | Base anterior | Catálogo, permissões, tokenizer, decoder causal sintético de 2.736 parâmetros, manifestos de escala, backend tensorial, orçamento computacional, contratos de intenção e evidência; inferência externa desativada |
-| Trabalho desta revisão | Amostragem limitada, geração incremental de IDs, checkpoints sintéticos versionados e verificados; [escopo e evidência](docs/architecture/SAMPLING-CHECKPOINT.md). |
-| Verificação | Python 3.13.5 CPU: baseline 56 testes em 5,150 s; revisão 66 testes em 6,473 s; sem falhas/skips. Compileall aprovado. Checkpoint padrão seed 42: 24.643 bytes, 2.736 parâmetros sintéticos; recuperação exata. |
-| Limitações | Zero pesos treinados; sem interpretação semântica treinada, aprovação autenticada, cache de produção, geração semântica, checkpoints de pesos treinados, aceleração GPU ou medição de energia/heap; supervisor cooperativo. Guard de imports estáticos, não uma fronteira de segurança. |
-| Próxima ação | Supervisor independente persistente em security/ e integração dos gates de intenção/evidência ao runtime antes de serviço. Pipeline de treinamento somente em desenvolvimento até autorização. |
+| Trabalho desta revisão | Controle persistente SQLite de parada S1/S7, comando de operador em processo separado, gate estruturado de intenção e verificação numérica em inspect_verified. [Escopo e evidência](docs/safety/PERSISTENT-CONTROL.md). |
+| Verificação | Python 3.13.5 CPU: baseline 66 testes em 4,822 s; revisão 74 testes em 8,805 s; sem falhas/skips. Compileall aprovado. |
+| Limitações | Zero pesos treinados; sem interpretação semântica treinada, aprovação autenticada, cache de produção, geração semântica, checkpoints de pesos treinados, aceleração GPU ou medição de energia/heap; parada cooperativa persistente local, sem serviço supervisor independente, autenticação, interrupção forçada ou gates não contornáveis. Guard de imports estáticos, não uma fronteira de segurança. |
+| Próxima ação | Supervisor independente com controle autenticado, ciclo de vida limitado e latência de parada medida; tornar gates obrigatórios em todas as entradas antes de serviço. Pipeline de treinamento somente em desenvolvimento até autorização. |
 | Bloqueios futuros | Orçamento, hardware, corpus autorizado, métricas quantitativas de inteligência, medição de energia, isolamento de produção e certificações não definidos |
 | Responsável da etapa | Senhor Frio; execução individual, sem alegação de delegação |
 

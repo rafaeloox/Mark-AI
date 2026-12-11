@@ -1,14 +1,17 @@
 """Trusted, in-process laboratory harness; not a public inference API."""
 from dataclasses import dataclass
+import math
 from time import perf_counter_ns
 from types import MappingProxyType
 
+from .cognition.intent import Evidence, Gate, Intent, assess, assess_delivery
 from .compute.backend import CPUBackend, BudgetExceeded, WorkStats
 from .contracts import Audience, Effort, Principal, Request, authorize
 from .security.control import StopSupervisor
 from .neural.decoder import SyntheticDecoder
 from .neural.incremental import IncrementalDecoder
 from .neural.sampling import SamplingConfig, generate_tokens
+from .neural.tokenizer import ByteTokenizer
 
 # Temporary CPU-lab caps, not semantic reasoning quality or production quotas.
 LIMITS = MappingProxyType({Effort.LOW: (32, 100_000), Effort.MEDIUM: (48, 1_000_000),
@@ -24,6 +27,12 @@ class Inspection:
     output_values: int
     logical_output_bytes: int
     energy_joules: float | None = None
+
+
+@dataclass(frozen=True)
+class VerifiedInspection:
+    gate: Gate
+    inspection: Inspection | None = None
 
 
 class DevelopmentRuntime:
@@ -92,3 +101,24 @@ class DevelopmentRuntime:
                                    config=config, backend=CPUBackend(max_work), token=token)
         finally:
             self._supervisor.stop_task(task_id)
+
+    def inspect_verified(self, principal, request, ids, *, task_id, intent: Intent,
+                         last_only=False, incremental=False):
+        """Guarded structured lab entry point; not a semantic or public API."""
+        self._authorize(principal, request)
+        gate = assess(intent)
+        if gate is not Gate.READY:
+            return VerifiedInspection(gate)
+        result = self.inspect_profile(principal, request, ids, task_id=task_id,
+                                      last_only=last_only, incremental=incremental)
+        expected = 1 if last_only else len(ids)
+        rows = result.logits
+        shape = (isinstance(rows, (list, tuple)) and len(rows) == expected
+                 and all(isinstance(row, (list, tuple)) and len(row) == ByteTokenizer.vocab_size
+                         for row in rows))
+        finite = shape and all(type(v) in (int, float) and -1e6 <= v <= 1e6 and math.isfinite(v)
+                               for row in rows for v in row)
+        checks = {"shape": Evidence.PASS if shape else Evidence.FAIL,
+                  "finite": Evidence.PASS if finite else Evidence.FAIL}
+        gate = assess_delivery(("shape", "finite"), checks)
+        return VerifiedInspection(gate, result if gate is Gate.DELIVER else None)
