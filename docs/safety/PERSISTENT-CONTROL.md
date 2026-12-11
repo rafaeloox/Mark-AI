@@ -15,3 +15,5 @@ DevelopmentRuntime.inspect_verified checks existing authorization, structured In
 ## Evidence and next step
 
 Python 3.13.5 CPU, baseline 66 tests passed (4.822 s), revised 74 passed (8.805 s), no failures/skips. Compileall passed. Eight added tests cover separate-process global stop, persistence/reopen, parent cancellation with unaffected unrelated task, missing/corrupt/replaced databases, identity pin, bounded registry, concurrent duplicate admission, structured intent preflight and malformed numerical outputs. No actual GPU process termination, distributed infrastructure, training, or energy measurement. Next: independent supervisor process with authenticated control, bounded task lifecycle and stop latency, followed by non-bypassable intent/evidence integration for all execution entry points. Keep laboratory and production gates distinct.
+
+Atualização: [supervisor de subprocesso](PROCESS-SUPERVISOR.md) usa complete_task para ordenar aceite e parada em transações SQLite. As entradas neurais anteriores não usam esse mecanismo ainda.

@@ -130,3 +130,12 @@ class PersistentStopSupervisor:
         with self._transaction(write=True) as db:
             self._state(db)
             db.execute("UPDATE state SET stopped=1 WHERE id=1")
+
+    def complete_task(self, task_id):
+        """Linearize successful completion against persistent stop transactions."""
+        _task_id(task_id)
+        with self._transaction(write=True) as db:
+            if self._state(db)[1]:
+                raise Cancelled("Supervisor is stopped.")
+            self._lineage(db, task_id)
+            db.execute("UPDATE tasks SET stopped=1 WHERE id=?", (task_id,))
