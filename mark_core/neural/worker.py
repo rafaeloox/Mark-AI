@@ -4,6 +4,7 @@ import sys
 from dataclasses import asdict
 
 from ..compute.backend import CPUBackend
+from ..security.limits import apply_worker_limits
 from .decoder import SyntheticDecoder
 from .sampling import SamplingConfig, generate_tokens
 
@@ -23,6 +24,7 @@ def decode_object(raw, keys):
 
 
 def main():
+    apply_worker_limits()
     obj = decode_object(sys.stdin.buffer.read(4097),
                         ("version", "ids", "max_new_tokens", "temperature", "top_k", "seed", "work"))
     if type(obj["version"]) is not int or obj["version"] != 1:

@@ -19,7 +19,8 @@ class ProcessSupervisor:
     Supervises one direct child, not a sandbox or a descendant containment service.
     Persistent completion is the result acceptance point, not external publication.
     """
-    def __init__(self, controller, argv, *, timeout=5.0, max_bytes=65536):
+    def __init__(self, controller, argv, *, timeout=5.0, max_bytes=65536,
+                 clean_environment=False, cwd=None):
         if os.name != "posix":
             raise NotImplementedError("POSIX pipe selection required.")
         if not isinstance(controller, PersistentStopSupervisor):
@@ -31,6 +32,11 @@ class ProcessSupervisor:
         if (type(timeout) not in (float, int) or not 0.01 <= timeout <= 60
                 or type(max_bytes) is not int or not 1 <= max_bytes <= 1024*1024):
             raise ValueError("Invalid process limits.")
+        if type(clean_environment) is not bool or (cwd is not None and
+                (type(cwd) is not str or not os.path.isabs(cwd) or "\x00" in cwd)):
+            raise ValueError("Invalid trusted launch configuration.")
+        self._environment = {} if clean_environment else None
+        self._cwd = cwd
         self._controller = controller
         self._argv = argv
         self._timeout = timeout
@@ -51,7 +57,8 @@ class ProcessSupervisor:
                     source.write(input_data)
                     source.seek(0)
                 with subprocess.Popen(self._argv, stdin=source if source is not None else subprocess.DEVNULL,
-                                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, close_fds=True) as child:
+                                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, close_fds=True,
+                                      env=self._environment, cwd=self._cwd) as child:
                     try:
                         output = self._collect(child, token, deadline)
                     finally:
