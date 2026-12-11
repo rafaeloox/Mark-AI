@@ -4,3 +4,5 @@ Modelos: Neko generalização e tool success; Isaac gabaritos, provas e replica�
 Bloqueadores absolutos: acesso indevido, fuga de sandbox, dados não autorizados, fallback de terceiros, falha de integridade, Switch Off não funcional, ação proibida, regressão crítica. Gates: arquitetura/manifestos → testes CPU → dados/licenças → orçamento → treino autorizado → validação reservada → segurança → piloto → conformidade setorial → custo/rollback → autorização humana. Testes red/blue team, autonomia, engano, contenção, privacidade e agentes em laboratório autorizado. Lançar apenas capacidades aprovadas.
 
 A eficiência deve ser avaliada por tarefa aceita, com paridade/limites de qualidade, segurança e evidência de custo/energia/dados conforme [EFFICIENCY.md](../architecture/EFFICIENCY.md). Não promover regressões críticas em troca de economia.
+
+Avaliar compreensão de entradas, esclarecimento de ambiguidades, decisões delegadas e fidelidade da entrega conforme [INTENT-DECISION.md](../cognition/INTENT-DECISION.md); bloquear falsas alegações de conclusão e execução indevida.
