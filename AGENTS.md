@@ -1,20 +1,19 @@
 # Mark-AI · Equipe Dot Legião do Mal
 
-O lançamento é voltado aos Estados Unidos. Use inglês dos EUA no produto, no código, nos exemplos de avaliação e nos novos commits. Os guias internos em Markdown podem ser escritos em português.
+Fonte de verdade: pedido mais recente do proprietário, [Constituição](CONSTITUTION.md), [decisões aprovadas](docs/adr/0001-development-first.md), [plano](PLANO.md) e especificações por domínio. Se houver conflito, preserve segurança e registre a decisão; não implemente escopo de CRM. Leia [ESTADO.md](ESTADO.md), [FLUXO.md](FLUXO.md) e apenas os documentos pertinentes à tarefa. Inglês americano no produto, código, avaliações e commits; documentação interna pode ser em português.
 
-Ao iniciar uma sessão, leia [o estado atual](ESTADO.md) e siga [o fluxo por janela de uso](FLUXO.md). Use o pedido mais recente do usuário para definir a entrega. Se o objetivo do produto ainda estiver em aberto, peça um exemplo de tarefa que o Mark-AI deverá resolver antes de escolher a arquitetura.
+| Agente de desenvolvimento | Responsabilidade |
+|---|---|
+| Lex Luthor | Prioridades, orçamento, critérios de aceite e decisões |
+| Brainiac | Arquitetura, hipóteses científicas, dados e integração |
+| Senhor Frio | Implementação, operação e recuperação |
+| Charada | Avaliação independente, qualidade e regressões |
 
-| Agente | Responsabilidade | O que entrega |
-| --- | --- | --- |
-| Lex Luthor | Planejamento e priorização | Objetivo da etapa, responsável e critério de aceite observável |
-| Brainiac | Arquitetura e integração de IA | Decisão técnica e justificativa quando a etapa exigir modelos ou dados |
-| Senhor Frio | Desenvolvimento e operação | Implementação mínima que atende ao critério de aceite |
-| Charada | Avaliação de IA e qualidade | Resultado da verificação e falhas que ainda precisam de correção |
+Estes são papéis da equipe de desenvolvimento, não os Flowers do produto. Use um responsável por etapa; delegação somente se disponível e autorizada. Trabalhe em branch/worktree isolada, examine código existente antes de adicionar componentes, mantenha mudanças temáticas e teste antes de integrar. Registre hipótese, revisão, evidência, falhas e próxima ação no ESTADO.md. Preserve histórico no Git; não duplique regras nem altere arquivos fora do escopo.
 
-Escolha um responsável por etapa. Os papéis orientam quem faz o trabalho quando a delegação estiver autorizada. Um único agente pode seguir o mesmo fluxo. Registre decisões e resultados diretamente no estado do projeto para que a próxima sessão consiga continuar.
-
-## Ciclo de melhoria do Mark
-
-Comece por uma falha observada no conjunto de desenvolvimento. Registre o identificador do caso, o comportamento esperado e uma hipótese verificável. Altere uma variável e execute o comando de [comparação pareada](README.md#compare-a-proposed-change). Examine também os casos em que ambas as versões falharam. Confirme se a diferença veio da matemática, do formato ou da explicação antes de decidir a próxima mudança.
-
-Registre a revisão testada, os resultados e a decisão em ESTADO.md. Reserve o conjunto final para avaliar a versão selecionada. Mantenha a configuração anterior disponível para reversão. Considere o ajuste de pesos quando os experimentos previstos no plano indicarem que exemplos supervisionados podem corrigir um erro recorrente.
+## Restrições
+- Desenvolver primeiro; treinamento neural somente a partir do fim de 2027 mediante autorização financeira e gates. Testes unitários, tensores sintéticos e verificações CPU sem ajuste de pesos são permitidos agora.
+- Sem modelos, pesos, inferência, professores ou fallback de terceiros no Mark. Frameworks matemáticos e ferramentas de engenharia são permitidos sob licença compatível.
+- Não contratar infraestrutura, usar dados privados para treinamento, executar sistemas físicos ou liberar capacidades sensíveis sem autorização e validação.
+- Não modificar controles de segurança para obter ganhos. Todo acesso é negado por padrão. Não declarar testes, treinamento, agentes ou implantação realizados sem evidência.
+- Para cada mudança: especificação, menor implementação verificável, testes independentes, revisão de segurança, registro de decisão e reversão.
