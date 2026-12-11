@@ -3,6 +3,7 @@ import os
 import sqlite3
 import uuid
 from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 from threading import Event
 
@@ -16,6 +17,19 @@ def _task_id(value):
     if type(value) is not str or not 1 <= len(value) <= 128 or not value.strip():
         raise ValueError("Invalid task ID.")
     return value
+
+
+@dataclass(frozen=True)
+class RegistrySnapshot:
+    global_stopped: bool
+    registered: int
+    retired: int
+    capacity: int
+
+    @property
+    def open_records(self):
+        """Records not explicitly retired; not a count of live processes."""
+        return self.registered - self.retired
 
 
 class PersistentStopSupervisor:
@@ -150,3 +164,30 @@ class PersistentStopSupervisor:
                 raise Cancelled("Supervisor is stopped.")
             self._lineage(db, task_id)
             db.execute("UPDATE tasks SET stopped=1 WHERE id=?", (task_id,))
+
+    def registry_snapshot(self):
+        """Read metadata only, consistently with the controller latch."""
+        with self._transaction() as db:
+            _, stopped = self._state(db)
+            total, retired = db.execute(
+                "SELECT count(*), coalesce(sum(stopped), 0) FROM tasks"
+            ).fetchone()
+            return RegistrySnapshot(stopped, total, retired, MAX_TASKS)
+
+    def reconcile_stopped(self):
+        """Retire globally or ancestrally stopped records, never delete IDs.
+
+        This does not infer process death. A trusted operator must explicitly
+        stop an orphan's task (or the entire controller) before reconciliation.
+        """
+        with self._transaction(write=True) as db:
+            _, stopped = self._state(db)
+            if stopped:
+                db.execute("UPDATE tasks SET stopped=1 WHERE stopped=0")
+            else:
+                db.execute("""WITH RECURSIVE blocked(id) AS (
+                    SELECT id FROM tasks WHERE stopped=1
+                    UNION
+                    SELECT tasks.id FROM tasks JOIN blocked ON tasks.parent=blocked.id
+                ) UPDATE tasks SET stopped=1 WHERE stopped=0 AND id IN (SELECT id FROM blocked)""")
+            return db.execute("SELECT changes()").fetchone()[0]
