@@ -7,6 +7,7 @@ from .compute.backend import CPUBackend, BudgetExceeded, WorkStats
 from .contracts import Audience, Effort, Principal, Request, authorize
 from .security.control import StopSupervisor
 from .neural.decoder import SyntheticDecoder
+from .neural.incremental import IncrementalDecoder
 
 # Temporary CPU-lab caps, not semantic reasoning quality or production quotas.
 LIMITS = MappingProxyType({Effort.LOW: (32, 100_000), Effort.MEDIUM: (48, 1_000_000),
@@ -33,7 +34,7 @@ class DevelopmentRuntime:
         return self.inspect_profile(principal, request, ids, task_id=task_id).logits
 
     def inspect_profile(self, principal: Principal, request: Request, ids, *, task_id: str,
-                        last_only: bool = False):
+                        last_only: bool = False, incremental: bool = False):
         decision = authorize(principal, request)
         if not decision.allowed:
             raise PermissionError(decision.reason)
@@ -48,7 +49,22 @@ class DevelopmentRuntime:
                 raise BudgetExceeded("Input token budget exceeded.")
             backend = CPUBackend(max_work)
             start = perf_counter_ns()
-            result = self._decoder.forward(ids, token=token, backend=backend, last_only=last_only)
+            if type(incremental) is not bool or type(last_only) is not bool:
+                raise ValueError("Invalid inference mode.")
+            if incremental:
+                if not isinstance(ids, (list, tuple)) or not 1 <= len(ids) <= self._decoder.config.context:
+                    raise ValueError("Invalid token sequence.")
+                session = IncrementalDecoder(self._decoder, backend=backend, token=token)
+                try:
+                    result = []
+                    for i, token_id in enumerate(ids):
+                        row = session.step(token_id, output=not last_only or i == len(ids)-1)
+                        if row is not None:
+                            result.append(row)
+                finally:
+                    session.close()
+            else:
+                result = self._decoder.forward(ids, token=token, backend=backend, last_only=last_only)
             elapsed = perf_counter_ns() - start
             values = sum(map(len, result))
             token.checkpoint()
