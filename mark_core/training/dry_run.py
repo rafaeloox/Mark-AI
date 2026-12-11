@@ -31,10 +31,7 @@ class DryRunResult:
     forward_work: WorkStats
 
 
-def inspect_objective(plan, sequences, *, token=None):
-    """Trusted synthetic fixtures only; no optimizer, corpus loader or training loop."""
-    if token is not None:
-        token.checkpoint()
+def validate_batch(plan, sequences):
     if type(plan) is not DryRunPlan or type(sequences) is not tuple or not 1 <= len(sequences) <= 8:
         raise ValueError("Invalid dry-run batch.")
     total = 0
@@ -47,6 +44,14 @@ def inspect_objective(plan, sequences, *, token=None):
         total += len(ids)-1
     if total > plan.max_target_tokens:
         raise ValueError("Dry-run target token limit exceeded.")
+    return total
+
+
+def inspect_objective(plan, sequences, *, token=None):
+    """Trusted synthetic fixtures only; no optimizer, corpus loader or training loop."""
+    if token is not None:
+        token.checkpoint()
+    total = validate_batch(plan, sequences)
     decoder = SyntheticDecoder.create(plan.decoder, seed=plan.seed)
     backend = CPUBackend(plan.max_work_units)
     losses = []
