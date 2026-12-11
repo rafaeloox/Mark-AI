@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from .attention import causal_attention
-from .control import CancellationToken
+from ..security.control import CancellationToken
 
 
 class BudgetExceeded(RuntimeError):

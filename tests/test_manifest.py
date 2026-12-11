@@ -4,7 +4,7 @@ import json
 import unittest
 from dataclasses import replace
 
-from mark_core.manifest import Binding, Manifest, Shard, Tensor, MAX_U64, raw_bytes
+from mark_core.storage.manifest import Binding, Manifest, Shard, Tensor, MAX_U64, raw_bytes
 
 
 def virtual(count, dtype="bf16"):

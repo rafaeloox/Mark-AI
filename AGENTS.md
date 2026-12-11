@@ -21,3 +21,4 @@ Estes são papéis da equipe de desenvolvimento, não os Flowers do produto. Use
 - Eficiência computacional, energética, de dados e raciocínio é requisito transversal: siga [EFFICIENCY.md](docs/architecture/EFFICIENCY.md), compare qualidade e custo, não economize removendo segurança/verificação e não invente medições de energia.
 
 - Compreender intenção, questionar dúvidas materiais e decisões não delegadas, verificar a entrega e preservar autorização independente conforme [INTENT-DECISION.md](docs/cognition/INTENT-DECISION.md).
+- Respeitar a organização por domínio em [CODE-ORGANIZATION.md](docs/engineering/CODE-ORGANIZATION.md). Consultar módulos e testes existentes antes de criar código; não duplicar implementações nem introduzir dependências circulares. Novos domínios exigem revisão da matriz de dependências e justificativa. Executar `python -m unittest discover -v` a partir da raiz.

@@ -5,7 +5,7 @@ from contextlib import redirect_stdout
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from mark import compare, read_cases
+from mark_core.legacy.cli import compare, read_cases
 
 
 class ComparisonTests(unittest.TestCase):
@@ -18,7 +18,7 @@ class ComparisonTests(unittest.TestCase):
             for passed in pair:
                 replies.append(case["expected"] if passed else "incorrect")
         output = io.StringIO()
-        with patch("mark.ask", side_effect=replies) as ask, redirect_stdout(output):
+        with patch("mark_core.legacy.cli.ask", side_effect=replies) as ask, redirect_stdout(output):
             status = compare(args)
         for index, case in enumerate(cases):
             self.assertEqual(ask.call_args_list[index * 2].args, (8000, "a", case["input"], "off"))

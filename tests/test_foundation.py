@@ -3,10 +3,10 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from itertools import repeat
-from mark_core.attention import causal_attention
+from mark_core.compute.attention import causal_attention
 from mark_core.contracts import MODELS, Audience, Effort, Grant, Principal, Request, authorize
-from mark_core.control import Cancelled, StopSupervisor
-from mark_core.tokenizer import ByteTokenizer
+from mark_core.security.control import Cancelled, StopSupervisor
+from mark_core.neural.tokenizer import ByteTokenizer
 
 
 class CatalogTests(unittest.TestCase):

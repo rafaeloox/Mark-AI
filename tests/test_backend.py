@@ -3,10 +3,10 @@ import unittest
 from dataclasses import replace
 from unittest.mock import patch
 
-from mark_core.backend import BudgetExceeded, CPUBackend
+from mark_core.compute.backend import BudgetExceeded, CPUBackend
 from mark_core.contracts import Audience, Effort, Grant, Principal, Request
-from mark_core.control import Cancelled, StopSupervisor
-from mark_core.decoder import DecoderConfig, SyntheticDecoder
+from mark_core.security.control import Cancelled, StopSupervisor
+from mark_core.neural.decoder import DecoderConfig, SyntheticDecoder
 from mark_core.runtime import DevelopmentRuntime
 
 
@@ -19,7 +19,7 @@ class BackendTests(unittest.TestCase):
 
     def test_budget_rejects_before_kernel(self):
         b = CPUBackend(3)
-        with patch("mark_core.backend.linear", side_effect=AssertionError("Executed")):
+        with patch("mark_core.compute.backend.linear", side_effect=AssertionError("Executed")):
             with self.assertRaises(BudgetExceeded):
                 b.linear([1, 2], [[1, 2], [3, 4]])
         self.assertEqual(b.stats().work_units, 0)

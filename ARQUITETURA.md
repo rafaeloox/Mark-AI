@@ -26,3 +26,6 @@ Identidade → política → roteamento → orçamento → modelo próprio → f
 
 ## Aceite inicial
 Configurações reproduzíveis, testes CPU, nenhum download implícito de pesos, rede externa negada no processo de inferência, limites de recursos, cancelamento, validação de entradas e testes de isolamento.
+
+## Organização física
+A estrutura dos módulos e as dependências permitidas são normatizadas em [CODE-ORGANIZATION.md](docs/engineering/CODE-ORGANIZATION.md). A composição do runtime fica separada das operações matemáticas, cognição, segurança e armazenamento; o legado não é dependência do núcleo neural.

@@ -1,7 +1,7 @@
 import unittest
 from dataclasses import replace
 
-from mark_core.intent import Evidence, Gate, Intent, Risk, assess, assess_delivery
+from mark_core.cognition.intent import Evidence, Gate, Intent, Risk, assess, assess_delivery
 
 
 class IntentTests(unittest.TestCase):

@@ -1,6 +1,6 @@
 """Small, bounded CPU oracle for causal scaled dot-product attention."""
 import math
-from .control import CancellationToken
+from ..security.control import CancellationToken
 
 
 def causal_attention(q, k, v, *, token: CancellationToken | None = None):

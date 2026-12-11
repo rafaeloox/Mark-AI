@@ -6,7 +6,7 @@ import math
 import re
 from dataclasses import dataclass
 
-from .contracts import MODELS
+from ..contracts import MODELS
 
 MAX_U64 = (1 << 64) - 1
 MAX_RECORDS = 4096

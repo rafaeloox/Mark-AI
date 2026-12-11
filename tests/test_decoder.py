@@ -4,10 +4,10 @@ from dataclasses import replace
 from unittest.mock import patch
 
 from mark_core.contracts import Audience, Effort, Grant, Principal, Request
-from mark_core.control import Cancelled, CancellationToken, StopSupervisor
-from mark_core.decoder import DecoderConfig, SyntheticDecoder, rms_norm, rotary, silu
+from mark_core.security.control import Cancelled, CancellationToken, StopSupervisor
+from mark_core.neural.decoder import DecoderConfig, SyntheticDecoder, rms_norm, rotary, silu
 from mark_core.runtime import DevelopmentRuntime
-from mark_core.tokenizer import ByteTokenizer
+from mark_core.neural.tokenizer import ByteTokenizer
 
 
 class DecoderTests(unittest.TestCase):
