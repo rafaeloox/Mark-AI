@@ -3,7 +3,7 @@ import math
 from dataclasses import dataclass
 from typing import Protocol
 
-from .attention import causal_attention
+from .attention import attention_step, causal_attention
 from ..security.control import CancellationToken
 
 
@@ -18,6 +18,7 @@ class TensorBackend(Protocol):
     def residual(self, left, right): ...
     def swiglu(self, gate, up): ...
     def attention(self, q, k, v, *, token: CancellationToken | None = None): ...
+    def attention_step(self, query, keys, values, *, token: CancellationToken | None = None): ...
 
 
 def linear(row, weights):
@@ -103,3 +104,8 @@ class CPUBackend:
         pairs = len(q)*(len(q)+1)//2
         self._charge(mac=pairs*(len(q[0])+len(v[0])), elements=pairs)
         return causal_attention(q, k, v, token=token)
+
+    def attention_step(self, query, keys, values, *, token=None):
+        pairs = len(keys)
+        self._charge(mac=pairs*(len(query)+len(values[0])), elements=pairs)
+        return attention_step(query, keys, values, token=token)

@@ -110,8 +110,13 @@ class SyntheticDecoder:
         for row, attn in zip(rows, joined, strict=True):
             if token is not None:
                 token.checkpoint()
-            x = backend.residual(row, backend.linear(attn, w.out))
-            norm = backend.rms_norm(x, w.ff_norm)
-            hidden = backend.swiglu(backend.linear(norm, w.gate), backend.linear(norm, w.up))
-            result.append(backend.residual(x, backend.linear(hidden, w.down)))
+            result.append(finish_block(row, attn, w, backend))
         return result
+
+
+def finish_block(row, attention, weights, backend):
+    """Shared output projection, residual and feed-forward operations."""
+    x = backend.residual(row, backend.linear(attention, weights.out))
+    norm = backend.rms_norm(x, weights.ff_norm)
+    hidden = backend.swiglu(backend.linear(norm, weights.gate), backend.linear(norm, weights.up))
+    return backend.residual(x, backend.linear(hidden, weights.down))
