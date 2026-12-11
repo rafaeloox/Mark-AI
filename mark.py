@@ -5,7 +5,10 @@ import http.client
 import json
 import math
 from pathlib import Path
+import subprocess
 import sys
+
+from media_models import FORMATS, generate
 import time
 
 
@@ -124,14 +127,23 @@ def compare(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="operation", required=True)
-    power = commands.add_parser("modexp", help="Compute a modular power.")
-    curve = commands.add_parser("double", help="Double a point on a short Weierstrass curve.")
-    for command, names in ((power, ("base", "exponent", "modulus")), (curve, ("p", "a", "b", "x", "y"))):
-        for name in names:
-            command.add_argument(name, type=int)
-    hkdf = commands.add_parser("hkdf", help="Count expansion blocks for a requested byte length.")
-    hkdf.add_argument("algorithm", choices=("sha256", "sha384"))
-    hkdf.add_argument("length", type=int)
+    def math_commands(group):
+        power = group.add_parser("modexp", help="Compute a modular power.")
+        curve = group.add_parser("double", help="Double a point on a short Weierstrass curve.")
+        for command, names in ((power, ("base", "exponent", "modulus")), (curve, ("p", "a", "b", "x", "y"))):
+            for name in names:
+                command.add_argument(name, type=int)
+        hkdf = group.add_parser("hkdf", help="Count expansion blocks for a requested byte length.")
+        hkdf.add_argument("algorithm", choices=("sha256", "sha384"))
+        hkdf.add_argument("length", type=int)
+
+    math_commands(commands)
+    isaac = commands.add_parser("isaac", help="Run Isaac's exact math tools.")
+    math_commands(isaac.add_subparsers(dest="math_operation", required=True))
+    media = commands.add_parser("generate", help="Generate a local media sample.")
+    media.add_argument("name", type=str.lower, choices=sorted(FORMATS))
+    media.add_argument("output")
+    media.add_argument("--seed", type=int, default=0)
     bench = commands.add_parser("evaluate", help="Score a local model on exact output format.")
     chat = commands.add_parser("ask", help="Ask a local model a math question.")
     chat.add_argument("question")
@@ -147,6 +159,12 @@ def main():
         paired.add_argument(f"--{role}-mode", choices=("default", "on", "off"), default="default")
     args = parser.parse_args()
     try:
+        if args.operation == "generate":
+            generate(args.name, args.output, args.seed)
+            print(args.output)
+            return 0
+        if args.operation == "isaac":
+            args.operation = args.math_operation
         if args.operation == "compare":
             if not all(1 <= port <= 65535 for port in (args.baseline_port, args.candidate_port)):
                 raise ValueError("Invalid port.")
@@ -168,7 +186,7 @@ def main():
             result = hkdf_blocks(args.algorithm, args.length)
         print(result)
         return 0
-    except (ValueError, OSError, http.client.HTTPException) as exc:
+    except (ValueError, OSError, subprocess.SubprocessError, http.client.HTTPException) as exc:
         parser.exit(2, f"Error: {exc}\n")
 
 

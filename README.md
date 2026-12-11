@@ -40,3 +40,18 @@ python mark.py compare --baseline nvidia/NVIDIA-Nemotron-Nano-9B-v2 --baseline-m
 Each development case goes to both configurations. For separate local servers, set `--baseline-port` and `--candidate-port`. The report lists gains, regressions, shared successes, and shared failures. Exit code 1 means at least one previously passing case failed. Exit code 0 means the run completed without a new exact-match failure, even if both configurations still failed every case. An execution error exits with 2 and the partial report has no summary.
 
 Record model revisions, server settings, the hypothesis, and the observed trade-offs. Recheck apparent gains across repeated runs. Review explanation quality and latency separately before evaluating a finalist on the held-out suite.
+
+## Model family
+
+These first media prototypes generate small files locally on CPU. Each fits a first-order Markov model to its own small set of synthetic symbol sequences, samples a new sequence, and renders it. The training examples and renderers are in `media_models.py`. A seed controls the variation. They generate procedural samples with fixed styles and do not accept text prompts.
+
+| Name | Output | Try it |
+| --- | --- | --- |
+| Pew | Short synthesized sound effect, 16 kHz mono WAV | `python mark.py generate Pew effect.wav --seed 7` |
+| Neko | Synthesized melody, 16 kHz mono WAV | `python mark.py generate Neko melody.wav --seed 7` |
+| Lily | Warm, symmetric color mosaic, 128 × 128 PNG | `python mark.py generate Lily mosaic.png --seed 7` |
+| Ravena | Dark, symmetric color mosaic, 128 × 128 PNG | `python mark.py generate Ravena dusk.png --seed 7` |
+| Popcorn | Four-second motion study, 64 × 64 H.264 MP4 | `python mark.py generate Popcorn motion.mp4 --seed 7` |
+| Isaac | Exact modular arithmetic, point doubling, and HKDF block counts | `python mark.py isaac modexp 5 3 7` |
+
+Popcorn requires FFmpeg with the libx264 encoder. Use a fresh output filename for each generation. Isaac exposes the existing arithmetic engine under its product name. The local language model connection remains a separate experimental interface.
