@@ -1,6 +1,6 @@
 # Proposta de arquitetura do Mark-AI
 
-A hipótese inicial é uma tarefa de geração de texto em português. A seleção do modelo depende do exemplo de uso da fase 1 do [plano](PLANO.md). Se a entrada principal for áudio, imagem ou uma tabela para previsão numérica, Brainiac deve rever essa hipótese.
+A primeira tarefa é resolver em português problemas matemáticos de criptografia da internet. Os [casos de desenvolvimento](avaliacao/criptografia.jsonl) incluem aritmética modular, curvas elípticas e expansão de chaves. A seleção do modelo depende do exemplo de uso da fase 1 do [plano](PLANO.md). Se a entrada principal for áudio, imagem ou uma tabela para previsão numérica, Brainiac deve rever essa hipótese.
 
 ## Decisões para o protótipo
 
@@ -40,4 +40,4 @@ Se os testes mostrarem erros recorrentes que exemplos supervisionados possam cor
 
 ## Próxima decisão
 
-Lex Luthor registra uma entrada realista e a resposta esperada. Brainiac verifica hardware disponível, orçamento e restrições de envio de dados para confirmar a viabilidade do primeiro teste. Os experimentos seguem o [fluxo por janela](FLUXO.md).
+Brainiac verifica hardware disponível, orçamento e restrições de envio de dados para confirmar a viabilidade do primeiro teste. Os experimentos seguem o [fluxo por janela](FLUXO.md).

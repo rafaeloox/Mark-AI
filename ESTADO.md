@@ -4,14 +4,14 @@ Atualize este arquivo no lugar ao encerrar uma etapa ou antes de pausar. Mantenh
 
 | Campo | Registro atual |
 | --- | --- |
-| Etapa | Definir o primeiro caso de uso do Mark-AI |
-| Situação | Aguardando definição do usuário |
-| Responsável | Lex Luthor |
-| Critério de aceite | Registrar quem vai usar o Mark-AI, um exemplo de entrada e o resultado esperado |
+| Etapa | Preparar a avaliação de matemática aplicada à criptografia da internet |
+| Situação | Três casos de desenvolvimento com gabarito preparados |
+| Responsável | Charada |
+| Critério de aceite | Resposta em português com resultado exato e método de conferência coerente |
 | Concluído | Papéis da equipe e fluxo por janela documentados em [AGENTS.md](AGENTS.md) e [FLUXO.md](FLUXO.md) |
-| Planejamento | [Fases de desenvolvimento e treinamento](PLANO.md) documentadas. Execução aguarda o primeiro caso de uso. |
+| Planejamento | [Fases de desenvolvimento e treinamento](PLANO.md) documentadas. Fase 2 em andamento. |
 | Arquitetura | [Decisões para o protótipo](ARQUITETURA.md#decisões-para-o-protótipo) consolidadas. Primeiro teste previsto com Nemotron. Escolha para o piloto pendente de medição. |
-| Evidência | Guias na branch `main` |
-| Verificação pendente | Validar o primeiro caso de uso com o usuário |
+| Evidência | [Exemplos com resultados esperados](avaliacao/criptografia.jsonl) |
+| Verificação pendente | Medir a qualidade das respostas do modelo |
 | Cota disponível e renovação | Desconhecidas |
-| Próxima ação | Perguntar ao usuário qual tarefa deseja resolver primeiro e como seria uma boa resposta do Mark-AI |
+| Próxima ação | Preparar casos inéditos separados e comparar as respostas finais usando apenas o campo entrada como prompt. |
