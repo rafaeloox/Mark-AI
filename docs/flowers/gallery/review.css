@@ -1,0 +1,32 @@
+* { box-sizing: border-box }
+body { margin:0; color:#223a30; background:#faf9f4; font:1rem/1.5 system-ui,sans-serif }
+main { max-width:980px; margin:auto; padding:clamp(20px,5vw,64px) }
+header { padding-bottom:16px; border-bottom:1px solid #ccd2c7 }
+h1 { font:normal clamp(48px,9vw,90px)/1 Georgia,serif; margin:32px 0 0 }
+section { display:grid; grid-template-columns:3fr 2fr; gap:32px; align-items:center; margin-top:32px }
+button { color:inherit; cursor:pointer; font:inherit }
+button:focus-visible { outline:3px solid #804717; outline-offset:3px }
+#stage { width:100%; background:#eaf0e7; border:1px solid #c4d1c2; border-radius:16px; min-height:260px }
+#rig svg { width:min(80%,280px); vertical-align:middle }
+#controls { display:flex; flex-wrap:wrap; gap:8px }
+#controls button { border:1px solid #7b8d7f; border-radius:6px; background:transparent; padding:8px 14px; min-height:44px }
+#controls [aria-pressed=true] { color:white; background:#345642 }
+#status { font-weight:600 }
+#body { transform-origin:80px 111px }
+#crown { transform-origin:80px 84px }
+#face { transform-origin:80px 87px }
+[data-state=idle] #body { animation:breathe 3s ease-in-out infinite alternate }
+[data-state=thinking] #body { transform:rotate(-8deg) }
+[data-state=thinking] #face { transform:translate(3px,-2px) }
+[data-state=executing] #body { transform:rotate(5deg) }
+[data-state=executing] #crown { animation:tilt .65s ease-in-out infinite alternate }
+[data-state=complete] #body { transform:translateY(-6px); animation:rise .38s ease-out }
+[data-state=interacting] #body { transform:rotate(10deg); animation:nod .45s ease-out }
+[data-state=error] #body { transform:scale(1.05,.86) }
+[data-state=error] #mouth { transform:translateY(192px) scaleY(-1) }
+@keyframes breathe { to { transform:scale(1.015,1.035) } }
+@keyframes tilt { to { transform:rotate(-12deg) } }
+@keyframes rise { from { transform:translateY(2px) } }
+@keyframes nod { 50% { transform:rotate(-7deg) } }
+@media (prefers-reduced-motion:reduce) { #stage [id] { animation:none } }
+@media (max-width:640px) { section { grid-template-columns:1fr; gap:8px } }

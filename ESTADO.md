@@ -18,3 +18,7 @@
 | Responsável da etapa | Senhor Frio; execução individual, sem alegação de delegação |
 
 Leia [PLANO.md](PLANO.md) e [FLUXO.md](FLUXO.md). Registrar fatos observados, revisão, falhas e próxima ação. Histórico anterior permanece no Git.
+
+### Flowers · revisão visual provisória do Lotus
+
+Hipótese verificada na branch feat/flowers-lotus: SVG e CSS nativos cobrem seis estados visuais interrompíveis em uma galeria isolada, sem dependência do núcleo. Manifesto, comparação e contrato em docs/flowers/gallery/. Chromium headless passou em 1280×800 e 390×844 com e sem movimento reduzido. O teste detectou uma falha de especificidade CSS, corrigida antes da repetição. Suíte da raiz: 138 testes, 7 ignorados, nenhum erro. Revisão de escopo: recursos locais, sem comandos operacionais ou serviços externos. Próxima ação: incorporar o original e o guia, verificar legibilidade em tamanho pequeno e solicitar revisão visual. Cota e renovação desconhecidas.

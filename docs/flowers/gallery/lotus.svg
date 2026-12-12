@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <ellipse cx="80" cy="119" rx="31" ry="4" fill="#d1dbd3"/>
+  <g id="body">
+    <rect x="47" y="65" width="66" height="48" rx="23" fill="#d4e4d8" stroke="#365645" stroke-width="3"/>
+    <g id="crown" fill="#a2bead" stroke="#365645" stroke-width="3">
+      <path d="M80 72 Q53 72 52 51 Q71 50 80 72Z"/>
+      <path d="M80 72 Q81 47 102 44 Q105 63 80 72Z"/>
+    </g>
+    <g id="face" stroke="#293f33" stroke-width="4" stroke-linecap="round">
+      <path d="M66 85v3m28-3v3"/><path id="mouth" d="M75 95q5 4 10 0" stroke-width="2.5"/>
+    </g>
+  </g>
+</svg>
