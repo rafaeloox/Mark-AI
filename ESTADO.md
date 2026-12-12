@@ -46,3 +46,7 @@ Base local limpa e remota conferida em 4a3e481. A galeria passou a usar exclusiv
 ### Coleção aprovada · Flower 07–12
 
 Seis rigs próprios integrados com as cores do ZIP aprovado e articulações do guia de movimento. Comparação de repouso em dois fundos e 32/48/160 px. Chromium passou nos seis estados, interação, recuperação e movimento reduzido em 12 percursos nos seis novos IDs. Export portátil desta etapa testado. Total de rigs: 12/24. Aprovação visual das animações e Safari físico pendentes.
+
+### Coleção aprovada · Flower 13–18
+
+Seis rigs próprios integrados com as cores do ZIP aprovado e articulações do guia de movimento. Comparação de repouso em dois fundos e 32/48/160 px. Chromium passou nos seis estados, interação, recuperação e movimento reduzido em 12 percursos nos seis novos IDs. Export portátil desta etapa testado. Total de rigs: 18/24. Aprovação visual das animações e Safari físico pendentes.

@@ -98,32 +98,50 @@
   {
     "id": "flower-13",
     "name": "Flower 13",
-    "review": "awaiting-rig"
+    "review": "rig-review",
+    "asset": "rigs/flower-13.svg",
+    "integrity": "sha256-lPmrP1tUjsPWlJ20FpodX10ZMOF1fGf3ku+vm992PNw=",
+    "gesture": "Rock from the left support to the right"
   },
   {
     "id": "flower-14",
     "name": "Flower 14",
-    "review": "awaiting-rig"
+    "review": "rig-review",
+    "asset": "rigs/flower-14.svg",
+    "integrity": "sha256-93SKCzxqnTD+RwazzGCKDVLCsRv4S8jpYAgxk9ooP04=",
+    "gesture": "Compress the rings from outside inward"
   },
   {
     "id": "flower-15",
     "name": "Flower 15",
-    "review": "awaiting-rig"
+    "review": "rig-review",
+    "asset": "rigs/flower-15.svg",
+    "integrity": "sha256-te8Lk8LiqmK0up3L7hy6GhLefTKY+A1dpgI3e/RORjI=",
+    "gesture": "Lift both corners of the blue fan"
   },
   {
     "id": "flower-16",
     "name": "Flower 16",
-    "review": "awaiting-rig"
+    "review": "rig-review",
+    "asset": "rigs/flower-16.svg",
+    "integrity": "sha256-1Zc5zYYupjzUJb99Z1sQ6oc4unW3u1YmwcPeFaS4G+A=",
+    "gesture": "Slide the tilted center diagonally"
   },
   {
     "id": "flower-17",
     "name": "Flower 17",
-    "review": "awaiting-rig"
+    "review": "rig-review",
+    "asset": "rigs/flower-17.svg",
+    "integrity": "sha256-I531eLqkbxB0nhRBCCdNWaPNujILWymRd6PFDZvHe88=",
+    "gesture": "Raise the orange arc and open the cup"
   },
   {
     "id": "flower-18",
     "name": "Flower 18",
-    "review": "awaiting-rig"
+    "review": "rig-review",
+    "asset": "rigs/flower-18.svg",
+    "integrity": "sha256-V/RXQIRTq2TGerLY2r4cT7cW5OuhuWmCw7OiHx9hDvc=",
+    "gesture": "Extend the blue lance before the green base"
   },
   {
     "id": "flower-19",

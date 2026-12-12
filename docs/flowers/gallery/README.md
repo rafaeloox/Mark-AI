@@ -20,6 +20,12 @@ versioned SHA-256 integrity pins. Entries awaiting a rig have no avatar or contr
 | 10 | The ivory opening tips up around the narrow base. |
 | 11 | The violet lobes bow above the gold base. |
 | 12 | The gold column points right and settles. |
+| 13 | The violet star shifts from the left support to the right. |
+| 14 | The three orange and yellow rings compress in sequence. |
+| 15 | The blue fan lifts both corners around its lower vertex. |
+| 16 | The tilted center slides toward the upper right. |
+| 17 | The orange arc rises, followed by the ivory cup edges. |
+| 18 | The blue lance extends before the green base advances. |
 
 The shared event reducer drives all six states. Start activity and Continue
 advance the simulated sequence. Cancel, Simulate failure, Retry and Dismiss

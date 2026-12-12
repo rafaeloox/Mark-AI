@@ -113,3 +113,40 @@ summary:focus-visible { outline:3px solid #804717 }
 [data-state=error] .flower-12 .column { transform:rotate(9deg) }
 [data-state=executing] .flower-12 .column { animation:point-column 300ms ease-in-out both }
 @keyframes point-column { 0% { transform:none } 53% { transform:rotate(5deg) } 100% { transform:rotate(2deg) } }
+
+.flower-13 .form { transform-origin:140px 239px }
+[data-state=executing] .flower-13 .form { transform:rotate(4deg); transition:transform 340ms ease-in-out 0ms }
+[data-state=error] .flower-13 .form { transform:rotate(-3deg) }
+.flower-14 .outer { transform-origin:160px 166px }
+[data-state=executing] .flower-14 .outer { transform:scale(.96); transition:transform 90ms ease-in-out 0ms }
+[data-state=error] .flower-14 .outer { transform:scale(.95) }
+.flower-14 .middle { transform-origin:160px 166px }
+[data-state=executing] .flower-14 .middle { transform:scale(.95); transition:transform 90ms ease-in-out 90ms }
+[data-state=error] .flower-14 .middle { transform:scale(.93) }
+.flower-14 .inner { transform-origin:160px 166px }
+[data-state=executing] .flower-14 .inner { transform:scale(.94); transition:transform 90ms ease-in-out 180ms }
+[data-state=error] .flower-14 .inner { transform:scale(.9) }
+.flower-15 .fan-l { transform-origin:160px 246px }
+[data-state=executing] .flower-15 .fan-l { transform:rotate(3deg); transition:transform 280ms ease-in-out 0ms }
+[data-state=error] .flower-15 .fan-l { transform:rotate(-3deg) }
+.flower-15 .fan-r { transform-origin:160px 246px }
+[data-state=executing] .flower-15 .fan-r { transform:rotate(-3deg); transition:transform 280ms ease-in-out 0ms }
+[data-state=error] .flower-15 .fan-r { transform:rotate(3deg) }
+.flower-16 .core { transform-origin:135px 220px }
+[data-state=executing] .flower-16 .core { transform:translate(5px,-5px); transition:transform 210ms ease-in-out 0ms }
+[data-state=error] .flower-16 .core { transform:translate(-4px,3px) }
+.flower-17 .dots { transform-origin:160px 226px }
+[data-state=executing] .flower-17 .dots { transform:translateY(-5px); transition:transform 200ms ease-in-out 0ms }
+[data-state=error] .flower-17 .dots { transform:translateY(4px) }
+.flower-17 .cup-l { transform-origin:160px 226px }
+[data-state=executing] .flower-17 .cup-l { transform:rotate(-3deg); transition:transform 120ms ease-in-out 200ms }
+[data-state=error] .flower-17 .cup-l { transform:rotate(2deg) }
+.flower-17 .cup-r { transform-origin:160px 226px }
+[data-state=executing] .flower-17 .cup-r { transform:rotate(3deg); transition:transform 120ms ease-in-out 200ms }
+[data-state=error] .flower-17 .cup-r { transform:rotate(-2deg) }
+.flower-18 .lance { transform-origin:146px 209px }
+[data-state=executing] .flower-18 .lance { transform:translateX(7px); transition:transform 190ms ease-in-out 0ms }
+[data-state=error] .flower-18 .lance { transform:rotate(3deg) }
+.flower-18 .base { transform-origin:146px 209px }
+[data-state=executing] .flower-18 .base { transform:translateX(3px); transition:transform 90ms ease-in-out 190ms }
+[data-state=error] .flower-18 .base { transform:none }
