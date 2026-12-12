@@ -8,7 +8,7 @@ Serve this directory with `python -m http.server 3000 --bind 127.0.0.1` and open
 | Rive | Editor-authored rigs and state machines support blended reactions. Handoff requires the editable project, exported asset and input bindings. | Vector detail still needs optical review. The web renderer adds a JS/Wasm runtime. Strong candidate if the approved rig needs continuous blending. |
 | Lottie | Author a timeline in After Effects and export with Bodymovin. A controller can play named segments and manage interrupted transitions. | SVG rendering preserves vector outlines for supported effects. Conversion and layer count affect fidelity and player cost. Suits a supplied linear animation. |
 
-Selected native SVG for six discrete preview states. Total served source payload is 5,518 bytes before compression or HTTP headers. Other players were assessed architecturally. Frame time, memory and comparative energy remain unmeasured.
+Selected native SVG for six discrete preview states. The gallery loads local HTML, CSS, JavaScript, a manifest and one integrity-pinned SVG. Other players were assessed architecturally. Frame time, memory and comparative energy remain unmeasured.
 
 ## Art handoff
 
@@ -21,3 +21,17 @@ Replace the SVG and adapt the pose selectors in review.css together. Supply per-
 ## Verification
 
 Run `python docs/flowers/gallery/check_browser.py` from the repository root with Python Playwright and Chromium. It serves loopback on an ephemeral port, exercises all states, interrupts and replays timed reactions, checks reduced motion, and captures desktop and mobile-size screenshots under /tmp. Run the repository suite with `python -m unittest discover -v`. Reverting this branch's commit removes the gallery.
+
+## Event walkthrough
+
+Start activity enters thinking. Continue advances to executing and then complete.
+Cancel from either active phase returns to rest. Simulate failure enters error.
+Retry resumes thinking and Dismiss returns to rest. Greeting interrupts an active
+phase and returns to rest after its timer. Error persists until retry or dismissal.
+Repeated greetings restart the timer. Unsupported events leave the clock and pose
+untouched. The separate review disclosure lets a reviewer override any pose.
+
+The rig keeps its DOM identity across state changes. Its approved-for-testing byte
+digest is pinned in the versioned manifest. Update the digest only after inspecting
+a replacement vector. Final artwork awaits the revised design handoff.
+Run the pure reducer checks with `node docs/flowers/gallery/check_machine.mjs`.

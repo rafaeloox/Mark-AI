@@ -2,9 +2,38 @@
   "id": "lotus",
   "artStatus": "provisional",
   "asset": "./lotus.svg",
-  "viewBox": [0, 0, 160, 160],
-  "anchors": {"body": [80, 111], "crown": [80, 84], "face": [80, 87]},
-  "states": {"idle":"Rest","thinking":"Thinking","executing":"Executing","complete":"Complete","interacting":"Interaction","error":"Error"},
+  "viewBox": [
+    0,
+    0,
+    160,
+    160
+  ],
+  "anchors": {
+    "body": [
+      80,
+      111
+    ],
+    "crown": [
+      80,
+      84
+    ],
+    "face": [
+      80,
+      87
+    ]
+  },
+  "states": {
+    "idle": "Rest",
+    "thinking": "Thinking",
+    "executing": "Executing",
+    "complete": "Complete",
+    "interacting": "Interaction",
+    "error": "Error"
+  },
   "initial": "idle",
-  "settleMs": {"complete": 1400, "interacting": 850}
+  "settleMs": {
+    "complete": 1400,
+    "interacting": 850
+  },
+  "integrity": "sha256-UuAOR1qIelP/xpAqtn6p62sezT7+bbzODMHvBYUWVhI="
 }

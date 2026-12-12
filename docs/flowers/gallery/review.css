@@ -30,3 +30,9 @@ button:focus-visible { outline:3px solid #804717; outline-offset:3px }
 @keyframes nod { 50% { transform:rotate(-7deg) } }
 @media (prefers-reduced-motion:reduce) { #stage [id] { animation:none } }
 @media (max-width:640px) { section { grid-template-columns:1fr; gap:8px } }
+#events { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px }
+#events button, summary { min-height:44px; padding:8px 12px }
+#events button { background:#fff; border:1px solid #7b8d7f; border-radius:6px }
+#events [aria-disabled=true] { color:#62675e; background:transparent; border-style:dashed; cursor:default }
+summary { cursor:pointer }
+summary:focus-visible { outline:3px solid #804717 }

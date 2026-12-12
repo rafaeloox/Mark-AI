@@ -22,3 +22,7 @@ Leia [PLANO.md](PLANO.md) e [FLUXO.md](FLUXO.md). Registrar fatos observados, re
 ### Flowers · revisão visual provisória do Lotus
 
 Hipótese verificada na branch feat/flowers-lotus: SVG e CSS nativos cobrem seis estados visuais interrompíveis em uma galeria isolada, sem dependência do núcleo. Manifesto, comparação e contrato em docs/flowers/gallery/. Chromium headless passou em 1280×800 e 390×844 com e sem movimento reduzido. O teste detectou uma falha de especificidade CSS, corrigida antes da repetição. Suíte da raiz: 138 testes, 7 ignorados, nenhum erro. Revisão de escopo: recursos locais, sem comandos operacionais ou serviços externos. Próxima ação: incorporar o original e o guia, verificar legibilidade em tamanho pequeno e solicitar revisão visual. Cota e renovação desconhecidas.
+
+### Lotus · percurso por eventos
+
+O redutor puro controla início, progresso, interrupção, saudação, falha, recuperação e retorno temporizado. Os controles de poses estão em uma área de revisão separada. A mesma instância SVG é preservada, com fonte local e digest SHA-256 conferido antes da importação. Testes do redutor e do percurso na interface cobrem teclado, foco visível, toque emulado, nome acessível e movimento reduzido. O Chromium passou em quatro configurações; a suíte da raiz continuou com 138 testes e 7 ignorados. WebKit do Playwright indisponível. Próxima etapa visual depende do novo desenho de Rafael.
