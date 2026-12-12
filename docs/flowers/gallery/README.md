@@ -1,37 +1,37 @@
-# Lotus motion review
+# Flowers character review
 
-Serve this directory with `python -m http.server 3000 --bind 127.0.0.1` and open the loopback root. The static gallery uses local files only. Its controls simulate presentation states. The provisional SVG follows Lotus-compacto.png and Lotus-poses.png.
+Serve this directory with `python -m http.server 3000 --bind 127.0.0.1`.
+The cast selector supports all 24 working names. A character with awaiting-art
+status has no rig or motion controls. The first six vector studies follow the
+original 24-character catalog, with the family lineup and biome sheet as secondary
+references. Final PNG and movement-sheet comparisons remain pending for each.
 
-| Candidate | Interaction and authorship | Small-size review and runtime |
-|---|---|---|
-| SVG + CSS / Web Animations | DOM groups accept direct poses. CSS handles this timeline. Web Animations offers explicit seeking if needed later. Designers can export named groups and review timing in the browser. | Browser-native vector rendering. Fine strokes need optical review. No player download. |
-| Rive | Editor-authored rigs and state machines support blended reactions. Handoff requires the editable project, exported asset and input bindings. | Vector detail still needs optical review. The web renderer adds a JS/Wasm runtime. Strong candidate if the approved rig needs continuous blending. |
-| Lottie | Author a timeline in After Effects and export with Bodymovin. A controller can play named segments and manage interrupted transitions. | SVG rendering preserves vector outlines for supported effects. Conversion and layer count affect fidelity and player cost. Suits a supplied linear animation. |
+## Character handoff
 
-Selected native SVG for six discrete preview states. The gallery loads local HTML, CSS, JavaScript, a manifest and one integrity-pinned SVG. Other players were assessed architecturally. Frame time, memory and comparative energy remain unmeasured.
+Each catalog entry has a stable ID, display name and review status. Vector studies
+add one self-contained, locally reviewed SVG in rigs/, a SHA-256 integrity pin,
+a gesture description and six fold-group transforms. The body and eyes retain
+their state cues across characters. The current rigs share a 160 × 160 viewBox
+and body, fold and eyes class hooks. Review movement, silhouette and expression at
+32, 48 and 160 CSS pixels on both surfaces. The reference PNGs stay out of the
+runtime. Review status must be changed explicitly after owner feedback.
 
-## Art handoff
+## Controls and export
 
-Use the canonical ID `lotus` and the 480 × 480 viewBox. Body, fold and eyes share the pivots recorded in the manifest. The single outer contour stays intact. Rest rocks on a 4 s cycle; thinking raises the eyes before the fold; execution leans forward twice in 1.7 s; completion settles with arched eyes; interaction tilts over 320 ms; error holds a lowered gaze. Reduced motion shows the static poses. Completion and interaction return to rest after 1400 and 850 ms.
+Start activity, Continue, Cancel, Simulate failure, Retry and Dismiss feed the
+shared event reducer. A greeting interrupts active phases. Error waits for retry
+or dismissal. Completion and interaction settle after 1400 and 850 ms. Controls
+inside Review individual poses are manual overrides. Reduced motion removes
+animation and interpolation while retaining the chosen pose and its text label.
 
-The actual-size grid repeats the active state at 32, 48 and 160 CSS pixels on light and dark surfaces. Text contrast is 13.05:1 and 14.48:1 respectively. Generate an offline copy with `python docs/flowers/gallery/export_html.py /tmp/Lotus-review.html`. The exporter checks the same SVG digest before embedding all sources.
+Run `node check_machine.mjs` and `python check_browser.py` here. Browser tests
+exercise catalog navigation and repeat the six-state suite for every implemented
+rig on desktop and touch emulation with reduced motion. Generate a standalone
+private HTML with `python export_html.py /tmp/Flowers-review.html`. The exporter
+verifies each local SVG digest and embeds the catalog, artwork, styles and controller.
 
-Replace the SVG and adapt the pose selectors in review.css together. Supply per-state pose references and approved timing changes for review. Future appearances can provide separate manifests and artwork through the same interface. Approval requires a separate visual review.
-
-## Verification
-
-Run `python docs/flowers/gallery/check_browser.py` from the repository root with Python Playwright and Chromium. It serves loopback on an ephemeral port, exercises all states, interrupts and replays timed reactions, checks reduced motion, and captures desktop and mobile-size screenshots under /tmp. Run the repository suite with `python -m unittest discover -v`. Reverting this branch's commit removes the gallery.
-
-## Event walkthrough
-
-Start activity enters thinking. Continue advances to executing and then complete.
-Cancel from either active phase returns to rest. Simulate failure enters error.
-Retry resumes thinking and Dismiss returns to rest. Greeting interrupts an active
-phase and returns to rest after its timer. Error persists until retry or dismissal.
-Repeated greetings restart the timer. Unsupported events leave the clock and pose
-untouched. The separate review disclosure lets a reviewer override any pose.
-
-The rig keeps its DOM identity across state changes. Its approved-for-testing byte
-digest is pinned in the versioned manifest. Update the digest only after inspecting
-a replacement vector. The vector study awaits owner review.
-Run the pure reducer checks with `node docs/flowers/gallery/check_machine.mjs`.
+SVG and CSS keep authored groups directly addressable without a player dependency.
+Rive offers editor-authored interactivity and blending with an additional runtime.
+Lottie offers authored timelines with application code for interrupted segments.
+The branch uses native SVG for these discrete poses. Comparative frame time and
+energy have not been measured. Reverting this batch restores the prior study.

@@ -1,0 +1,188 @@
+[
+  {
+    "id": "lotus",
+    "name": "Lotus",
+    "asset": "rigs/lotus.svg",
+    "integrity": "sha256-WEi6ykvtM0QsTVMepDOvYuvkoxEN4lRZWRU6+R8Y9Tk=",
+    "gesture": "Cup the outer petals",
+    "poses": {
+      "idle": "scale(1,.99)",
+      "thinking": "rotate(-3deg)",
+      "executing": "scale(1.05,.91)",
+      "complete": "scale(1.08,.94)",
+      "interacting": "rotate(5deg)",
+      "error": "scale(.92,.9)"
+    },
+    "review": "vector-study"
+  },
+  {
+    "id": "nymphaea",
+    "name": "Nymphaea",
+    "review": "awaiting-art"
+  },
+  {
+    "id": "victoria",
+    "name": "Victoria",
+    "review": "awaiting-art"
+  },
+  {
+    "id": "hydro",
+    "name": "Hydro",
+    "review": "awaiting-art"
+  },
+  {
+    "id": "orchid",
+    "name": "Orchid",
+    "asset": "rigs/orchid.svg",
+    "integrity": "sha256-NDwliMVThPieX/8CWWQZrzEU8LelxHOEDcxkBVQHZ1w=",
+    "gesture": "Flutter the orchid lip",
+    "poses": {
+      "idle": "rotate(2deg)",
+      "thinking": "translateY(-4px)",
+      "executing": "scaleX(.82)",
+      "complete": "scale(1.13,1.03)",
+      "interacting": "rotate(-15deg)",
+      "error": "translateY(5px)"
+    },
+    "review": "vector-study"
+  },
+  {
+    "id": "hibiscus",
+    "name": "Hibiscus",
+    "review": "awaiting-art"
+  },
+  {
+    "id": "begonia",
+    "name": "Begonia",
+    "review": "awaiting-art"
+  },
+  {
+    "id": "heliconia",
+    "name": "Heliconia",
+    "review": "awaiting-art"
+  },
+  {
+    "id": "rose",
+    "name": "Rose",
+    "asset": "rigs/rose.svg",
+    "integrity": "sha256-UVnzklpqsW16vO3ORG1QdoM2daaIBiEiW32KTp8kkhg=",
+    "gesture": "Uncurl the outer spiral",
+    "poses": {
+      "idle": "rotate(-1deg)",
+      "thinking": "rotate(-5deg)",
+      "executing": "rotate(7deg)",
+      "complete": "translateY(3px) rotate(3deg)",
+      "interacting": "rotate(-9deg)",
+      "error": "translateY(-4px)"
+    },
+    "review": "vector-study"
+  },
+  {
+    "id": "magnolia",
+    "name": "Magnolia",
+    "asset": "rigs/magnolia.svg",
+    "integrity": "sha256-VEy5B+MneQovaWbZzJqy7D0ylU+o3EJ7VOEurkY9TSs=",
+    "gesture": "Lift the broad ivory cup",
+    "poses": {
+      "idle": "scaleY(.97)",
+      "thinking": "rotate(3deg)",
+      "executing": "translateY(-5px)",
+      "complete": "scaleX(1.1)",
+      "interacting": "rotate(8deg)",
+      "error": "translateY(4px)"
+    },
+    "review": "vector-study"
+  },
+  {
+    "id": "camellia",
+    "name": "Camellia",
+    "asset": "rigs/camellia.svg",
+    "integrity": "sha256-bzhPJCgRkRD4qrRTJZ4AnzQ3ipnKnphaSOcbB3yuU54=",
+    "gesture": "Sweep the scalloped collar",
+    "poses": {
+      "idle": "translateX(1px)",
+      "thinking": "rotate(-4deg)",
+      "executing": "translateX(5px)",
+      "complete": "scaleX(1.09)",
+      "interacting": "translateX(-5px) rotate(-5deg)",
+      "error": "scale(.94,.9)"
+    },
+    "review": "vector-study"
+  },
+  {
+    "id": "sakura",
+    "name": "Sakura",
+    "review": "awaiting-art"
+  },
+  {
+    "id": "sunflower",
+    "name": "Sunflower",
+    "asset": "rigs/sunflower.svg",
+    "integrity": "sha256-PyZh6VpQqvQ6hdZ/xHocCDhe6LpNp1EHVl6jUza0hxo=",
+    "gesture": "Turn the ray petals",
+    "poses": {
+      "idle": "rotate(1deg)",
+      "thinking": "rotate(-6deg)",
+      "executing": "rotate(12deg)",
+      "complete": "scale(1.06)",
+      "interacting": "rotate(-12deg)",
+      "error": "scale(.92)"
+    },
+    "review": "vector-study"
+  },
+  {
+    "id": "echinacea",
+    "name": "Echinacea",
+    "review": "awaiting-art"
+  },
+  {
+    "id": "coreopsis",
+    "name": "Coreopsis",
+    "review": "awaiting-art"
+  },
+  {
+    "id": "gaillardia",
+    "name": "Gaillardia",
+    "review": "awaiting-art"
+  },
+  {
+    "id": "adenium",
+    "name": "Adenium",
+    "review": "awaiting-art"
+  },
+  {
+    "id": "cactus",
+    "name": "Cactus",
+    "review": "awaiting-art"
+  },
+  {
+    "id": "baileya",
+    "name": "Baileya",
+    "review": "awaiting-art"
+  },
+  {
+    "id": "hespera",
+    "name": "Hespera",
+    "review": "awaiting-art"
+  },
+  {
+    "id": "edelweiss",
+    "name": "Edelweiss",
+    "review": "awaiting-art"
+  },
+  {
+    "id": "gentiana",
+    "name": "Gentiana",
+    "review": "awaiting-art"
+  },
+  {
+    "id": "pulsatilla",
+    "name": "Pulsatilla",
+    "review": "awaiting-art"
+  },
+  {
+    "id": "dryas",
+    "name": "Dryas",
+    "review": "awaiting-art"
+  }
+]

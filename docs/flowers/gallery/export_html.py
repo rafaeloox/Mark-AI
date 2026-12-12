@@ -13,16 +13,22 @@ def read(name):
 
 
 def bundle():
-    svg = read('lotus.svg')
-    spec = json.loads(read('manifest.json'))
-    digest = base64.b64encode(hashlib.sha256(svg.encode()).digest()).decode()
-    if spec['integrity'] != 'sha256-' + digest:
-        raise ValueError('Unreviewed SVG digest')
-    assets = json.dumps(dict(source=svg, spec=spec)).replace('<', r'\u003c')
+    catalog = json.loads(read('catalog.json'))
+    rigs = {}
+    for entry in catalog:
+        if entry['review'] == 'awaiting-art':
+            continue
+        svg = read(entry['asset'])
+        digest = base64.b64encode(hashlib.sha256(svg.encode()).digest()).decode()
+        if entry['integrity'] != 'sha256-' + digest:
+            raise ValueError('Unreviewed SVG digest')
+        rigs[entry['id']] = svg
+    assets = json.dumps(dict(catalog=catalog, rigs=rigs, spec=json.loads(read('manifest.json')))).replace('<', r'\u003c')
     controller = '\n'.join(line for line in read('review.js').splitlines()
                            if not line.startswith('import '))
     script = (read('machine.mjs').replace('export function reduce', 'function reduce') +
-              '\nfunction loadAssets() { return ' + assets + '; }\n' + controller)
+              '\nconst embedded = ' + assets + ';\nfunction loadCatalog(){ return embedded.catalog; }\n'
+              'function loadAssets(entry){ return {spec:embedded.spec,source:embedded.rigs[entry.id]}; }\n' + controller)
     return read('index.html').replace('<link rel="stylesheet" href="review.css">',
                                       '<style>' + read('review.css') + '</style>').replace(
         '<script type="module" src="review.js"></script>', '<script>' + script + '</script>')

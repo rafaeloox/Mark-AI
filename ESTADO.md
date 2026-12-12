@@ -30,3 +30,7 @@ O redutor puro controla início, progresso, interrupção, saudação, falha, re
 ### Lotus · estudo vetorial compacto
 
 As referências Lotus-compacto.png e Lotus-poses.png orientaram um contorno único com três dobras fundidas. Vista clara/escura e legendas nas seis poses, a 32/48/160 px; testes de tamanho detectaram encolhimento no celular e passaram após ajuste. Quatro configurações Chromium aprovadas; redutor e suíte da raiz passaram (138 testes, 7 ignorados). HTML autônomo carregado sem rede em Chromium, com percurso início/falha/recuperação. Prévia autenticada na porta 3000. Safari físico e aprovação visual pendentes.
+
+### Flowers · primeiro lote da galeria de elenco
+
+Base preservada em 8d8b22b. As três pranchas originais orientaram seis estudos independentes de SVG e gesto: Lotus, Orchid, Sunflower, Rose, Magnolia e Camellia. A comparação com os PNGs finais e fichas de movimento individuais segue pendente. Outros 18 registros do catálogo aguardam arte. O Lotus coral permanece no histórico. Redutor Node passou; Chromium navegou nos 24 e exercitou os seis estados para cada rig em desktop e toque móvel emulado, incluindo recuperação e movimento reduzido. Export portátil dos seis testado sem subrecursos. Safari físico não verificado. Próxima ação: conferir cada handoff conforme chegar.

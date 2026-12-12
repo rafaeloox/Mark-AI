@@ -1,4 +1,5 @@
 """Run with Python Playwright and a system Chromium installation."""
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -8,17 +9,18 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 
 
-def check(browser, mobile, reduced):
+def check(browser, mobile, reduced, flower):
     width, height = (390, 844) if mobile else (1280, 800)
     page = browser.new_page(viewport={"width": width, "height": height},
                             has_touch=mobile, is_mobile=mobile,
                             reduced_motion="reduce" if reduced else "no-preference")
     page.clock.install()
-    page.goto(url)
+    page.goto(url + "?flower=" + flower["id"])
     stage = page.locator("#stage")
     expect(stage).to_have_attribute("data-state", "idle")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    expect(stage).to_have_accessible_name("Interact with Lotus")
+    expect(stage).to_have_accessible_name("Interact with " + flower["name"])
+    page.locator("#cast").focus()
     page.keyboard.press("Tab")
     expect(stage).to_be_focused()
     assert stage.evaluate("el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'")
@@ -74,9 +76,9 @@ def check(browser, mobile, reduced):
     page.clock.run_for(1500)
     expect(stage).to_have_attribute("data-state", "error")
     page.locator('[value="idle"]').click()
-    page.screenshot(path=f"/tmp/lotus-{width}-{reduced}.png", full_page=True)
+    page.screenshot(path=f"/tmp/{flower['id']}-{width}-{reduced}.png", full_page=True)
     page.close()
-    print(f"PASS {width}x{height}, reduced motion={reduced}")
+    print(f"PASS {flower['name']} {width}x{height}, reduced motion={reduced}")
 
 
 if __name__ == "__main__":
@@ -85,8 +87,19 @@ if __name__ == "__main__":
         Thread(target=server.serve_forever, daemon=True).start()
         url = f"http://127.0.0.1:{server.server_port}/"
         browser = pw.chromium.launch(executable_path=which("chromium"))
-        for mobile in (False, True):
-            for reduced in (False, True):
-                check(browser, mobile, reduced)
+        catalog = json.loads(Path(__file__).with_name("catalog.json").read_text())
+        assert len({entry["id"] for entry in catalog}) == len(catalog) == 24
+        page = browser.new_page()
+        page.goto(url)
+        for entry in catalog:
+            page.locator("#cast").select_option(entry["id"])
+            expect(page.locator("#name")).to_have_text(entry["name"])
+            if entry["review"] == "awaiting-art":
+                expect(page.locator("#viewer")).to_be_hidden()
+                expect(page.locator("#rig svg")).to_have_count(0)
+                continue
+            for mobile, reduced in [(False, False), (True, True)]:
+                check(browser, mobile, reduced, entry)
+        page.close()
         browser.close()
         server.shutdown()

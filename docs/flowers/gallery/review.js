@@ -1,4 +1,4 @@
-import { loadAssets } from './assets.mjs';
+import { loadCatalog, loadAssets } from './assets.mjs';
 import { reduce } from './machine.mjs';
 
 const stage = document.querySelector('#stage');
@@ -9,7 +9,25 @@ const labels = { start:'Start activity', advance:'Continue', interrupt:'Cancel',
   retry:'Retry', dismiss:'Dismiss' };
 
 async function start() {
-  const {spec, source} = await loadAssets();
+  const catalog = await loadCatalog();
+  const id = new URLSearchParams(location.search).get('flower');
+  const entry = catalog.find(item => item.id === id) ?? catalog[0];
+  const cast = document.querySelector('#cast');
+  for (const item of catalog) cast.add(new Option(item.name, item.id));
+  cast.value = entry.id;
+  cast.onchange = () => { location.search = '?flower=' + encodeURIComponent(cast.value); };
+  document.title = entry.name + ' · Flowers review';
+  document.querySelector('#name').textContent = entry.name;
+  const review = document.querySelector('#review');
+  if (entry.review === 'awaiting-art') {
+    review.textContent = 'Awaiting artwork';
+    return;
+  }
+  review.textContent = 'Vector study · Final artwork comparison pending · ' + entry.gesture;
+  document.querySelector('section').setAttribute('aria-label', entry.name + ' preview');
+  stage.setAttribute('aria-label', 'Interact with ' + entry.name);
+  document.querySelector('#viewer').hidden = false;
+  const {spec, source} = await loadAssets(entry);
   const svg = new DOMParser().parseFromString(source, 'image/svg+xml').documentElement;
   if (svg.localName !== 'svg') throw new Error('Invalid rig');
   document.querySelector('#rig').append(document.importNode(svg, true));
@@ -48,6 +66,7 @@ async function start() {
     if (state === current) {
       for (const animation of stage.getAnimations({subtree:true})) animation.currentTime = 0;
     }
+    for (const surface of [stage, samples]) surface.style.setProperty('--gesture', entry.poses[state]);
     stage.dataset.state = state;
     for (const button of controls.children) {
       button.setAttribute('aria-pressed', String(button.value === state));
@@ -78,4 +97,4 @@ async function start() {
   select(spec.initial);
   stage.disabled = false;
 }
-start().catch(() => { status.textContent = 'Unable to load Lotus. Reload to retry.'; });
+start().catch(() => { status.textContent = 'Unable to load character. Reload to retry.'; });

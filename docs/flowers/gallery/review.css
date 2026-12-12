@@ -13,13 +13,13 @@ button:focus-visible { outline:3px solid #804717; outline-offset:3px }
 #controls [aria-pressed=true] { color:white; background:#345642 }
 #status { font-weight:600 }
 #rig svg { display:block; margin:auto }
-.body { transform-origin:240px 395px }
-.fold { transform-origin:210px 309px }
-.eyes { transform-origin:195px 246px }
+.body { transform-origin:80px 126px }
+.fold { transform-origin:80px 99px }
+.eyes { transform-origin:79px 88px }
 .smile { display:none }
 [data-state=idle] .body { animation:breathe 4s ease-in-out infinite }
 [data-state=thinking] .eyes { transform:translate(6px,-10px) }
-[data-state=thinking] .fold { transform:rotate(-3deg); transition:transform .28s ease-out .08s }
+.fold { transform:var(--gesture); transition:transform .28s ease-out }
 [data-state=executing] .body { transform:skewX(-3deg) scale(1.02,.97); animation:advance 1.7s ease-in-out infinite }
 [data-state=executing] .eyes { transform:translateX(8px) scaleY(.72) }
 [data-state=complete] .body { transform:scale(1.035,.95) }
@@ -50,3 +50,5 @@ summary:focus-visible { outline:3px solid #804717 }
 .sample { flex-wrap:wrap; gap:8px }
 .sample figure { flex:none }
 .sample svg { margin-inline:auto }
+
+#cast { font:inherit; min-height:44px; margin:12px; padding:0 10px }
