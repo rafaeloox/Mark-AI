@@ -1,53 +1,27 @@
-# Flowers character review
+# Numbered Flowers review
 
-Serve this directory with `python -m http.server 3000 --bind 127.0.0.1`.
-The cast selector supports all 24 working names. A character with awaiting-art
-status has no rig or motion controls. The first six vector studies follow the
-original 24-character catalog, with the family lineup and biome sheet as secondary
-references. The first six studies have also been compared with the individual Batch 01 PNGs,
-the light/dark proof and the motion guide. Owner visual review remains pending.
+The 24 IDs follow the approved collection sheet in row-major order. Flower 01
+through Flower 24 are review labels. Each implemented rig uses a 320 × 320
+viewBox matching its corresponding transparent PNG in Mark-AI_Flowers_24.zip.
+Source images are reference material only. The gallery loads individual SVGs with
+versioned SHA-256 integrity pins. Entries awaiting a rig have no avatar or controls.
 
-## Character handoff
+| ID | Articulation under review |
+|---|---|
+| 01 | The two front pink petals open around their shared base. |
+| 02 | The purple side wings lift around the center with staggered starts. |
+| 03 | The golden rays turn around the dark disk. |
+| 04 | The outer right flap opens 4 degrees in 320 ms, followed by the inner curl. |
+| 05 | The pale halo expands around the orange disk. |
+| 06 | The violet tip bends and returns in 420 ms, with a delayed upper lobe. |
 
-Each catalog entry has a stable ID, display name and review status. Vector studies
-add one self-contained, locally reviewed SVG in rigs/, a SHA-256 integrity pin,
-a gesture description and named articulation groups styled in review.css. The body and eyes retain
-their state cues across characters. The current rigs share a 160 × 160 viewBox
-and body and eyes class hooks. Review movement, silhouette and expression at
-32, 48 and 160 CSS pixels on both surfaces. The reference PNGs stay out of the
-runtime. Review status must be changed explicitly after owner feedback.
+The shared event reducer drives all six states. Start activity and Continue
+advance the simulated sequence. Cancel, Simulate failure, Retry and Dismiss
+exercise interruption and recovery. Activate the character to greet it or use
+the separate pose-review disclosure. Reduced motion retains static pose changes.
+Compare the labeled 32, 48 and 160 px samples on both backgrounds.
 
-## Controls and export
-
-Start activity, Continue, Cancel, Simulate failure, Retry and Dismiss feed the
-shared event reducer. A greeting interrupts active phases. Error waits for retry
-or dismissal. Completion and interaction settle after 1400 and 850 ms. Controls
-inside Review individual poses are manual overrides. Reduced motion removes
-animation and interpolation while retaining the chosen pose and its text label.
-
-Run `node check_machine.mjs` and `python check_browser.py` here. Browser tests
-exercise catalog navigation and repeat the six-state suite for every implemented
-rig on desktop and touch emulation with reduced motion. Generate a standalone
-private HTML with `python export_html.py /tmp/Flowers-review.html`. The exporter
-verifies each local SVG digest and embeds the catalog, artwork, styles and controller.
-
-SVG and CSS keep authored groups directly addressable without a player dependency.
-Rive offers editor-authored interactivity and blending with an additional runtime.
-Lottie offers authored timelines with application code for interrupted segments.
-The branch uses native SVG for these discrete poses. Comparative frame time and
-energy have not been measured. Reverting this batch restores the prior study.
-
-## Batch 01 quality review
-
-| Character | Rest-pose correction | Execution joint |
-|---|---|---|
-| Lotus | Mint cup, pale center and low overlapping leaves | Opposed front petals open 4 degrees over 420 ms |
-| Orchid | Broader pink-lilac wings, notched lip and gold center | Wings lift 70 ms apart with smaller lip travel |
-| Sunflower | Rounded golden rays, peach disk and low green leaves | Crown tilts 5 degrees and extends around the stationary disk |
-| Rose | Ruby outer folds cross in front of the pale center | Front flap retracts and opens over 320 ms |
-| Magnolia | Peach-ivory tepals surround a raised face over two leaves | Front pair opens slowly and holds |
-| Camellia | Rounded coral rings, peach inner collar and round face | Outer ring follows the 3-degree inner tilt after 60 ms |
-
-Batch 02 uses the existing awaiting-art entries for Nymphaea, Victoria, Hydro,
-Hibiscus, Begonia and Heliconia. Attach each reviewed SVG and digest independently
-when its handoff arrives. The owner decides final visual approval.
+Serve this directory on loopback with Python's http.server. Run
+`node check_machine.mjs` and `python check_browser.py` here. Generate the
+portable HTML with `python export_html.py /tmp/Flowers-review.html`.
+Gestures follow the approved collection movement guide. The vector adaptations await visual review. Earlier character studies remain in Git history.

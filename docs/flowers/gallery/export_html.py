@@ -16,7 +16,7 @@ def bundle():
     catalog = json.loads(read('catalog.json'))
     rigs = {}
     for entry in catalog:
-        if entry['review'] == 'awaiting-art':
+        if entry['review'] == 'awaiting-rig':
             continue
         svg = read(entry['asset'])
         digest = base64.b64encode(hashlib.sha256(svg.encode()).digest()).decode()

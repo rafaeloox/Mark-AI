@@ -14,7 +14,8 @@ def check(browser, mobile, reduced, flower):
     page = browser.new_page(viewport={"width": width, "height": height},
                             has_touch=mobile, is_mobile=mobile,
                             reduced_motion="reduce" if reduced else "no-preference")
-    page.clock.install()
+    page.clock.install(time=1000000000000)
+    page.clock.pause_at(1000000001000)
     page.goto(url + "?flower=" + flower["id"])
     stage = page.locator("#stage")
     expect(stage).to_have_attribute("data-state", "idle")
@@ -94,7 +95,7 @@ if __name__ == "__main__":
         for entry in catalog:
             page.locator("#cast").select_option(entry["id"])
             expect(page.locator("#name")).to_have_text(entry["name"])
-            if entry["review"] == "awaiting-art":
+            if entry["review"] == "awaiting-rig":
                 expect(page.locator("#viewer")).to_be_hidden()
                 expect(page.locator("#rig svg")).to_have_count(0)
                 continue

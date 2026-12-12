@@ -13,41 +13,47 @@ button:focus-visible { outline:3px solid #804717; outline-offset:3px }
 #controls [aria-pressed=true] { color:white; background:#345642 }
 #status { font-weight:600 }
 #rig svg { display:block; margin:auto }
-.body { transform-origin:80px 133px }
-.eyes { transform-origin:80px 83px }
-.smile { display:none }
-[data-state=idle] .eyes { animation:blink 5s ease infinite }
-[data-state=thinking] .eyes { transform:translate(2px,-3px) }
-[data-state=complete] .open { display:none }
-[data-state=complete] .smile { display:inline }
-[data-state=interacting] .eyes { transform:translate(3px,-1px) }
-[data-state=error] .eyes { transform:translateY(3px) scaleY(.72) }
-@keyframes blink { 0%,90%,96%,100% { transform:scaleY(1) } 93% { transform:scaleY(.15) } }
-.cup,.tepal { transform-origin:80px 130px }
-.wing,.lip { transform-origin:80px 93px }
-.rays,.outer-ring,.inner-ring { transform-origin:80px 81px }
-.flap { transform-origin:49px 128px }
-:is([data-state=executing],[data-state=complete]) .cup.left { transform:rotate(-4deg) }
-:is([data-state=executing],[data-state=complete]) .cup.right { transform:rotate(4deg) }
-.cup { transition:transform 420ms ease-in-out }
-.wing,.lip { transition:transform 340ms ease }
-.wing.right { transition-delay:70ms }
-:is([data-state=executing],[data-state=complete]) .wing.left { transform:rotate(6deg) }
-:is([data-state=executing],[data-state=complete]) .wing.right { transform:rotate(-6deg) }
-:is([data-state=executing],[data-state=complete]) .lip { transform:translateY(-2px) }
-:is([data-state=executing],[data-state=complete]) .rays { transform:rotate(5deg) scale(1.035) }
-[data-state=executing] .rays { animation:turn-rays 560ms ease-out }
-@keyframes turn-rays { 0% { transform:none } 65% { transform:rotate(5deg) } }
-:is([data-state=executing],[data-state=complete]) .flap { transform:rotate(4deg) }
-[data-state=executing] .flap { animation:unroll 320ms ease-out }
-@keyframes unroll { 0% { transform:none } 40% { transform:rotate(-5deg) } }
-.tepal { transition:transform 720ms ease-in-out }
-:is([data-state=executing],[data-state=complete]) .tepal.left { transform:rotate(-6deg) }
-:is([data-state=executing],[data-state=complete]) .tepal.right { transform:rotate(6deg) }
-[data-state=executing] :is(.inner-ring,.outer-ring) { animation:ring-tilt 680ms ease-in-out }
-[data-state=executing] .outer-ring { animation-delay:60ms }
-@keyframes ring-tilt { 50% { transform:rotate(3deg) } }
-[data-state=error] * { transition:none }
+.eyes { transform-box:fill-box; transform-origin:center }
+[data-state=thinking] .eyes { transform:translate(var(--look-x, 2px),-4px) }
+.flower-02 { --look-x:-3px }
+.flower-03,.flower-05 { --look-x:0px }
+[data-state=complete] .eyes { animation:blink .18s ease-out }
+@keyframes blink { 50% { transform:scaleY(.22) } }
+[data-state=interacting] .character { transform-origin:50% 77%; animation:greet .24s ease-out }
+@keyframes greet { 50% { transform:rotate(var(--greeting,3deg)) } }
+[data-state=error] .eyes { transform:translateY(3px) }
+.cup { transform-origin:160px 242px; transition:transform 240ms ease }
+[data-state=executing] .cup.left { transform:rotate(-4deg) }
+[data-state=executing] .cup.right { transform:rotate(4deg) }
+[data-state=error] .cup.left { transform:rotate(2deg) }
+[data-state=error] .cup.right { transform:rotate(-2deg) }
+.wings { transform-origin:159px 180px; transition:transform 220ms ease }
+[data-state=executing] .wings.right { transition-delay:80ms; transform:rotate(-4deg) }
+[data-state=executing] .wings.left { transform:rotate(4deg) }
+[data-state=error] .wings.right { transform:rotate(3deg) }
+.rays { transform-origin:160px 165px; transition:transform 280ms ease }
+[data-state=executing] .rays { transform:rotate(5deg) }
+[data-state=error] .rays { transform:rotate(2.5deg) }
+.flap,.curl { transform-origin:163px 165px }
+.flap { transition:transform 320ms ease-in-out }
+[data-state=executing] .flap { transform:rotate(4deg) }
+[data-state=executing] .curl { transform:rotate(1deg); transition:transform 100ms ease 220ms }
+[data-state=error] .flap { transform:rotate(-2deg) }
+.halo { transform-origin:160px 165px; transition:transform 360ms ease-out }
+[data-state=executing] .halo { transform:scale(1.03) }
+[data-state=error] .flower-05 .disc { transform:translateY(3px) }
+.bloom,.tips { transform-origin:158px 226px }
+[data-state=executing] .bloom { animation:nod 420ms ease-in-out }
+[data-state=executing] .tips { animation:nod 350ms ease-in-out 70ms }
+@keyframes nod { 52% { transform:rotate(3deg) } }
+[data-state=error] .bloom { transform:rotate(3deg) }
+[data-state=complete] svg g { transition:transform 180ms ease-out }
+[data-state=error] svg g { transition:none }
+@media (prefers-reduced-motion:reduce) {
+  [data-state=executing] .bloom { transform:rotate(3deg) }
+  [data-state=interacting] .character { transform:rotate(var(--greeting,3deg)) }
+  [data-state=complete] .eyes { transform:translateY(-1px) }
+}
 #samples { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr)); gap:12px }
 .sample { display:flex; align-items:end; justify-content:space-around; border-radius:10px; padding:12px 4px }
 .sample.light { background:#faf6ef; color:#342738 }

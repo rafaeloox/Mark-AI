@@ -1,140 +1,140 @@
 [
   {
-    "id": "lotus",
-    "name": "Lotus",
-    "asset": "rigs/lotus.svg",
-    "integrity": "sha256-7dAGbc4o6y/cqAAaa6JVLrEaAN8wV5QWQL2CWl5AxmA=",
-    "gesture": "Open the outer cup",
-    "review": "handoff-compared"
+    "id": "flower-01",
+    "name": "Flower 01",
+    "review": "rig-review",
+    "gesture": "Open the front petals",
+    "asset": "rigs/flower-01.svg",
+    "integrity": "sha256-xX9Oyv3MtE67qzMMsBvWCWp4TUy80Oq11253HZFIpmw="
   },
   {
-    "id": "nymphaea",
-    "name": "Nymphaea",
-    "review": "awaiting-art"
-  },
-  {
-    "id": "victoria",
-    "name": "Victoria",
-    "review": "awaiting-art"
-  },
-  {
-    "id": "hydro",
-    "name": "Hydro",
-    "review": "awaiting-art"
-  },
-  {
-    "id": "orchid",
-    "name": "Orchid",
-    "asset": "rigs/orchid.svg",
-    "integrity": "sha256-6HQLwdp8m7Fa+xFcgd09vU51+2dh5FQZC4RfbxLM2p4=",
+    "id": "flower-02",
+    "name": "Flower 02",
+    "review": "rig-review",
     "gesture": "Lift the wings in sequence",
-    "review": "handoff-compared"
+    "asset": "rigs/flower-02.svg",
+    "integrity": "sha256-lWg46EP3wWNp5icIgRGz98ujdyKDfl4grkezDjeZKaM="
   },
   {
-    "id": "hibiscus",
-    "name": "Hibiscus",
-    "review": "awaiting-art"
+    "id": "flower-03",
+    "name": "Flower 03",
+    "review": "rig-review",
+    "gesture": "Turn the golden rays",
+    "asset": "rigs/flower-03.svg",
+    "integrity": "sha256-R3Vm1bgFjPYxMZTLF1eY6aE6SwjySZ8OAtymjcVAhB4="
   },
   {
-    "id": "begonia",
-    "name": "Begonia",
-    "review": "awaiting-art"
+    "id": "flower-04",
+    "name": "Flower 04",
+    "review": "rig-review",
+    "gesture": "Unroll the right flap",
+    "asset": "rigs/flower-04.svg",
+    "integrity": "sha256-0L+Dk4YxafzjUVSNgDv2vus5C3bQEKP4XeWxokjGNfw="
   },
   {
-    "id": "heliconia",
-    "name": "Heliconia",
-    "review": "awaiting-art"
+    "id": "flower-05",
+    "name": "Flower 05",
+    "review": "rig-review",
+    "gesture": "Pulse the pale halo",
+    "asset": "rigs/flower-05.svg",
+    "integrity": "sha256-iQF2Uc4yHHWcvbBuXwYUUM79s5Aqcvf3Z37DKcUDx4k="
   },
   {
-    "id": "rose",
-    "name": "Rose",
-    "asset": "rigs/rose.svg",
-    "integrity": "sha256-C/BzOd0HA2Pd+2s3AxDDrpkuKkk16S0LUdXtpqYQkjU=",
-    "gesture": "Unfold the crossing flap",
-    "review": "handoff-compared"
+    "id": "flower-06",
+    "name": "Flower 06",
+    "review": "rig-review",
+    "gesture": "Flex the violet tip",
+    "asset": "rigs/flower-06.svg",
+    "integrity": "sha256-qRFcC6XD+6kMUl0AAxKM7celjHX/0SMwzVwzEKAOJLY="
   },
   {
-    "id": "magnolia",
-    "name": "Magnolia",
-    "asset": "rigs/magnolia.svg",
-    "integrity": "sha256-9ZK6uFLm9WikM2cxMUT4nI0awnLf+P5z5oyBy+OEmwE=",
-    "gesture": "Open the paired tepals",
-    "review": "handoff-compared"
+    "id": "flower-07",
+    "name": "Flower 07",
+    "review": "awaiting-rig"
   },
   {
-    "id": "camellia",
-    "name": "Camellia",
-    "asset": "rigs/camellia.svg",
-    "integrity": "sha256-sTtdz0133KXqe6wSsOEBsVpeKQEDW1VdX7SOUb1rkYA=",
-    "gesture": "Tilt the petal rings",
-    "review": "handoff-compared"
+    "id": "flower-08",
+    "name": "Flower 08",
+    "review": "awaiting-rig"
   },
   {
-    "id": "sakura",
-    "name": "Sakura",
-    "review": "awaiting-art"
+    "id": "flower-09",
+    "name": "Flower 09",
+    "review": "awaiting-rig"
   },
   {
-    "id": "sunflower",
-    "name": "Sunflower",
-    "asset": "rigs/sunflower.svg",
-    "integrity": "sha256-lCZH4d2+ul+x6p1Xr4DgsaMO/+1AvjLAqG0wERr7+LQ=",
-    "gesture": "Tilt and extend the rays",
-    "review": "handoff-compared"
+    "id": "flower-10",
+    "name": "Flower 10",
+    "review": "awaiting-rig"
   },
   {
-    "id": "echinacea",
-    "name": "Echinacea",
-    "review": "awaiting-art"
+    "id": "flower-11",
+    "name": "Flower 11",
+    "review": "awaiting-rig"
   },
   {
-    "id": "coreopsis",
-    "name": "Coreopsis",
-    "review": "awaiting-art"
+    "id": "flower-12",
+    "name": "Flower 12",
+    "review": "awaiting-rig"
   },
   {
-    "id": "gaillardia",
-    "name": "Gaillardia",
-    "review": "awaiting-art"
+    "id": "flower-13",
+    "name": "Flower 13",
+    "review": "awaiting-rig"
   },
   {
-    "id": "adenium",
-    "name": "Adenium",
-    "review": "awaiting-art"
+    "id": "flower-14",
+    "name": "Flower 14",
+    "review": "awaiting-rig"
   },
   {
-    "id": "cactus",
-    "name": "Cactus",
-    "review": "awaiting-art"
+    "id": "flower-15",
+    "name": "Flower 15",
+    "review": "awaiting-rig"
   },
   {
-    "id": "baileya",
-    "name": "Baileya",
-    "review": "awaiting-art"
+    "id": "flower-16",
+    "name": "Flower 16",
+    "review": "awaiting-rig"
   },
   {
-    "id": "hespera",
-    "name": "Hespera",
-    "review": "awaiting-art"
+    "id": "flower-17",
+    "name": "Flower 17",
+    "review": "awaiting-rig"
   },
   {
-    "id": "edelweiss",
-    "name": "Edelweiss",
-    "review": "awaiting-art"
+    "id": "flower-18",
+    "name": "Flower 18",
+    "review": "awaiting-rig"
   },
   {
-    "id": "gentiana",
-    "name": "Gentiana",
-    "review": "awaiting-art"
+    "id": "flower-19",
+    "name": "Flower 19",
+    "review": "awaiting-rig"
   },
   {
-    "id": "pulsatilla",
-    "name": "Pulsatilla",
-    "review": "awaiting-art"
+    "id": "flower-20",
+    "name": "Flower 20",
+    "review": "awaiting-rig"
   },
   {
-    "id": "dryas",
-    "name": "Dryas",
-    "review": "awaiting-art"
+    "id": "flower-21",
+    "name": "Flower 21",
+    "review": "awaiting-rig"
+  },
+  {
+    "id": "flower-22",
+    "name": "Flower 22",
+    "review": "awaiting-rig"
+  },
+  {
+    "id": "flower-23",
+    "name": "Flower 23",
+    "review": "awaiting-rig"
+  },
+  {
+    "id": "flower-24",
+    "name": "Flower 24",
+    "review": "awaiting-rig"
   }
 ]

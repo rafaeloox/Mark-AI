@@ -19,11 +19,11 @@ async function start() {
   document.title = entry.name + ' · Flowers review';
   document.querySelector('#name').textContent = entry.name;
   const review = document.querySelector('#review');
-  if (entry.review === 'awaiting-art') {
-    review.textContent = 'Awaiting artwork';
+  if (entry.review === 'awaiting-rig') {
+    review.textContent = 'Awaiting rig';
     return;
   }
-  review.textContent = 'Handoff compared · Visual approval pending · ' + entry.gesture;
+  review.textContent = 'Rig review · ' + entry.gesture;
   document.querySelector('section').setAttribute('aria-label', entry.name + ' preview');
   stage.setAttribute('aria-label', 'Interact with ' + entry.name);
   document.querySelector('#viewer').hidden = false;
@@ -92,7 +92,12 @@ async function start() {
   }
   buttons(events, labels, dispatch);
   buttons(controls, spec.states, select);
-  stage.onclick = () => dispatch('greet');
+  stage.onclick = event => {
+    const bounds = stage.getBoundingClientRect();
+    const direction = event.detail && event.clientX < bounds.left + bounds.width / 2 ? -1 : 1;
+    for (const surface of [stage, samples]) surface.style.setProperty('--greeting', (3 * direction) + 'deg');
+    dispatch('greet');
+  };
   select(spec.initial);
   stage.disabled = false;
 }

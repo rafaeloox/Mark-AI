@@ -38,3 +38,7 @@ Base preservada em 8d8b22b. As três pranchas originais orientaram seis estudos 
 ### Flowers · conferência do handoff 01
 
 Seis SVGs comparados com os PNGs individuais, prova clara/escura e guia de gestos do Work. As diferenças e articulações estão registradas por personagem no README da galeria. O motor de estados foi preservado. O teste Chromium passou nas 12 combinações do lote: seis personagens em desktop/teclado e celular emulado/toque com movimento reduzido. A exportação portátil carregou os seis rigs sem subrecursos. Próxima conferência: aprovação visual de Rafael e integração independente dos seis handoffs do lote 02.
+
+### Coleção aprovada · Flower 01–06
+
+Base local limpa e remota conferida em 4a3e481. A galeria passou a usar exclusivamente os 24 IDs numerados da coleção aprovada. Seis SVGs articulados foram comparados aos PNGs originais em 32, 48 e 160 px nos fundos claro e escuro. Ajustada a cobertura entre os lóbulos de 06. Os gestos de execução seguem o guia Flowers-movimento-01-24. O redutor passou; Chromium passou nos seis estados dos seis rigs em desktop com teclado e celular emulado com toque e movimento reduzido (12 percursos). Conferida a navegação nos 24 IDs; 18 aguardam rig. Export HTML testado sem subrecursos. Aprovação das adaptações animadas e Safari físico pendentes.
