@@ -54,3 +54,7 @@ Seis rigs próprios integrados com as cores do ZIP aprovado e articulações do 
 ### Coleção aprovada · Flower 19–24
 
 Seis rigs próprios integrados com as cores do ZIP aprovado e articulações do guia de movimento. Comparação de repouso em dois fundos e 32/48/160 px. Chromium passou nos seis estados, interação, recuperação e movimento reduzido em 12 percursos nos seis novos IDs. Export portátil desta etapa testado. Total de rigs: 24/24. Aprovação visual das animações e Safari físico pendentes.
+
+### Regressão geral · coleção 01–24
+
+Revisão testada: 4e78732. Em docs/flowers/gallery, `node check_machine.mjs` e `python check_browser.py` terminaram com sucesso. Foram 48 percursos aprovados: cada ID de 01 a 24 em Chromium 1280×800 com teclado e 390×844 com toque emulado e movimento reduzido. A verificação percorreu os seis estados, erro/recuperação, repetição e cancelamento, foco visível, rótulo acessível, tamanhos reais e pose de execução estática. Os 24 SVGs têm digests distintos e dois caminhos de olhos por rig. Os olhos claros de 10 e 17 mantêm o contraste original; postura e legenda permanecem disponíveis. Export portátil de 179484 bytes, revisão 5 do mesmo arquivo da Library. Prévia autenticada responde em 3000. Safari em aparelho físico e aprovação visual dos movimentos continuam pendentes.
