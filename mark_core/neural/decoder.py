@@ -78,7 +78,7 @@ class SyntheticDecoder:
         if type(last_only) is not bool:
             raise ValueError("Invalid output selection.")
         backend = CPUBackend() if backend is None else backend
-        x = [list(self.embeddings[i]) for i in ids]
+        x = [self.embeddings[i] for i in ids]
         for block in self.blocks:
             if token is not None:
                 token.checkpoint()
@@ -105,12 +105,12 @@ class SyntheticDecoder:
             kh = [backend.rotary(row[start:end], i) for i, row in enumerate(k)]
             vh = [row[start:end] for row in v]
             for out, part in zip(joined, backend.attention(qh, kh, vh, token=token), strict=True):
-                out.extend(part)
+                out.append(part)
         result = []
         for row, attn in zip(rows, joined, strict=True):
             if token is not None:
                 token.checkpoint()
-            result.append(finish_block(row, attn, w, backend))
+            result.append(finish_block(row, backend.join_heads(attn), w, backend))
         return result
 
 

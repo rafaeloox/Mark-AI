@@ -38,6 +38,17 @@ def bind_parameters(config, tensors):
     return SyntheticDecoder(config, tensors[0], blocks, tensors[-1])
 
 
+def _batch_loss(xp, rows, targets):
+    """Target-relative softplus; preserve tiny loss and target derivatives."""
+    pairs = tuple(zip(rows, targets, strict=True))
+    selected = xp.stack([row[target] for row, target in pairs])
+    other = xp.stack([xp.concatenate((row[:target], row[target+1:]))
+                      for row, target in pairs])
+    peak = xp.amax(other, axis=1, keepdims=True)
+    delta = (peak[:, 0]-selected) + xp.log(xp.sum(xp.exp(other-peak), axis=1))
+    return xp.logaddexp(delta, xp.zeros_like(delta))
+
+
 def inspect_gradients(plan, sequences, *, framework, token=None):
     """Differentiate mean next-token loss, never apply an optimizer step.
 
@@ -57,20 +68,21 @@ def inspect_gradients(plan, sequences, *, framework, token=None):
     def objective(xp, tensors):
         decoder = bind_parameters(cfg, tensors)
         backend = DifferentiableBackend(xp, plan.max_work_units)
-        losses = []
+        rows, targets = [], []
         for seq in sequences:
-            rows = decoder.forward(seq[:-1], backend=backend, token=token)
-            for row, target in zip(rows, seq[1:], strict=True):
-                if token is not None:
-                    token.checkpoint()
-                peak = xp.max(row)
-                losses.append(peak-row[target]+xp.log(xp.sum(xp.exp(row-peak))))
-        return xp.mean(xp.stack(losses))
+            rows.extend(decoder.forward(seq[:-1], backend=backend, token=token))
+            targets.extend(seq[1:])
+        if token is not None:
+            token.checkpoint()
+        loss = xp.mean(_batch_loss(xp, rows, targets))
+        if token is not None:
+            token.checkpoint()
+        return loss
 
     if framework == "torch":
         import torch
 
-        with torch.enable_grad():
+        with torch.inference_mode(False), torch.enable_grad():
             tensors = tuple(torch.tensor(v, device="cpu", dtype=torch.float64, requires_grad=True)
                             for _, v in groups)
             loss = objective(torch, tensors)

@@ -13,6 +13,9 @@ class DifferentiableBackend(CPUBackend):
     def _array(self, row):
         return self._xp.stack(row) if isinstance(row, (list, tuple)) else row
 
+    def join_heads(self, parts):
+        return parts[0] if len(parts) == 1 else self._xp.concatenate(parts)
+
     def linear(self, row, weights):
         self._charge(mac=len(row)*len(weights))
         return weights @ self._array(row)
