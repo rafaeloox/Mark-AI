@@ -1,1 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><linearGradient id="deep" x2=".4" y2="1"><stop stop-color="#df417b"/><stop offset="1" stop-color="#9e225a"/></linearGradient><linearGradient id="petal" x2=".4" y2="1"><stop stop-color="#ff8eac"/><stop offset="1" stop-color="#e44980"/></linearGradient><linearGradient id="face" x2=".4" y2="1"><stop stop-color="#ffcfdb"/><stop offset="1" stop-color="#ff9ab6"/></linearGradient></defs><g class="body"><g transform="rotate(0 80 82)"><ellipse cx="80" cy="51" rx="32" ry="29" fill="url(#deep)"/></g><g transform="rotate(60 80 82)"><ellipse cx="80" cy="51" rx="32" ry="29" fill="url(#deep)"/></g><g transform="rotate(120 80 82)"><ellipse cx="80" cy="51" rx="32" ry="29" fill="url(#deep)"/></g><g transform="rotate(180 80 82)"><ellipse cx="80" cy="51" rx="32" ry="29" fill="url(#deep)"/></g><g transform="rotate(240 80 82)"><ellipse cx="80" cy="51" rx="32" ry="29" fill="url(#deep)"/></g><g transform="rotate(300 80 82)"><ellipse cx="80" cy="51" rx="32" ry="29" fill="url(#deep)"/></g><g transform="rotate(15 80 82)"><ellipse cx="80" cy="61" rx="29" ry="28" fill="url(#petal)"/></g><g transform="rotate(95 80 82)"><ellipse cx="80" cy="61" rx="29" ry="28" fill="url(#petal)"/></g><g transform="rotate(175 80 82)"><ellipse cx="80" cy="61" rx="29" ry="28" fill="url(#petal)"/></g><g transform="rotate(255 80 82)"><ellipse cx="80" cy="61" rx="29" ry="28" fill="url(#petal)"/></g><ellipse cx="80" cy="88" rx="32" ry="27" fill="url(#face)"/><g class="fold"><path d="M20 99Q26 85 46 96Q61 113 84 108Q104 100 118 101Q138 106 125 119Q106 139 76 126Q37 143 20 116Z" fill="url(#petal)"/></g><g class="eyes" fill="#322736"><g class="open"><ellipse cx="69" cy="88" rx="3.3" ry="5"/><ellipse cx="89" cy="88" rx="3.3" ry="5"/></g><path class="smile" d="M65 88q4-7 8 0m12 0q4-7 8 0" fill="none" stroke="#322736" stroke-width="2.6" stroke-linecap="round"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" class="camellia">
+  <defs>
+    <radialGradient id="deep" cx=".33" cy=".22" r=".94">
+      <stop stop-color="#ffacb9"/>
+      <stop offset=".62" stop-color="#fa839b"/>
+      <stop offset="1" stop-color="#d35478"/>
+    </radialGradient>
+    <radialGradient id="petal" cx=".33" cy=".22" r=".94">
+      <stop stop-color="#ffc2b7"/>
+      <stop offset=".62" stop-color="#ff9e9c"/>
+      <stop offset="1" stop-color="#df7482"/>
+    </radialGradient>
+    <radialGradient id="inner" cx=".33" cy=".22" r=".94">
+      <stop stop-color="#ffe5c8"/>
+      <stop offset=".62" stop-color="#ffc2ae"/>
+      <stop offset="1" stop-color="#f19991"/>
+    </radialGradient>
+    <radialGradient id="leaf" cx=".33" cy=".22" r=".94">
+      <stop stop-color="#bfcd78"/>
+      <stop offset=".62" stop-color="#809447"/>
+      <stop offset="1" stop-color="#52622e"/>
+    </radialGradient>
+    <radialGradient id="face" cx=".33" cy=".22" r=".94">
+      <stop stop-color="#fff1d9"/>
+      <stop offset=".62" stop-color="#ffdfc1"/>
+      <stop offset="1" stop-color="#e9ad98"/>
+    </radialGradient>
+  </defs>
+  <path d="M80 133Q45 109 26 131Q17 141 19 149Q56 152 80 133Z" fill="url(#leaf)"/>
+  <g transform="translate(160 0) scale(-1 1)">
+    <path d="M80 133Q45 109 26 131Q17 141 19 149Q56 152 80 133Z" fill="url(#leaf)"/>
+  </g>
+  <g class="body">
+    <g class="outer-ring">
+      <g transform="rotate(0 80 81)">
+        <ellipse cx="80" cy="54" rx="27" ry="37" fill="url(#deep)"/>
+      </g>
+      <g transform="rotate(51.4286 80 81)">
+        <ellipse cx="80" cy="54" rx="27" ry="37" fill="url(#deep)"/>
+      </g>
+      <g transform="rotate(102.857 80 81)">
+        <ellipse cx="80" cy="54" rx="27" ry="37" fill="url(#deep)"/>
+      </g>
+      <g transform="rotate(154.286 80 81)">
+        <ellipse cx="80" cy="54" rx="27" ry="37" fill="url(#deep)"/>
+      </g>
+      <g transform="rotate(205.714 80 81)">
+        <ellipse cx="80" cy="54" rx="27" ry="37" fill="url(#deep)"/>
+      </g>
+      <g transform="rotate(257.143 80 81)">
+        <ellipse cx="80" cy="54" rx="27" ry="37" fill="url(#deep)"/>
+      </g>
+      <g transform="rotate(308.571 80 81)">
+        <ellipse cx="80" cy="54" rx="27" ry="37" fill="url(#deep)"/>
+      </g>
+    </g>
+    <g class="inner-ring">
+      <g transform="rotate(15 80 81)">
+        <ellipse cx="80" cy="65" rx="24" ry="29" fill="url(#petal)"/>
+      </g>
+      <g transform="rotate(75 80 81)">
+        <ellipse cx="80" cy="65" rx="24" ry="29" fill="url(#petal)"/>
+      </g>
+      <g transform="rotate(135 80 81)">
+        <ellipse cx="80" cy="65" rx="24" ry="29" fill="url(#petal)"/>
+      </g>
+      <g transform="rotate(195 80 81)">
+        <ellipse cx="80" cy="65" rx="24" ry="29" fill="url(#petal)"/>
+      </g>
+      <g transform="rotate(255 80 81)">
+        <ellipse cx="80" cy="65" rx="24" ry="29" fill="url(#petal)"/>
+      </g>
+      <g transform="rotate(315 80 81)">
+        <ellipse cx="80" cy="65" rx="24" ry="29" fill="url(#petal)"/>
+      </g>
+      <ellipse cx="80" cy="85" rx="30" ry="25" fill="url(#face)"/>
+      <g fill="#ef9a91" opacity=".34">
+        <ellipse cx="60" cy="89" rx="4" ry="2.5"/>
+        <ellipse cx="100" cy="89" rx="4" ry="2.5"/>
+      </g>
+      <g class="eyes">
+        <g class="open" fill="#60372d">
+          <ellipse cx="68" cy="83" rx="2.8" ry="3.7"/>
+          <ellipse cx="92" cy="83" rx="2.8" ry="3.7"/>
+        </g>
+        <path class="smile" d="M65 83q3-5 6 0m18 0q3-5 6 0" fill="none" stroke="#60372d" stroke-width="2"/>
+      </g>
+      <path d="M76.5 85q3.5 4.5 7 0" fill="none" stroke="#65392d" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M48 103Q50 99 62 105Q78 118 95 107Q112 99 125 98Q125 118 106 121Q88 119 83 116Q65 137 48 119Q42 111 48 103Z" fill="url(#inner)"/>
+    </g>
+  </g>
+</svg>

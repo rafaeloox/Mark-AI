@@ -34,3 +34,7 @@ As referências Lotus-compacto.png e Lotus-poses.png orientaram um contorno úni
 ### Flowers · primeiro lote da galeria de elenco
 
 Base preservada em 8d8b22b. As três pranchas originais orientaram seis estudos independentes de SVG e gesto: Lotus, Orchid, Sunflower, Rose, Magnolia e Camellia. A comparação com os PNGs finais e fichas de movimento individuais segue pendente. Outros 18 registros do catálogo aguardam arte. O Lotus coral permanece no histórico. Redutor Node passou; Chromium navegou nos 24 e exercitou os seis estados para cada rig em desktop e toque móvel emulado, incluindo recuperação e movimento reduzido. Export portátil dos seis testado sem subrecursos. Safari físico não verificado. Próxima ação: conferir cada handoff conforme chegar.
+
+### Flowers · conferência do handoff 01
+
+Seis SVGs comparados com os PNGs individuais, prova clara/escura e guia de gestos do Work. As diferenças e articulações estão registradas por personagem no README da galeria. O motor de estados foi preservado. O teste Chromium passou nas 12 combinações do lote: seis personagens em desktop/teclado e celular emulado/toque com movimento reduzido. A exportação portátil carregou os seis rigs sem subrecursos. Próxima conferência: aprovação visual de Rafael e integração independente dos seis handoffs do lote 02.

@@ -1,1 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><linearGradient id="deep" x2=".4" y2="1"><stop stop-color="#edd7ae"/><stop offset="1" stop-color="#c5a579"/></linearGradient><linearGradient id="petal" x2=".4" y2="1"><stop stop-color="#fff6e4"/><stop offset="1" stop-color="#e5ceb2"/></linearGradient><linearGradient id="face" x2=".4" y2="1"><stop stop-color="#fff8e9"/><stop offset="1" stop-color="#ecdbbf"/></linearGradient></defs><g class="body"><path d="M75 121Q31 112 20 76Q14 50 34 49Q62 44 78 89Z" fill="url(#petal)"/><g transform="translate(160 0) scale(-1 1)"><path d="M75 121Q31 112 20 76Q14 50 34 49Q62 44 78 89Z" fill="url(#petal)"/></g><path d="M54 115Q37 72 60 38Q81 11 99 33Q121 67 88 117Z" fill="url(#face)"/><g class="fold"><path d="M81 131Q37 137 12 99Q4 83 25 86Q62 89 81 123Q75 106 47 98Q72 99 81 115Z" fill="url(#petal)"/><g transform="translate(160 0) scale(-1 1)"><path d="M81 131Q37 137 12 99Q4 83 25 86Q62 89 81 123Q75 106 47 98Q72 99 81 115Z" fill="url(#petal)"/></g></g><g class="eyes" fill="#322736"><g class="open"><ellipse cx="69" cy="88" rx="3.3" ry="5"/><ellipse cx="89" cy="88" rx="3.3" ry="5"/></g><path class="smile" d="M65 88q4-7 8 0m12 0q4-7 8 0" fill="none" stroke="#322736" stroke-width="2.6" stroke-linecap="round"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" class="magnolia">
+  <defs>
+    <radialGradient id="petal" cx=".33" cy=".22" r=".94">
+      <stop stop-color="#fff3dd"/>
+      <stop offset=".62" stop-color="#ffdec4"/>
+      <stop offset="1" stop-color="#e8b4a4"/>
+    </radialGradient>
+    <radialGradient id="inner" cx=".33" cy=".22" r=".94">
+      <stop stop-color="#fff7e5"/>
+      <stop offset=".62" stop-color="#ffe1cd"/>
+      <stop offset="1" stop-color="#e7aaa0"/>
+    </radialGradient>
+    <radialGradient id="leaf" cx=".33" cy=".22" r=".94">
+      <stop stop-color="#bfcd78"/>
+      <stop offset=".62" stop-color="#809447"/>
+      <stop offset="1" stop-color="#52622e"/>
+    </radialGradient>
+    <radialGradient id="face" cx=".33" cy=".22" r=".94">
+      <stop stop-color="#fff1d9"/>
+      <stop offset=".62" stop-color="#ffdfc1"/>
+      <stop offset="1" stop-color="#e9ad98"/>
+    </radialGradient>
+  </defs>
+  <path d="M80 133Q45 109 26 131Q17 141 19 149Q56 152 80 133Z" fill="url(#leaf)"/>
+  <g transform="translate(160 0) scale(-1 1)">
+    <path d="M80 133Q45 109 26 131Q17 141 19 149Q56 152 80 133Z" fill="url(#leaf)"/>
+  </g>
+  <g class="body">
+    <ellipse cx="80" cy="64" rx="31" ry="47" fill="url(#petal)"/>
+    <path d="M74 111Q39 110 23 66Q16 40 26 32Q56 30 71 62Z" fill="url(#petal)"/>
+    <g transform="translate(160 0) scale(-1 1)">
+      <path d="M74 111Q39 110 23 66Q16 40 26 32Q56 30 71 62Z" fill="url(#petal)"/>
+    </g>
+    <path d="M70 132Q30 134 13 106Q2 86 15 81Q47 75 67 107Z" fill="url(#inner)"/>
+    <g transform="translate(160 0) scale(-1 1)">
+      <path d="M70 132Q30 134 13 106Q2 86 15 81Q47 75 67 107Z" fill="url(#inner)"/>
+    </g>
+    <ellipse cx="80" cy="85" rx="30" ry="25" fill="url(#face)"/>
+    <g fill="#ef9a91" opacity=".34">
+      <ellipse cx="60" cy="89" rx="4" ry="2.5"/>
+      <ellipse cx="100" cy="89" rx="4" ry="2.5"/>
+    </g>
+    <g class="eyes">
+      <g class="open" fill="#60372d">
+        <ellipse cx="68" cy="83" rx="2.8" ry="3.7"/>
+        <ellipse cx="92" cy="83" rx="2.8" ry="3.7"/>
+      </g>
+      <path class="smile" d="M65 83q3-5 6 0m18 0q3-5 6 0" fill="none" stroke="#60372d" stroke-width="2"/>
+    </g>
+    <path d="M76.5 85q3.5 4.5 7 0" fill="none" stroke="#65392d" stroke-width="1.7" stroke-linecap="round"/>
+    <g class="tepal left">
+      <path d="M80 143Q43 136 29 106Q22 88 29 87Q56 82 77 107Q88 124 80 143Z" fill="url(#inner)"/>
+    </g>
+    <g class="tepal right">
+      <g transform="translate(160 0) scale(-1 1)">
+        <path d="M80 143Q43 136 29 106Q22 88 29 87Q56 82 77 107Q88 124 80 143Z" fill="url(#inner)"/>
+      </g>
+    </g>
+  </g>
+</svg>

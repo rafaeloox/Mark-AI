@@ -23,7 +23,7 @@ async function start() {
     review.textContent = 'Awaiting artwork';
     return;
   }
-  review.textContent = 'Vector study · Final artwork comparison pending · ' + entry.gesture;
+  review.textContent = 'Handoff compared · Visual approval pending · ' + entry.gesture;
   document.querySelector('section').setAttribute('aria-label', entry.name + ' preview');
   stage.setAttribute('aria-label', 'Interact with ' + entry.name);
   document.querySelector('#viewer').hidden = false;
@@ -66,7 +66,6 @@ async function start() {
     if (state === current) {
       for (const animation of stage.getAnimations({subtree:true})) animation.currentTime = 0;
     }
-    for (const surface of [stage, samples]) surface.style.setProperty('--gesture', entry.poses[state]);
     stage.dataset.state = state;
     for (const button of controls.children) {
       button.setAttribute('aria-pressed', String(button.value === state));
