@@ -14,6 +14,12 @@ versioned SHA-256 integrity pins. Entries awaiting a rig have no avatar or contr
 | 04 | The outer right flap opens 4 degrees in 320 ms, followed by the inner curl. |
 | 05 | The pale halo expands around the orange disk. |
 | 06 | The violet tip bends and returns in 420 ms, with a delayed upper lobe. |
+| 07 | The central orange tip extends as the side lobes close. |
+| 08 | Blue lobes lift from left to right in three beats. |
+| 09 | Lower petals spread before the upper petal rises. |
+| 10 | The ivory opening tips up around the narrow base. |
+| 11 | The violet lobes bow above the gold base. |
+| 12 | The gold column points right and settles. |
 
 The shared event reducer drives all six states. Start activity and Continue
 advance the simulated sequence. Cancel, Simulate failure, Retry and Dismiss

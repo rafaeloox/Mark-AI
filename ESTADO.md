@@ -42,3 +42,7 @@ Seis SVGs comparados com os PNGs individuais, prova clara/escura e guia de gesto
 ### Coleção aprovada · Flower 01–06
 
 Base local limpa e remota conferida em 4a3e481. A galeria passou a usar exclusivamente os 24 IDs numerados da coleção aprovada. Seis SVGs articulados foram comparados aos PNGs originais em 32, 48 e 160 px nos fundos claro e escuro. Ajustada a cobertura entre os lóbulos de 06. Os gestos de execução seguem o guia Flowers-movimento-01-24. O redutor passou; Chromium passou nos seis estados dos seis rigs em desktop com teclado e celular emulado com toque e movimento reduzido (12 percursos). Conferida a navegação nos 24 IDs; 18 aguardam rig. Export HTML testado sem subrecursos. Aprovação das adaptações animadas e Safari físico pendentes.
+
+### Coleção aprovada · Flower 07–12
+
+Seis rigs próprios integrados com as cores do ZIP aprovado e articulações do guia de movimento. Comparação de repouso em dois fundos e 32/48/160 px. Chromium passou nos seis estados, interação, recuperação e movimento reduzido em 12 percursos nos seis novos IDs. Export portátil desta etapa testado. Total de rigs: 12/24. Aprovação visual das animações e Safari físico pendentes.

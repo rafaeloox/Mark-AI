@@ -74,3 +74,42 @@ summary:focus-visible { outline:3px solid #804717 }
 .sample svg { margin-inline:auto }
 
 #cast { font:inherit; min-height:44px; margin:12px; padding:0 10px }
+
+.flower-07 .tip { transform-origin:160px 240px }
+[data-state=executing] .flower-07 .tip { transform:scaleY(1.05); transition:transform 180ms ease-in-out 0ms }
+[data-state=error] .flower-07 .tip { transform:scale(1.04,.94) }
+.flower-07 .side-l { transform-origin:160px 240px }
+[data-state=executing] .flower-07 .side-l { transform:rotate(2deg); transition:transform 180ms ease-in-out 0ms }
+[data-state=error] .flower-07 .side-l { transform:rotate(-2deg) }
+.flower-07 .side-r { transform-origin:160px 240px }
+[data-state=executing] .flower-07 .side-r { transform:rotate(-2deg); transition:transform 180ms ease-in-out 0ms }
+[data-state=error] .flower-07 .side-r { transform:rotate(2deg) }
+.flower-08 .wave-l { transform-origin:160px 170px }
+[data-state=executing] .flower-08 .wave-l { transform:translateY(-7px); transition:transform 180ms ease-in-out 0ms }
+[data-state=error] .flower-08 .wave-l { transform:none }
+.flower-08 .wave-m { transform-origin:160px 170px }
+[data-state=executing] .flower-08 .wave-m { transform:translateY(-5px); transition:transform 180ms ease-in-out 100ms }
+[data-state=error] .flower-08 .wave-m { transform:none }
+.flower-08 .wave-r { transform-origin:160px 170px }
+[data-state=executing] .flower-08 .wave-r { transform:translateY(-4px); transition:transform 180ms ease-in-out 220ms }
+[data-state=error] .flower-08 .wave-r { transform:translateY(5px) }
+.flower-09 .lower-l { transform-origin:160px 172px }
+[data-state=executing] .flower-09 .lower-l { transform:rotate(4deg); transition:transform 200ms ease-in-out 0ms }
+[data-state=error] .flower-09 .lower-l { transform:rotate(-3deg) }
+.flower-09 .lower-r { transform-origin:160px 172px }
+[data-state=executing] .flower-09 .lower-r { transform:rotate(-4deg); transition:transform 200ms ease-in-out 0ms }
+[data-state=error] .flower-09 .lower-r { transform:rotate(3deg) }
+.flower-09 .upper { transform-origin:160px 172px }
+[data-state=executing] .flower-09 .upper { transform:translateY(-4px); transition:transform 180ms ease-in-out 120ms }
+[data-state=error] .flower-09 .upper { transform:none }
+.flower-10 .form { transform-origin:85px 255px }
+[data-state=executing] .flower-10 .form { transform:rotate(3deg); transition:transform 380ms ease-in-out 0ms }
+[data-state=error] .flower-10 .form { transform:rotate(-3deg) }
+.flower-11 .upper { transform-origin:160px 200px }
+[data-state=executing] .flower-11 .upper { transform:scaleY(.94) translateY(4px); transition:transform 260ms ease-in-out 0ms }
+[data-state=error] .flower-11 .upper { transform:rotate(3deg) }
+.flower-12 .column { transform-origin:181px 155px }
+[data-state=executing] .flower-12 .column { transform:rotate(5deg); transition:transform 160ms ease-in-out 0ms }
+[data-state=error] .flower-12 .column { transform:rotate(9deg) }
+[data-state=executing] .flower-12 .column { animation:point-column 300ms ease-in-out both }
+@keyframes point-column { 0% { transform:none } 53% { transform:rotate(5deg) } 100% { transform:rotate(2deg) } }

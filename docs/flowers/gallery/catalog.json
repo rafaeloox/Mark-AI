@@ -50,32 +50,50 @@
   {
     "id": "flower-07",
     "name": "Flower 07",
-    "review": "awaiting-rig"
+    "review": "rig-review",
+    "asset": "rigs/flower-07.svg",
+    "integrity": "sha256-L5zS1URG5ZgO/kS4l944uZBScseXAYvHz+34sLeYI0Y=",
+    "gesture": "Stretch the central tip"
   },
   {
     "id": "flower-08",
     "name": "Flower 08",
-    "review": "awaiting-rig"
+    "review": "rig-review",
+    "asset": "rigs/flower-08.svg",
+    "integrity": "sha256-eH3H+2LQkLsJccOuT1a2LidtDOKwu6UnzyMMHuou16k=",
+    "gesture": "Lift the lobes from left to right"
   },
   {
     "id": "flower-09",
     "name": "Flower 09",
-    "review": "awaiting-rig"
+    "review": "rig-review",
+    "asset": "rigs/flower-09.svg",
+    "integrity": "sha256-E8yZb0TjVP+Igq7HDjvfxVjt2lMMmI54l5Mra8ayLwM=",
+    "gesture": "Spread the lower petals before the top rises"
   },
   {
     "id": "flower-10",
     "name": "Flower 10",
-    "review": "awaiting-rig"
+    "review": "rig-review",
+    "asset": "rigs/flower-10.svg",
+    "integrity": "sha256-vrTD4D0TIGA4Dl22MJ8p0+DJCZjPmyt6m3/Lb5ccA9k=",
+    "gesture": "Tip the rolled opening upward"
   },
   {
     "id": "flower-11",
     "name": "Flower 11",
-    "review": "awaiting-rig"
+    "review": "rig-review",
+    "asset": "rigs/flower-11.svg",
+    "integrity": "sha256-QI+1OHb6yOHZXasrgTseWc7nCVtEfd8rouARRE81bWs=",
+    "gesture": "Bow the violet lobes above the golden base"
   },
   {
     "id": "flower-12",
     "name": "Flower 12",
-    "review": "awaiting-rig"
+    "review": "rig-review",
+    "asset": "rigs/flower-12.svg",
+    "integrity": "sha256-z7+GPDY0Pql8NQ9dyRWnicIffZU0//8N9UcQlfV0kxk=",
+    "gesture": "Point the golden column to the right"
   },
   {
     "id": "flower-13",

@@ -1,4 +1,5 @@
 """Run with Python Playwright and a system Chromium installation."""
+import argparse
 import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -83,6 +84,9 @@ def check(browser, mobile, reduced, flower):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("ids", nargs="*", choices=None, help="Optional canonical flower IDs")
+    requested = set(parser.parse_args().ids)
     handler = partial(SimpleHTTPRequestHandler, directory=Path(__file__).parent)
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:
         Thread(target=server.serve_forever, daemon=True).start()
@@ -92,7 +96,10 @@ if __name__ == "__main__":
         assert len({entry["id"] for entry in catalog}) == len(catalog) == 24
         page = browser.new_page()
         page.goto(url)
+        assert requested <= {entry["id"] for entry in catalog}, "Unknown flower ID"
         for entry in catalog:
+            if requested and entry["id"] not in requested:
+                continue
             page.locator("#cast").select_option(entry["id"])
             expect(page.locator("#name")).to_have_text(entry["name"])
             if entry["review"] == "awaiting-rig":
