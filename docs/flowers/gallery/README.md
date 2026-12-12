@@ -1,6 +1,6 @@
 # Lotus motion review
 
-Serve this directory with `python -m http.server 3000 --bind 127.0.0.1` and open the loopback root. The static gallery uses local files only. Its controls simulate presentation states. The SVG is a temporary mechanical rig awaiting the owner's original artwork and guide.
+Serve this directory with `python -m http.server 3000 --bind 127.0.0.1` and open the loopback root. The static gallery uses local files only. Its controls simulate presentation states. The provisional SVG follows Lotus-compacto.png and Lotus-poses.png.
 
 | Candidate | Interaction and authorship | Small-size review and runtime |
 |---|---|---|
@@ -12,9 +12,9 @@ Selected native SVG for six discrete preview states. The gallery loads local HTM
 
 ## Art handoff
 
-Keep the canonical ID `lotus` in manifest.json. Supply an editable master and a self-contained, trusted SVG with a 160 × 160 viewBox, no scripts, external resources or embedded fonts. Preserve body, crown and face groups with the manifest's pivot coordinates in viewBox units. The face currently exposes a mouth path for the error expression. Review silhouette and facial legibility at 32, 48 and 160 CSS pixels after the original arrives.
+Use the canonical ID `lotus` and the 480 × 480 viewBox. Body, fold and eyes share the pivots recorded in the manifest. The single outer contour stays intact. Rest rocks on a 4 s cycle; thinking raises the eyes before the fold; execution leans forward twice in 1.7 s; completion settles with arched eyes; interaction tilts over 320 ms; error holds a lowered gaze. Reduced motion shows the static poses. Completion and interaction return to rest after 1400 and 850 ms.
 
-The controller loads the manifest, mounts the artwork and maps each state key to a data-state attribute. Keep keys stable. Every control can interrupt any pose. Repeated activations restart the pose. Rest breathes on a 3 s alternate ease-in-out cycle. Thinking holds a tilted pose. Execution sways on a 650 ms alternate ease-in-out cycle. Completion rises over 380 ms ease-out and rests after 1400 ms. Interaction nods over 450 ms ease-out and rests after 850 ms. Error holds until another selection. Reduced motion preserves static pose, text and settle deadlines.
+The actual-size grid repeats the active state at 32, 48 and 160 CSS pixels on light and dark surfaces. Text contrast is 13.05:1 and 14.48:1 respectively. Generate an offline copy with `python docs/flowers/gallery/export_html.py /tmp/Lotus-review.html`. The exporter checks the same SVG digest before embedding all sources.
 
 Replace the SVG and adapt the pose selectors in review.css together. Supply per-state pose references and approved timing changes for review. Future appearances can provide separate manifests and artwork through the same interface. Approval requires a separate visual review.
 
@@ -33,5 +33,5 @@ untouched. The separate review disclosure lets a reviewer override any pose.
 
 The rig keeps its DOM identity across state changes. Its approved-for-testing byte
 digest is pinned in the versioned manifest. Update the digest only after inspecting
-a replacement vector. Final artwork awaits the revised design handoff.
+a replacement vector. The vector study awaits owner review.
 Run the pure reducer checks with `node docs/flowers/gallery/check_machine.mjs`.

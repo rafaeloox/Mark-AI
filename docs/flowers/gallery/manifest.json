@@ -5,21 +5,21 @@
   "viewBox": [
     0,
     0,
-    160,
-    160
+    480,
+    480
   ],
   "anchors": {
     "body": [
-      80,
-      111
+      240,
+      395
     ],
-    "crown": [
-      80,
-      84
+    "fold": [
+      210,
+      309
     ],
-    "face": [
-      80,
-      87
+    "eyes": [
+      195,
+      246
     ]
   },
   "states": {
@@ -35,5 +35,5 @@
     "complete": 1400,
     "interacting": 850
   },
-  "integrity": "sha256-UuAOR1qIelP/xpAqtn6p62sezT7+bbzODMHvBYUWVhI="
+  "integrity": "sha256-RRafqBzjG8FF317wCuWv6E7qr2UyNKua06xEiWTCs/E="
 }

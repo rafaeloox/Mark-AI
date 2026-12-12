@@ -26,3 +26,7 @@ Hipótese verificada na branch feat/flowers-lotus: SVG e CSS nativos cobrem seis
 ### Lotus · percurso por eventos
 
 O redutor puro controla início, progresso, interrupção, saudação, falha, recuperação e retorno temporizado. Os controles de poses estão em uma área de revisão separada. A mesma instância SVG é preservada, com fonte local e digest SHA-256 conferido antes da importação. Testes do redutor e do percurso na interface cobrem teclado, foco visível, toque emulado, nome acessível e movimento reduzido. O Chromium passou em quatro configurações; a suíte da raiz continuou com 138 testes e 7 ignorados. WebKit do Playwright indisponível. Próxima etapa visual depende do novo desenho de Rafael.
+
+### Lotus · estudo vetorial compacto
+
+As referências Lotus-compacto.png e Lotus-poses.png orientaram um contorno único com três dobras fundidas. Vista clara/escura e legendas nas seis poses, a 32/48/160 px; testes de tamanho detectaram encolhimento no celular e passaram após ajuste. Quatro configurações Chromium aprovadas; redutor e suíte da raiz passaram (138 testes, 7 ignorados). HTML autônomo carregado sem rede em Chromium, com percurso início/falha/recuperação. Prévia autenticada na porta 3000. Safari físico e aprovação visual pendentes.

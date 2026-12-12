@@ -1,3 +1,4 @@
+import { loadAssets } from './assets.mjs';
 import { reduce } from './machine.mjs';
 
 const stage = document.querySelector('#stage');
@@ -7,25 +8,35 @@ const status = document.querySelector('#status');
 const labels = { start:'Start activity', advance:'Continue', interrupt:'Cancel', fail:'Simulate failure',
   retry:'Retry', dismiss:'Dismiss' };
 
-async function read(path, options) {
-  const response = await fetch(path, options);
-  if (!response.ok) throw new Error('Asset unavailable');
-  return response;
-}
-
-async function loadAssets() {
-  const spec = await (await read('./manifest.json')).json();
-  // Pin reviewed local bytes before importing any SVG nodes into the document.
-  if (!/^sha256-[A-Za-z0-9+/]{43}=$/.test(spec.integrity)) throw new Error('Missing rig digest');
-  const source = await (await read('./lotus.svg', {integrity: spec.integrity})).text();
-  return {spec, source};
-}
-
 async function start() {
   const {spec, source} = await loadAssets();
   const svg = new DOMParser().parseFromString(source, 'image/svg+xml').documentElement;
   if (svg.localName !== 'svg') throw new Error('Invalid rig');
   document.querySelector('#rig').append(document.importNode(svg, true));
+  const samples = document.querySelector('#samples');
+  for (const tone of ['light', 'dark']) {
+    const panel = document.createElement('div');
+    panel.className = 'sample ' + tone;
+    for (const size of [32, 48, 160]) {
+      const figure = document.createElement('figure');
+      const copy = svg.cloneNode(true);
+      // Keep each inline gradient, clip and use reference local to its instance.
+      const prefix = tone + size + '-';
+      for (const node of copy.querySelectorAll('*')) {
+        for (const attr of [...node.attributes]) {
+          if (attr.name === 'id') node.id = prefix + attr.value;
+          if (attr.name === 'href') node.setAttribute('href', '#' + prefix + attr.value.slice(1));
+          if (attr.value.startsWith('url(#')) node.setAttribute(attr.name, attr.value.replace('#', '#' + prefix));
+        }
+      }
+      copy.setAttribute('width', size);
+      copy.setAttribute('aria-hidden', 'true');
+      figure.append(copy, document.createElement('figcaption'));
+      figure.dataset.size = size;
+      panel.append(figure);
+    }
+    samples.append(panel);
+  }
   let timer;
   let current;
   function dispatch(event) {
@@ -45,6 +56,10 @@ async function start() {
       button.setAttribute('aria-disabled', String(!reduce(state, button.value)));
     }
     if (state !== current) status.textContent = 'Current state · ' + spec.states[state];
+    samples.dataset.state = state;
+    for (const figure of samples.querySelectorAll('figure')) {
+      figure.lastElementChild.textContent = spec.states[state] + ' · ' + figure.dataset.size + ' px';
+    }
     current = state;
     if (spec.settleMs[state]) timer = setTimeout(() => dispatch('settle'), spec.settleMs[state]);
   }

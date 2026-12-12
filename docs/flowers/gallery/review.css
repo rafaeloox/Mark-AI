@@ -12,23 +12,34 @@ button:focus-visible { outline:3px solid #804717; outline-offset:3px }
 #controls button { border:1px solid #7b8d7f; border-radius:6px; background:transparent; padding:8px 14px; min-height:44px }
 #controls [aria-pressed=true] { color:white; background:#345642 }
 #status { font-weight:600 }
-#body { transform-origin:80px 111px }
-#crown { transform-origin:80px 84px }
-#face { transform-origin:80px 87px }
-[data-state=idle] #body { animation:breathe 3s ease-in-out infinite alternate }
-[data-state=thinking] #body { transform:rotate(-8deg) }
-[data-state=thinking] #face { transform:translate(3px,-2px) }
-[data-state=executing] #body { transform:rotate(5deg) }
-[data-state=executing] #crown { animation:tilt .65s ease-in-out infinite alternate }
-[data-state=complete] #body { transform:translateY(-6px); animation:rise .38s ease-out }
-[data-state=interacting] #body { transform:rotate(10deg); animation:nod .45s ease-out }
-[data-state=error] #body { transform:scale(1.05,.86) }
-[data-state=error] #mouth { transform:translateY(192px) scaleY(-1) }
-@keyframes breathe { to { transform:scale(1.015,1.035) } }
-@keyframes tilt { to { transform:rotate(-12deg) } }
-@keyframes rise { from { transform:translateY(2px) } }
-@keyframes nod { 50% { transform:rotate(-7deg) } }
-@media (prefers-reduced-motion:reduce) { #stage [id] { animation:none } }
+#rig svg { display:block; margin:auto }
+.body { transform-origin:240px 395px }
+.fold { transform-origin:210px 309px }
+.eyes { transform-origin:195px 246px }
+.smile { display:none }
+[data-state=idle] .body { animation:breathe 4s ease-in-out infinite }
+[data-state=thinking] .eyes { transform:translate(6px,-10px) }
+[data-state=thinking] .fold { transform:rotate(-3deg); transition:transform .28s ease-out .08s }
+[data-state=executing] .body { transform:skewX(-3deg) scale(1.02,.97); animation:advance 1.7s ease-in-out infinite }
+[data-state=executing] .eyes { transform:translateX(8px) scaleY(.72) }
+[data-state=complete] .body { transform:scale(1.035,.95) }
+[data-state=complete] .open { display:none }
+[data-state=complete] .smile { display:inline }
+[data-state=interacting] .body { transform:rotate(5deg); animation:greet .32s ease-out }
+[data-state=interacting] .eyes { transform:translate(6px,-3px) scaleY(1.13) }
+[data-state=error] .body { transform:scale(1,.97) }
+[data-state=error] .eyes { transform:translate(-2px,12px) scaleY(.56) }
+@keyframes breathe { 45% { transform:rotate(-1.4deg) } }
+@keyframes advance { 17%,40% { transform:translateX(4px) skewX(-4deg) scale(1.02,.97) } }
+@keyframes greet { from { transform:rotate(0) } }
+#samples { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr)); gap:12px }
+.sample { display:flex; align-items:end; justify-content:space-around; border-radius:10px; padding:12px 4px }
+.sample.light { background:#faf6ef; color:#342738 }
+.sample.dark { background:#27232d; color:#fff7eb }
+.sample figure { margin:0; text-align:center }
+.sample svg { display:block; max-width:100%; height:auto }
+.sample figcaption { font-size:.875rem }
+@media (prefers-reduced-motion:reduce) { [data-state] * { animation:none !important; transition:none !important } }
 @media (max-width:640px) { section { grid-template-columns:1fr; gap:8px } }
 #events { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px }
 #events button, summary { min-height:44px; padding:8px 12px }
@@ -36,3 +47,6 @@ button:focus-visible { outline:3px solid #804717; outline-offset:3px }
 #events [aria-disabled=true] { color:#62675e; background:transparent; border-style:dashed; cursor:default }
 summary { cursor:pointer }
 summary:focus-visible { outline:3px solid #804717 }
+.sample { flex-wrap:wrap; gap:8px }
+.sample figure { flex:none }
+.sample svg { margin-inline:auto }
