@@ -4,7 +4,7 @@ The 24 IDs follow the approved collection sheet in row-major order. Flower 01
 through Flower 24 are review labels. Each implemented rig uses a 320 × 320
 viewBox matching its corresponding transparent PNG in Mark-AI_Flowers_24.zip.
 Source images are reference material only. The gallery loads individual SVGs with
-versioned SHA-256 integrity pins. Entries awaiting a rig have no avatar or controls.
+versioned SHA-256 integrity pins. All 24 entries have a rig. The light centers of 10 and 17 retain the original white eyes. Posture and the adjacent text label also convey state.
 
 | ID | Articulation under review |
 |---|---|
@@ -26,6 +26,12 @@ versioned SHA-256 integrity pins. Entries awaiting a rig have no avatar or contr
 | 16 | The tilted center slides toward the upper right. |
 | 17 | The orange arc rises, followed by the ivory cup edges. |
 | 18 | The blue lance extends before the green base advances. |
+| 19 | The red petals and dark center nod once to the left and return. |
+| 20 | The bell swings left and right; the hanging fringe follows. |
+| 21 | The lower purple band draws toward the spiral center. |
+| 22 | The yellow star expands independently of the cream petals. |
+| 23 | The red bloom and coral stripe pivot around the lower tip. |
+| 24 | The lower pink petals gather inward and hold for 100 ms. |
 
 The shared event reducer drives all six states. Start activity and Continue
 advance the simulated sequence. Cancel, Simulate failure, Retry and Dismiss

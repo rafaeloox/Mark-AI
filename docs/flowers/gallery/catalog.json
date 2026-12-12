@@ -146,31 +146,49 @@
   {
     "id": "flower-19",
     "name": "Flower 19",
-    "review": "awaiting-rig"
+    "review": "rig-review",
+    "asset": "rigs/flower-19.svg",
+    "integrity": "sha256-/cE3oN9qUrGfEjMgcgcmTQeZVgZFWsHIqWoUQivUARc=",
+    "gesture": "Nod once to the left"
   },
   {
     "id": "flower-20",
     "name": "Flower 20",
-    "review": "awaiting-rig"
+    "review": "rig-review",
+    "asset": "rigs/flower-20.svg",
+    "integrity": "sha256-1FVTTdXcx2nApfNN7WIVlO8TAe3KmbVwZ7CTcq1Lmso=",
+    "gesture": "Swing the hanging bell and its fringe"
   },
   {
     "id": "flower-21",
     "name": "Flower 21",
-    "review": "awaiting-rig"
+    "review": "rig-review",
+    "asset": "rigs/flower-21.svg",
+    "integrity": "sha256-AuSbN4FjC3h92CBgdU95uTkKSwZrLZI4maCeik6NA+Y=",
+    "gesture": "Draw the lower purple band inward"
   },
   {
     "id": "flower-22",
     "name": "Flower 22",
-    "review": "awaiting-rig"
+    "review": "rig-review",
+    "asset": "rigs/flower-22.svg",
+    "integrity": "sha256-lgHDNkIJM4rGKOzVPAQNlcXpugZ8B1MMs7GbDjRwABI=",
+    "gesture": "Bring the golden star forward"
   },
   {
     "id": "flower-23",
     "name": "Flower 23",
-    "review": "awaiting-rig"
+    "review": "rig-review",
+    "asset": "rigs/flower-23.svg",
+    "integrity": "sha256-vY1ZV8UiyJ685basQ+9vfF2rr7rzX3X95LIqrW0sjZ0=",
+    "gesture": "Pivot around the lower red tip"
   },
   {
     "id": "flower-24",
     "name": "Flower 24",
-    "review": "awaiting-rig"
+    "review": "rig-review",
+    "asset": "rigs/flower-24.svg",
+    "integrity": "sha256-WRTMCJ3b1eARkFnBIEt3WmSYnb0CjEQF7zHWigsJ+EI=",
+    "gesture": "Gather the lower pink petals"
   }
 ]

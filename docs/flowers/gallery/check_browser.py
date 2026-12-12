@@ -54,10 +54,21 @@ def check(browser, mobile, reduced, flower):
         control = page.locator(f'button[value="{state}"]')
         control.tap() if mobile else control.click()
         expect(stage).to_have_attribute("data-state", state)
-        for sample in page.locator(".sample figure").all():
-            size = int(sample.get_attribute("data-size"))
-            assert abs(sample.locator("svg").bounding_box()["width"] - size) < 1
-            expect(sample.locator("figcaption")).to_have_text(f"{control.inner_text()} · {size} px")
+        samples = page.locator(".sample figure").evaluate_all("""
+            figures => figures.map(figure => ({
+                size: Number(figure.dataset.size),
+                width: figure.querySelector('svg').getBoundingClientRect().width,
+                caption: figure.querySelector('figcaption').textContent
+            }))
+        """)
+        assert [sample["size"] for sample in samples] == [32, 48, 160] * 2
+        label = control.inner_text()
+        for sample in samples:
+            assert abs(sample["width"] - sample["size"]) < 1
+            assert sample["caption"] == f"{label} · {sample['size']} px"
+        if reduced and state == "executing":
+            joints = stage.locator("svg g:not(.eyes):not(.character)")
+            assert joints.evaluate_all("nodes => nodes.some(n => getComputedStyle(n).transform !== 'none')")
         expect(control).to_have_attribute("aria-pressed", "true")
         if reduced:
             assert not stage.evaluate("(el) => el.getAnimations({subtree:true}).length")

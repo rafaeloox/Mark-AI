@@ -150,3 +150,38 @@ summary:focus-visible { outline:3px solid #804717 }
 .flower-18 .base { transform-origin:146px 209px }
 [data-state=executing] .flower-18 .base { transform:translateX(3px); transition:transform 90ms ease-in-out 190ms }
 [data-state=error] .flower-18 .base { transform:none }
+
+.flower-19 .form { transform-origin:158px 197px }
+[data-state=executing] .flower-19 .form { transform:rotate(-4deg); transition:transform 220ms ease-in-out 0ms }
+[data-state=error] .flower-19 :is(.center,.eyes) { transform:translateY(4px) }
+.flower-20 .bell { transform-origin:160px 103px }
+[data-state=executing] .flower-20 .bell { transform:rotate(-4deg); transition:transform 260ms ease-in-out 0ms }
+[data-state=error] .flower-20 .bell { transform:scale(1.03,.93) }
+.flower-20 .fringe { transform-origin:160px 103px }
+[data-state=executing] .flower-20 .fringe { transform:rotate(-4deg); transition:transform 260ms ease-in-out 90ms }
+[data-state=error] .flower-20 .fringe { transform:translateY(-4px) }
+.flower-21 .band { transform-origin:220px 207px }
+[data-state=executing] .flower-21 .band { transform:translate(-4px,-4px); transition:transform 240ms ease-in-out 0ms }
+[data-state=error] .flower-21 .band { transform:translateY(-6px) }
+.flower-22 .star { transform-origin:160px 163px }
+[data-state=executing] .flower-22 .star { transform:scale(1.03); transition:transform 170ms ease-in-out 0ms }
+[data-state=error] .flower-22 .star { transform:scale(.96) }
+.flower-23 .form { transform-origin:115px 244px }
+[data-state=executing] .flower-23 .form { transform:rotate(4deg); transition:transform 330ms ease-in-out 0ms }
+[data-state=error] .flower-23 .form { transform:rotate(-3deg) }
+.flower-24 .lower-l { transform-origin:160px 171px }
+[data-state=executing] .flower-24 .lower-l { transform:rotate(-4deg); transition:transform 290ms ease-in-out 0ms }
+[data-state=error] .flower-24 .lower-l { transform:rotate(3deg) }
+.flower-24 .lower-r { transform-origin:160px 171px }
+[data-state=executing] .flower-24 .lower-r { transform:rotate(4deg); transition:transform 290ms ease-in-out 0ms }
+[data-state=error] .flower-24 .lower-r { transform:rotate(-3deg) }
+
+[data-state=executing] .flower-19 .form { animation:left-nod 380ms ease-in-out both }
+@keyframes left-nod { 0%,100% { transform:none } 58% { transform:rotate(-4deg) } }
+[data-state=executing] .flower-20 .bell { animation:bell-swing 460ms ease-in-out both }
+[data-state=executing] .flower-20 .fringe { animation:bell-swing 390ms ease-in-out 70ms both }
+@keyframes bell-swing { 0%,100% { transform:none } 42% { transform:rotate(-4deg) } 78% { transform:rotate(2deg) } }
+[data-state=executing] .flower-24 .lower-l { animation:gather-left 390ms ease-out both }
+[data-state=executing] .flower-24 .lower-r { animation:gather-right 390ms ease-out both }
+@keyframes gather-left { 0% { transform:none } 74%,100% { transform:rotate(-4deg) } }
+@keyframes gather-right { 0% { transform:none } 74%,100% { transform:rotate(4deg) } }
