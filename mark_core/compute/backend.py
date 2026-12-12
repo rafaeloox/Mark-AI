@@ -12,6 +12,7 @@ class BudgetExceeded(RuntimeError):
 
 
 class TensorBackend(Protocol):
+    def join_heads(self, parts): ...
     def linear(self, row, weights): ...
     def rms_norm(self, row, scale): ...
     def rotary(self, row, position): ...
@@ -79,6 +80,9 @@ class CPUBackend:
         self._mac += mac
         self._elements += elements
         self._calls += 1
+
+    def join_heads(self, parts):
+        return [value for part in parts for value in part]
 
     def linear(self, row, weights):
         self._charge(mac=len(row)*len(weights))
