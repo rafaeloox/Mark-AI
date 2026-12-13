@@ -197,3 +197,8 @@ summary:focus-visible { outline:3px solid #804717 }
 [data-motion-paused=true] * { animation-play-state:paused !important; transition:none !important }
 @media(max-width:640px) { #collection { grid-template-columns:repeat(3,1fr) } }
 
+
+.expression-posture { transform-origin:160px 220px }
+.expression-eye { transform-box:fill-box; transform-origin:center }
+#expression { min-height:44px; font:inherit; padding:0 10px }
+.lock { display:block; padding:10px 0 }

@@ -1,3 +1,4 @@
+import { expressions, prepareExpression } from './expressions.mjs';
 import { loadCatalog, loadAssets } from './assets.mjs';
 import { reduce } from './machine.mjs';
 import { createMotion } from './motion.mjs';
@@ -89,6 +90,24 @@ async function start() {
     }
     samples.append(panel);
   }
+  const expression = document.querySelector('#expression');
+  const fixed = document.querySelector('#fixed');
+  const surfaces = [stage.querySelector('svg'), ...samples.querySelectorAll('svg')];
+  const applyExpression = surfaces.map(prepareExpression);
+  for (const [key, pose] of Object.entries(expressions)) expression.add(new Option(pose.name,key));
+  function showExpression() {
+    for (const apply of applyExpression) apply(expression.value);
+    if (current) updateLabels(current);
+  }
+  function updateLabels(state) {
+    const label = spec.states[state] + ' · ' + expressions[expression.value].name;
+    status.textContent = label;
+    for (const figure of samples.querySelectorAll('figure')) {
+      figure.lastElementChild.textContent = label + ' · ' + figure.dataset.size + ' px';
+    }
+  }
+  expression.onchange = showExpression;
+  fixed.onchange = () => select(current);
   let timer;
   let current;
   function dispatch(event) {
@@ -108,13 +127,10 @@ async function start() {
     for (const button of events.children) {
       button.setAttribute('aria-disabled', String(!reduce(state, button.value)));
     }
-    if (state !== current) status.textContent = 'Current state · ' + spec.states[state];
     samples.dataset.state = state;
-    for (const figure of samples.querySelectorAll('figure')) {
-      figure.lastElementChild.textContent = spec.states[state] + ' · ' + figure.dataset.size + ' px';
-    }
+    updateLabels(state);
     current = state;
-    if (spec.settleMs[state]) timer = setTimeout(() => dispatch('settle'), spec.settleMs[state]);
+    if (!fixed.checked && spec.settleMs[state]) timer = setTimeout(() => dispatch('settle'), spec.settleMs[state]);
   }
   function buttons(container, entries, action) {
     for (const [key, label] of Object.entries(entries)) {
@@ -133,6 +149,7 @@ async function start() {
     for (const surface of [stage, samples]) surface.style.setProperty('--greeting', (3 * direction) + 'deg');
     dispatch('greet');
   };
+  showExpression();
   select(spec.initial);
   stage.disabled = false;
 }

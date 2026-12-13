@@ -79,3 +79,9 @@ não foi feita nova validação visual em navegador. Download do logo original
 também bloqueado por DNS; cabeçalho textual, sem símbolo substituto.
 Próxima ação: abrir o HTML entregue em navegador e conferir os 24 movimentos,
 desktop/toque e Safari, antes de aprovação visual ou merge. Cotas desconhecidas.
+
+### Prova privada · expressão independente do estado
+
+Base de integração cb9cff5. A pasta source do ZIP coincide com a galeria dessa revisão. O HTML do ZIP e o HTML avulso têm SHA-256 48e7d236dc076af21d5509945b55dcadc165e09e814caf50437acc396e7090e4 e contêm a revisão de movimento 9/20/34. Apenas os deltas de poses, amplitudes e tempos foram transportados. A chamada das articulações foi corrigida para passar iterações e atraso em seus parâmetros separados. Os SVGs de origem e o redutor permanecem íntegros.
+
+O controle Expression altera olhos e postura em camadas independentes; Hold selected state permite comparar uma expressão no mesmo estado, inclusive conclusão. Sete expressões estáticas testadas nos IDs 03/10/20 em 48/160 px sobre dois fundos. O rosto claro de 10 dá contraste 1,59:1 com os olhos originais; legenda e postura continuam essenciais. Testes de estrutura e seis estados passaram em 24 rigs. Testes do redutor e ciclo de animação passaram; Chromium verificou keyframes 9/20/34 e continuidade da animação ao trocar expressão. Safari físico e aprovação perceptual de Rafael pendentes.

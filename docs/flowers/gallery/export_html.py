@@ -27,7 +27,8 @@ def bundle():
     controller = '\n'.join(line for line in read('review.js').splitlines()
                            if not line.startswith('import '))
     motion = read('motion.mjs').replace('export const profiles', 'const profiles').replace('export function createMotion', 'function createMotion')
-    script = (motion + '\n' + read('machine.mjs').replace('export function reduce', 'function reduce') +
+    expression = read('expressions.mjs').replace('export const ', 'const ').replace('export function ', 'function ')
+    script = (expression + '\n' + motion + '\n' + read('machine.mjs').replace('export function reduce', 'function reduce') +
               '\nconst embedded = ' + assets + ';\nfunction loadCatalog(){ return embedded.catalog; }\n'
               'function loadAssets(entry){ return {spec:embedded.spec,source:embedded.rigs[entry.id]}; }\n' + controller)
     return read('index.html').replace('<link rel="stylesheet" href="review.css">',

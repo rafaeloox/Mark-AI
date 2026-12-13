@@ -69,15 +69,15 @@ export function createMotion(svg, id) {
     const direction = index % 2 ? -1 : 1;
     const rest = 'translateY(0px) rotate(0deg) scale(1)';
     const poses = {
-      idle:[rest,`translateY(-2px) rotate(${direction * .6}deg) scale(1.012,1.018)`,rest],
-      thinking:[rest,`translateY(-3px) rotate(${direction * 2}deg) scale(1.01)`,rest],
-      executing:[rest,'translateY(-4px) scale(1.015,.985)',rest,'translateY(-2px) scale(.99,1.02)',rest],
-      complete:[rest,'translateY(2px) scale(1.045,.95)','translateY(-13px) scale(.98,1.035)','translateY(0px) scale(1.025,.98)',rest],
-      interacting:[rest,`translateY(-5px) rotate(${direction * 5}deg)`,`translateY(-3px) rotate(${-direction * 3}deg)`,rest],
-      error:[rest,'translateX(-3px) scale(.98)','translateX(3px) scale(.98)','translateX(-1px) scale(.99)',rest]
+      idle:[rest,`translateY(-9px) rotate(${direction * 2.5}deg) scale(1.035,1.045)`,rest],
+      thinking:[rest,`translateY(-6px) rotate(${direction * 5}deg) scale(1.04)`,rest],
+      executing:[rest,'translateY(-20px) scale(1.07,.92)',rest,'translateY(-8px) scale(.94,1.08)',rest],
+      complete:[rest,'translateY(8px) scale(1.12,.84)','translateY(-34px) scale(.96,1.12)','translateY(0px) scale(1.08,.92)',rest],
+      interacting:[rest,`translateY(-14px) rotate(${direction * 12}deg) scale(1.08)`,`translateY(-8px) rotate(${-direction * 8}deg) scale(1.03)`,rest],
+      error:[rest,'translateX(-12px) rotate(-7deg) scale(.96)','translateX(12px) rotate(7deg) scale(.96)','translateX(-5px) rotate(-3deg)',rest]
     };
     const loop = ['idle','thinking','executing'].includes(state);
-    animate(body, poses[state], loop ? (state === 'executing' ? 1750 + index * 19 : 3700 + index * 71) : state === 'complete' ? 1100 : 650, loop ? Infinity : 1);
+    animate(body, poses[state], loop ? (state === 'idle' ? 2400 + index * 33 : state === 'executing' ? 820 + index * 17 : 1650 + index * 29) : state === 'complete' ? 850 : 560, loop ? Infinity : 1);
     const blinkAnimation = blink.animate([
       {transform:'scaleY(1)',offset:0}, {transform:'scaleY(1)',offset:.89},
       {transform:'scaleY(.08)',offset:.915}, {transform:'scaleY(1)',offset:.94},
@@ -87,12 +87,12 @@ export function createMotion(svg, id) {
     if (state !== 'error') for (const item of profile) {
       const node = svg.querySelector(item.selector);
       node.style.transformOrigin = item.origin;
-      const peak = state === 'idle' ? .24 : state === 'thinking' ? .58 : 1;
+      const peak = state === 'idle' ? .78 : state === 'thinking' ? 1.35 : 1.85;
       const pose = item.pose.replace(/-?\d*\.?\d+/g, value => {
         const number = Number(value);
         return String(item.pose.startsWith('scale') ? 1 + (number - 1) * peak : number * peak);
       });
-      animate(node,['none',pose,'none'],loop ? (state === 'executing' ? 1800 + index * 23 : 3900 + index * 59) : 720,loop ? Infinity : 1,item.delay);
+      animate(node,['none',pose,'none'],loop ? (state === 'idle' ? 2100 + index * 31 : state === 'executing' ? 620 + index * 13 : 1450 + index * 23) : 650,loop ? Infinity : 1,item.delay * .55);
     }
     sync();
   }
