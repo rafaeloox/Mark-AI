@@ -1,0 +1,194 @@
+[
+  {
+    "id": "flower-01",
+    "name": "Flower 01",
+    "review": "rig-review",
+    "gesture": "Open the front petals",
+    "asset": "rigs/flower-01.svg",
+    "integrity": "sha256-xX9Oyv3MtE67qzMMsBvWCWp4TUy80Oq11253HZFIpmw="
+  },
+  {
+    "id": "flower-02",
+    "name": "Flower 02",
+    "review": "rig-review",
+    "gesture": "Lift the wings in sequence",
+    "asset": "rigs/flower-02.svg",
+    "integrity": "sha256-lWg46EP3wWNp5icIgRGz98ujdyKDfl4grkezDjeZKaM="
+  },
+  {
+    "id": "flower-03",
+    "name": "Flower 03",
+    "review": "rig-review",
+    "gesture": "Turn the golden rays",
+    "asset": "rigs/flower-03.svg",
+    "integrity": "sha256-R3Vm1bgFjPYxMZTLF1eY6aE6SwjySZ8OAtymjcVAhB4="
+  },
+  {
+    "id": "flower-04",
+    "name": "Flower 04",
+    "review": "rig-review",
+    "gesture": "Unroll the right flap",
+    "asset": "rigs/flower-04.svg",
+    "integrity": "sha256-0L+Dk4YxafzjUVSNgDv2vus5C3bQEKP4XeWxokjGNfw="
+  },
+  {
+    "id": "flower-05",
+    "name": "Flower 05",
+    "review": "rig-review",
+    "gesture": "Pulse the pale halo",
+    "asset": "rigs/flower-05.svg",
+    "integrity": "sha256-iQF2Uc4yHHWcvbBuXwYUUM79s5Aqcvf3Z37DKcUDx4k="
+  },
+  {
+    "id": "flower-06",
+    "name": "Flower 06",
+    "review": "rig-review",
+    "gesture": "Flex the violet tip",
+    "asset": "rigs/flower-06.svg",
+    "integrity": "sha256-qRFcC6XD+6kMUl0AAxKM7celjHX/0SMwzVwzEKAOJLY="
+  },
+  {
+    "id": "flower-07",
+    "name": "Flower 07",
+    "review": "rig-review",
+    "asset": "rigs/flower-07.svg",
+    "integrity": "sha256-L5zS1URG5ZgO/kS4l944uZBScseXAYvHz+34sLeYI0Y=",
+    "gesture": "Stretch the central tip"
+  },
+  {
+    "id": "flower-08",
+    "name": "Flower 08",
+    "review": "rig-review",
+    "asset": "rigs/flower-08.svg",
+    "integrity": "sha256-eH3H+2LQkLsJccOuT1a2LidtDOKwu6UnzyMMHuou16k=",
+    "gesture": "Lift the lobes from left to right"
+  },
+  {
+    "id": "flower-09",
+    "name": "Flower 09",
+    "review": "rig-review",
+    "asset": "rigs/flower-09.svg",
+    "integrity": "sha256-E8yZb0TjVP+Igq7HDjvfxVjt2lMMmI54l5Mra8ayLwM=",
+    "gesture": "Spread the lower petals before the top rises"
+  },
+  {
+    "id": "flower-10",
+    "name": "Flower 10",
+    "review": "rig-review",
+    "asset": "rigs/flower-10.svg",
+    "integrity": "sha256-vrTD4D0TIGA4Dl22MJ8p0+DJCZjPmyt6m3/Lb5ccA9k=",
+    "gesture": "Tip the rolled opening upward"
+  },
+  {
+    "id": "flower-11",
+    "name": "Flower 11",
+    "review": "rig-review",
+    "asset": "rigs/flower-11.svg",
+    "integrity": "sha256-QI+1OHb6yOHZXasrgTseWc7nCVtEfd8rouARRE81bWs=",
+    "gesture": "Bow the violet lobes above the golden base"
+  },
+  {
+    "id": "flower-12",
+    "name": "Flower 12",
+    "review": "rig-review",
+    "asset": "rigs/flower-12.svg",
+    "integrity": "sha256-z7+GPDY0Pql8NQ9dyRWnicIffZU0//8N9UcQlfV0kxk=",
+    "gesture": "Point the golden column to the right"
+  },
+  {
+    "id": "flower-13",
+    "name": "Flower 13",
+    "review": "rig-review",
+    "asset": "rigs/flower-13.svg",
+    "integrity": "sha256-lPmrP1tUjsPWlJ20FpodX10ZMOF1fGf3ku+vm992PNw=",
+    "gesture": "Rock from the left support to the right"
+  },
+  {
+    "id": "flower-14",
+    "name": "Flower 14",
+    "review": "rig-review",
+    "asset": "rigs/flower-14.svg",
+    "integrity": "sha256-93SKCzxqnTD+RwazzGCKDVLCsRv4S8jpYAgxk9ooP04=",
+    "gesture": "Compress the rings from outside inward"
+  },
+  {
+    "id": "flower-15",
+    "name": "Flower 15",
+    "review": "rig-review",
+    "asset": "rigs/flower-15.svg",
+    "integrity": "sha256-te8Lk8LiqmK0up3L7hy6GhLefTKY+A1dpgI3e/RORjI=",
+    "gesture": "Lift both corners of the blue fan"
+  },
+  {
+    "id": "flower-16",
+    "name": "Flower 16",
+    "review": "rig-review",
+    "asset": "rigs/flower-16.svg",
+    "integrity": "sha256-1Zc5zYYupjzUJb99Z1sQ6oc4unW3u1YmwcPeFaS4G+A=",
+    "gesture": "Slide the tilted center diagonally"
+  },
+  {
+    "id": "flower-17",
+    "name": "Flower 17",
+    "review": "rig-review",
+    "asset": "rigs/flower-17.svg",
+    "integrity": "sha256-I531eLqkbxB0nhRBCCdNWaPNujILWymRd6PFDZvHe88=",
+    "gesture": "Raise the orange arc and open the cup"
+  },
+  {
+    "id": "flower-18",
+    "name": "Flower 18",
+    "review": "rig-review",
+    "asset": "rigs/flower-18.svg",
+    "integrity": "sha256-V/RXQIRTq2TGerLY2r4cT7cW5OuhuWmCw7OiHx9hDvc=",
+    "gesture": "Extend the blue lance before the green base"
+  },
+  {
+    "id": "flower-19",
+    "name": "Flower 19",
+    "review": "rig-review",
+    "asset": "rigs/flower-19.svg",
+    "integrity": "sha256-/cE3oN9qUrGfEjMgcgcmTQeZVgZFWsHIqWoUQivUARc=",
+    "gesture": "Nod once to the left"
+  },
+  {
+    "id": "flower-20",
+    "name": "Flower 20",
+    "review": "rig-review",
+    "asset": "rigs/flower-20.svg",
+    "integrity": "sha256-1FVTTdXcx2nApfNN7WIVlO8TAe3KmbVwZ7CTcq1Lmso=",
+    "gesture": "Swing the hanging bell and its fringe"
+  },
+  {
+    "id": "flower-21",
+    "name": "Flower 21",
+    "review": "rig-review",
+    "asset": "rigs/flower-21.svg",
+    "integrity": "sha256-AuSbN4FjC3h92CBgdU95uTkKSwZrLZI4maCeik6NA+Y=",
+    "gesture": "Draw the lower purple band inward"
+  },
+  {
+    "id": "flower-22",
+    "name": "Flower 22",
+    "review": "rig-review",
+    "asset": "rigs/flower-22.svg",
+    "integrity": "sha256-lgHDNkIJM4rGKOzVPAQNlcXpugZ8B1MMs7GbDjRwABI=",
+    "gesture": "Bring the golden star forward"
+  },
+  {
+    "id": "flower-23",
+    "name": "Flower 23",
+    "review": "rig-review",
+    "asset": "rigs/flower-23.svg",
+    "integrity": "sha256-vY1ZV8UiyJ685basQ+9vfF2rr7rzX3X95LIqrW0sjZ0=",
+    "gesture": "Pivot around the lower red tip"
+  },
+  {
+    "id": "flower-24",
+    "name": "Flower 24",
+    "review": "rig-review",
+    "asset": "rigs/flower-24.svg",
+    "integrity": "sha256-WRTMCJ3b1eARkFnBIEt3WmSYnb0CjEQF7zHWigsJ+EI=",
+    "gesture": "Gather the lower pink petals"
+  }
+]

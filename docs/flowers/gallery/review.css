@@ -1,0 +1,204 @@
+* { box-sizing: border-box }
+body { margin:0; color:#223a30; background:#faf9f4; font:1rem/1.5 system-ui,sans-serif }
+main { max-width:980px; margin:auto; padding:clamp(20px,5vw,64px) }
+header { padding-bottom:16px; border-bottom:1px solid #ccd2c7 }
+h1 { font:normal clamp(48px,9vw,90px)/1 Georgia,serif; margin:32px 0 0 }
+section { display:grid; grid-template-columns:3fr 2fr; gap:32px; align-items:center; margin-top:32px }
+button { color:inherit; cursor:pointer; font:inherit }
+button:focus-visible { outline:3px solid #804717; outline-offset:3px }
+#stage { width:100%; background:#eaf0e7; border:1px solid #c4d1c2; border-radius:16px; min-height:260px }
+#rig svg { width:min(80%,280px); vertical-align:middle }
+#controls { display:flex; flex-wrap:wrap; gap:8px }
+#controls button { border:1px solid #7b8d7f; border-radius:6px; background:transparent; padding:8px 14px; min-height:44px }
+#controls [aria-pressed=true] { color:white; background:#345642 }
+#status { font-weight:600 }
+#rig svg { display:block; margin:auto }
+.eyes { transform-box:fill-box; transform-origin:center }
+[data-state=thinking] .eyes { transform:translate(var(--look-x, 2px),-4px) }
+.flower-02 { --look-x:-3px }
+.flower-03,.flower-05 { --look-x:0px }
+[data-state=complete] .eyes { animation:blink .18s ease-out }
+@keyframes blink { 50% { transform:scaleY(.22) } }
+[data-state=interacting] .character { transform-origin:50% 77%; animation:greet .24s ease-out }
+@keyframes greet { 50% { transform:rotate(var(--greeting,3deg)) } }
+[data-state=error] .eyes { transform:translateY(3px) }
+.cup { transform-origin:160px 242px; transition:transform 240ms ease }
+[data-state=executing] .cup.left { transform:rotate(-4deg) }
+[data-state=executing] .cup.right { transform:rotate(4deg) }
+[data-state=error] .cup.left { transform:rotate(2deg) }
+[data-state=error] .cup.right { transform:rotate(-2deg) }
+.wings { transform-origin:159px 180px; transition:transform 220ms ease }
+[data-state=executing] .wings.right { transition-delay:80ms; transform:rotate(-4deg) }
+[data-state=executing] .wings.left { transform:rotate(4deg) }
+[data-state=error] .wings.right { transform:rotate(3deg) }
+.rays { transform-origin:160px 165px; transition:transform 280ms ease }
+[data-state=executing] .rays { transform:rotate(5deg) }
+[data-state=error] .rays { transform:rotate(2.5deg) }
+.flap,.curl { transform-origin:163px 165px }
+.flap { transition:transform 320ms ease-in-out }
+[data-state=executing] .flap { transform:rotate(4deg) }
+[data-state=executing] .curl { transform:rotate(1deg); transition:transform 100ms ease 220ms }
+[data-state=error] .flap { transform:rotate(-2deg) }
+.halo { transform-origin:160px 165px; transition:transform 360ms ease-out }
+[data-state=executing] .halo { transform:scale(1.03) }
+[data-state=error] .flower-05 .disc { transform:translateY(3px) }
+.bloom,.tips { transform-origin:158px 226px }
+[data-state=executing] .bloom { animation:nod 420ms ease-in-out }
+[data-state=executing] .tips { animation:nod 350ms ease-in-out 70ms }
+@keyframes nod { 52% { transform:rotate(3deg) } }
+[data-state=error] .bloom { transform:rotate(3deg) }
+[data-state=complete] svg g { transition:transform 180ms ease-out }
+[data-state=error] svg g { transition:none }
+@media (prefers-reduced-motion:reduce) {
+  [data-state=executing] .bloom { transform:rotate(3deg) }
+  [data-state=interacting] .character { transform:rotate(var(--greeting,3deg)) }
+  [data-state=complete] .eyes { transform:translateY(-1px) }
+}
+#samples { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr)); gap:12px }
+.sample { display:flex; align-items:end; justify-content:space-around; border-radius:10px; padding:12px 4px }
+.sample.light { background:#faf6ef; color:#342738 }
+.sample.dark { background:#27232d; color:#fff7eb }
+.sample figure { margin:0; text-align:center }
+.sample svg { display:block; max-width:100%; height:auto }
+.sample figcaption { font-size:.875rem }
+@media (prefers-reduced-motion:reduce) { [data-state] * { animation:none !important; transition:none !important } }
+@media (max-width:640px) { section { grid-template-columns:1fr; gap:8px } }
+#events { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px }
+#events button, summary { min-height:44px; padding:8px 12px }
+#events button { background:#fff; border:1px solid #7b8d7f; border-radius:6px }
+#events [aria-disabled=true] { color:#62675e; background:transparent; border-style:dashed; cursor:default }
+summary { cursor:pointer }
+summary:focus-visible { outline:3px solid #804717 }
+.sample { flex-wrap:wrap; gap:8px }
+.sample figure { flex:none }
+.sample svg { margin-inline:auto }
+
+#cast { font:inherit; min-height:44px; margin:12px; padding:0 10px }
+
+.flower-07 .tip { transform-origin:160px 240px }
+[data-state=executing] .flower-07 .tip { transform:scaleY(1.05); transition:transform 180ms ease-in-out 0ms }
+[data-state=error] .flower-07 .tip { transform:scale(1.04,.94) }
+.flower-07 .side-l { transform-origin:160px 240px }
+[data-state=executing] .flower-07 .side-l { transform:rotate(2deg); transition:transform 180ms ease-in-out 0ms }
+[data-state=error] .flower-07 .side-l { transform:rotate(-2deg) }
+.flower-07 .side-r { transform-origin:160px 240px }
+[data-state=executing] .flower-07 .side-r { transform:rotate(-2deg); transition:transform 180ms ease-in-out 0ms }
+[data-state=error] .flower-07 .side-r { transform:rotate(2deg) }
+.flower-08 .wave-l { transform-origin:160px 170px }
+[data-state=executing] .flower-08 .wave-l { transform:translateY(-7px); transition:transform 180ms ease-in-out 0ms }
+[data-state=error] .flower-08 .wave-l { transform:none }
+.flower-08 .wave-m { transform-origin:160px 170px }
+[data-state=executing] .flower-08 .wave-m { transform:translateY(-5px); transition:transform 180ms ease-in-out 100ms }
+[data-state=error] .flower-08 .wave-m { transform:none }
+.flower-08 .wave-r { transform-origin:160px 170px }
+[data-state=executing] .flower-08 .wave-r { transform:translateY(-4px); transition:transform 180ms ease-in-out 220ms }
+[data-state=error] .flower-08 .wave-r { transform:translateY(5px) }
+.flower-09 .lower-l { transform-origin:160px 172px }
+[data-state=executing] .flower-09 .lower-l { transform:rotate(4deg); transition:transform 200ms ease-in-out 0ms }
+[data-state=error] .flower-09 .lower-l { transform:rotate(-3deg) }
+.flower-09 .lower-r { transform-origin:160px 172px }
+[data-state=executing] .flower-09 .lower-r { transform:rotate(-4deg); transition:transform 200ms ease-in-out 0ms }
+[data-state=error] .flower-09 .lower-r { transform:rotate(3deg) }
+.flower-09 .upper { transform-origin:160px 172px }
+[data-state=executing] .flower-09 .upper { transform:translateY(-4px); transition:transform 180ms ease-in-out 120ms }
+[data-state=error] .flower-09 .upper { transform:none }
+.flower-10 .form { transform-origin:85px 255px }
+[data-state=executing] .flower-10 .form { transform:rotate(3deg); transition:transform 380ms ease-in-out 0ms }
+[data-state=error] .flower-10 .form { transform:rotate(-3deg) }
+.flower-11 .upper { transform-origin:160px 200px }
+[data-state=executing] .flower-11 .upper { transform:scaleY(.94) translateY(4px); transition:transform 260ms ease-in-out 0ms }
+[data-state=error] .flower-11 .upper { transform:rotate(3deg) }
+.flower-12 .column { transform-origin:181px 155px }
+[data-state=executing] .flower-12 .column { transform:rotate(5deg); transition:transform 160ms ease-in-out 0ms }
+[data-state=error] .flower-12 .column { transform:rotate(9deg) }
+[data-state=executing] .flower-12 .column { animation:point-column 300ms ease-in-out both }
+@keyframes point-column { 0% { transform:none } 53% { transform:rotate(5deg) } 100% { transform:rotate(2deg) } }
+
+.flower-13 .form { transform-origin:140px 239px }
+[data-state=executing] .flower-13 .form { transform:rotate(4deg); transition:transform 340ms ease-in-out 0ms }
+[data-state=error] .flower-13 .form { transform:rotate(-3deg) }
+.flower-14 .outer { transform-origin:160px 166px }
+[data-state=executing] .flower-14 .outer { transform:scale(.96); transition:transform 90ms ease-in-out 0ms }
+[data-state=error] .flower-14 .outer { transform:scale(.95) }
+.flower-14 .middle { transform-origin:160px 166px }
+[data-state=executing] .flower-14 .middle { transform:scale(.95); transition:transform 90ms ease-in-out 90ms }
+[data-state=error] .flower-14 .middle { transform:scale(.93) }
+.flower-14 .inner { transform-origin:160px 166px }
+[data-state=executing] .flower-14 .inner { transform:scale(.94); transition:transform 90ms ease-in-out 180ms }
+[data-state=error] .flower-14 .inner { transform:scale(.9) }
+.flower-15 .fan-l { transform-origin:160px 246px }
+[data-state=executing] .flower-15 .fan-l { transform:rotate(3deg); transition:transform 280ms ease-in-out 0ms }
+[data-state=error] .flower-15 .fan-l { transform:rotate(-3deg) }
+.flower-15 .fan-r { transform-origin:160px 246px }
+[data-state=executing] .flower-15 .fan-r { transform:rotate(-3deg); transition:transform 280ms ease-in-out 0ms }
+[data-state=error] .flower-15 .fan-r { transform:rotate(3deg) }
+.flower-16 .core { transform-origin:135px 220px }
+[data-state=executing] .flower-16 .core { transform:translate(5px,-5px); transition:transform 210ms ease-in-out 0ms }
+[data-state=error] .flower-16 .core { transform:translate(-4px,3px) }
+.flower-17 .dots { transform-origin:160px 226px }
+[data-state=executing] .flower-17 .dots { transform:translateY(-5px); transition:transform 200ms ease-in-out 0ms }
+[data-state=error] .flower-17 .dots { transform:translateY(4px) }
+.flower-17 .cup-l { transform-origin:160px 226px }
+[data-state=executing] .flower-17 .cup-l { transform:rotate(-3deg); transition:transform 120ms ease-in-out 200ms }
+[data-state=error] .flower-17 .cup-l { transform:rotate(2deg) }
+.flower-17 .cup-r { transform-origin:160px 226px }
+[data-state=executing] .flower-17 .cup-r { transform:rotate(3deg); transition:transform 120ms ease-in-out 200ms }
+[data-state=error] .flower-17 .cup-r { transform:rotate(-2deg) }
+.flower-18 .lance { transform-origin:146px 209px }
+[data-state=executing] .flower-18 .lance { transform:translateX(7px); transition:transform 190ms ease-in-out 0ms }
+[data-state=error] .flower-18 .lance { transform:rotate(3deg) }
+.flower-18 .base { transform-origin:146px 209px }
+[data-state=executing] .flower-18 .base { transform:translateX(3px); transition:transform 90ms ease-in-out 190ms }
+[data-state=error] .flower-18 .base { transform:none }
+
+.flower-19 .form { transform-origin:158px 197px }
+[data-state=executing] .flower-19 .form { transform:rotate(-4deg); transition:transform 220ms ease-in-out 0ms }
+[data-state=error] .flower-19 :is(.center,.eyes) { transform:translateY(4px) }
+.flower-20 .bell { transform-origin:160px 103px }
+[data-state=executing] .flower-20 .bell { transform:rotate(-4deg); transition:transform 260ms ease-in-out 0ms }
+[data-state=error] .flower-20 .bell { transform:scale(1.03,.93) }
+.flower-20 .fringe { transform-origin:160px 103px }
+[data-state=executing] .flower-20 .fringe { transform:rotate(-4deg); transition:transform 260ms ease-in-out 90ms }
+[data-state=error] .flower-20 .fringe { transform:translateY(-4px) }
+.flower-21 .band { transform-origin:220px 207px }
+[data-state=executing] .flower-21 .band { transform:translate(-4px,-4px); transition:transform 240ms ease-in-out 0ms }
+[data-state=error] .flower-21 .band { transform:translateY(-6px) }
+.flower-22 .star { transform-origin:160px 163px }
+[data-state=executing] .flower-22 .star { transform:scale(1.03); transition:transform 170ms ease-in-out 0ms }
+[data-state=error] .flower-22 .star { transform:scale(.96) }
+.flower-23 .form { transform-origin:115px 244px }
+[data-state=executing] .flower-23 .form { transform:rotate(4deg); transition:transform 330ms ease-in-out 0ms }
+[data-state=error] .flower-23 .form { transform:rotate(-3deg) }
+.flower-24 .lower-l { transform-origin:160px 171px }
+[data-state=executing] .flower-24 .lower-l { transform:rotate(-4deg); transition:transform 290ms ease-in-out 0ms }
+[data-state=error] .flower-24 .lower-l { transform:rotate(3deg) }
+.flower-24 .lower-r { transform-origin:160px 171px }
+[data-state=executing] .flower-24 .lower-r { transform:rotate(4deg); transition:transform 290ms ease-in-out 0ms }
+[data-state=error] .flower-24 .lower-r { transform:rotate(-3deg) }
+
+[data-state=executing] .flower-19 .form { animation:left-nod 380ms ease-in-out both }
+@keyframes left-nod { 0%,100% { transform:none } 58% { transform:rotate(-4deg) } }
+[data-state=executing] .flower-20 .bell { animation:bell-swing 460ms ease-in-out both }
+[data-state=executing] .flower-20 .fringe { animation:bell-swing 390ms ease-in-out 70ms both }
+@keyframes bell-swing { 0%,100% { transform:none } 42% { transform:rotate(-4deg) } 78% { transform:rotate(2deg) } }
+[data-state=executing] .flower-24 .lower-l { animation:gather-left 390ms ease-out both }
+[data-state=executing] .flower-24 .lower-r { animation:gather-right 390ms ease-out both }
+@keyframes gather-left { 0% { transform:none } 74%,100% { transform:rotate(-4deg) } }
+@keyframes gather-right { 0% { transform:none } 74%,100% { transform:rotate(4deg) } }
+
+/* Motion wrappers preserve the original SVG paths and articulation groups. */
+.motion-gaze { transition:transform 130ms ease-out }
+#pause { min-height:44px; padding:8px 14px; margin-bottom:16px; border:1px solid #7b8d7f; border-radius:6px; background:transparent }
+#pause[aria-pressed=true] { background:#345642; color:white }
+#collection { display:grid; grid-template-columns:repeat(6,1fr); gap:8px }
+#collection a { display:flex; align-items:center; justify-content:center; min-height:48px; padding:8px; border:1px solid #c4d1c2; border-radius:8px; color:inherit; text-decoration:none }
+#collection [aria-current] { background:#345642; color:white }
+#collection a:focus-visible { outline:3px solid #804717; outline-offset:3px }
+[data-motion-paused=true] * { animation-play-state:paused !important; transition:none !important }
+@media(max-width:640px) { #collection { grid-template-columns:repeat(3,1fr) } }
+
+
+.expression-posture { transform-origin:160px 220px }
+.expression-eye { transform-box:fill-box; transform-origin:center }
+#expression { min-height:44px; font:inherit; padding:0 10px }
+.lock { display:block; padding:10px 0 }

@@ -1,0 +1,15 @@
+{
+  "states": {
+    "idle": "Rest",
+    "thinking": "Thinking",
+    "executing": "Executing",
+    "complete": "Complete",
+    "interacting": "Interaction",
+    "error": "Error"
+  },
+  "initial": "idle",
+  "settleMs": {
+    "complete": 1400,
+    "interacting": 850
+  }
+}
