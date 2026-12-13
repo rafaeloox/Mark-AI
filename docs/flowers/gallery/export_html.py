@@ -26,7 +26,8 @@ def bundle():
     assets = json.dumps(dict(catalog=catalog, rigs=rigs, spec=json.loads(read('manifest.json')))).replace('<', r'\u003c')
     controller = '\n'.join(line for line in read('review.js').splitlines()
                            if not line.startswith('import '))
-    script = (read('machine.mjs').replace('export function reduce', 'function reduce') +
+    motion = read('motion.mjs').replace('export const profiles', 'const profiles').replace('export function createMotion', 'function createMotion')
+    script = (motion + '\n' + read('machine.mjs').replace('export function reduce', 'function reduce') +
               '\nconst embedded = ' + assets + ';\nfunction loadCatalog(){ return embedded.catalog; }\n'
               'function loadAssets(entry){ return {spec:embedded.spec,source:embedded.rigs[entry.id]}; }\n' + controller)
     return read('index.html').replace('<link rel="stylesheet" href="review.css">',
@@ -36,3 +37,4 @@ def bundle():
 
 if __name__ == '__main__':
     Path(sys.argv[1]).write_text(bundle())
+

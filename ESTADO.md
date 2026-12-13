@@ -58,3 +58,24 @@ Seis rigs próprios integrados com as cores do ZIP aprovado e articulações do 
 ### Regressão geral · coleção 01–24
 
 Revisão testada: 4e78732. Em docs/flowers/gallery, `node check_machine.mjs` e `python check_browser.py` terminaram com sucesso. Foram 48 percursos aprovados: cada ID de 01 a 24 em Chromium 1280×800 com teclado e 390×844 com toque emulado e movimento reduzido. A verificação percorreu os seis estados, erro/recuperação, repetição e cancelamento, foco visível, rótulo acessível, tamanhos reais e pose de execução estática. Os 24 SVGs têm digests distintos e dois caminhos de olhos por rig. Os olhos claros de 10 e 17 mantêm o contraste original; postura e legenda permanecem disponíveis. Export portátil de 179484 bytes, revisão 5 do mesmo arquivo da Library. Prévia autenticada responde em 3000. Safari em aparelho físico e aprovação visual dos movimentos continuam pendentes.
+
+### Flowers · movimento contínuo dos 24 personagens · 13/12/2026
+
+Base remota conferida em eb31fdf; nova branch feat/flowers-motion-24, sem merge.
+Rafa forneceu os WEBPs individuais, prancha e LEIA-ME; este confirma que nomes
+e animações ainda não estavam definidos. Mantidos os 24 rigs existentes e seus
+digests. Animação nativa SVG/Web Animations, sem dependências: respiração,
+piscadas, olhar limitado ao cursor, gestos por articulação nos seis estados,
+pausa, movimento reduzido e suspensão fora da tela/aba oculta. Comparação com
+Rive e limites registrados no README da galeria. Exportação de 24 SVGs
+transparentes animados e HTML portátil de revisão. Nenhuma alteração no núcleo.
+
+Verificação efetiva: sintaxe Node, redutor, 24 perfis com cancelamento, pausa,
+visibilidade, mudança de preferência e limpeza; pins SHA-256, XML dos 24 SVGs
+exportados e ausência de subrecursos no HTML aprovados. Suíte Python: 138
+testes, 20 erros de permissão de socket, 7 skips. Inicialização do Chrome e
+abertura de arquivo local no navegador de revisão bloqueadas pelo ambiente;
+não foi feita nova validação visual em navegador. Download do logo original
+também bloqueado por DNS; cabeçalho textual, sem símbolo substituto.
+Próxima ação: abrir o HTML entregue em navegador e conferir os 24 movimentos,
+desktop/toque e Safari, antes de aprovação visual ou merge. Cotas desconhecidas.

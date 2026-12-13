@@ -1,5 +1,6 @@
 import { loadCatalog, loadAssets } from './assets.mjs';
 import { reduce } from './machine.mjs';
+import { createMotion } from './motion.mjs';
 
 const stage = document.querySelector('#stage');
 const controls = document.querySelector('#controls');
@@ -31,6 +32,39 @@ async function start() {
   const svg = new DOMParser().parseFromString(source, 'image/svg+xml').documentElement;
   if (svg.localName !== 'svg') throw new Error('Invalid rig');
   document.querySelector('#rig').append(document.importNode(svg, true));
+  const motion = createMotion(document.querySelector('#rig svg'), entry.id);
+  const pause = document.querySelector('#pause');
+  pause.onclick = () => {
+    const paused = pause.getAttribute('aria-pressed') !== 'true';
+    pause.setAttribute('aria-pressed',String(paused));
+    pause.textContent = paused ? 'Resume motion' : 'Pause motion';
+    stage.dataset.motionPaused = String(paused);
+    samples.dataset.motionPaused = String(paused);
+    motion.setPaused(paused);
+    for (const animation of samples.getAnimations({subtree:true})) paused ? animation.pause() : animation.play();
+  };
+  stage.onpointermove = event => {
+    if (event.pointerType === 'touch') return;
+    const bounds = stage.getBoundingClientRect();
+    motion.look((event.clientX - bounds.left) / bounds.width * 6 - 3,
+                (event.clientY - bounds.top) / bounds.height * 4 - 2);
+  };
+  stage.onpointerleave = () => motion.look(0,0);
+  const observer = new IntersectionObserver(entries => motion.setVisible(entries[0].isIntersecting));
+  observer.observe(stage);
+  window.addEventListener('pagehide', event => {
+    if (event.persisted) motion.setVisible(false);
+    else { observer.disconnect(); motion.dispose(); }
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) motion.setVisible(true); });
+  const collection = document.querySelector('#collection');
+  for (const item of catalog) {
+    const link = document.createElement('a');
+    link.href = '?flower=' + item.id;
+    link.textContent = item.name;
+    if (item.id === entry.id) link.setAttribute('aria-current','page');
+    collection.append(link);
+  }
   const samples = document.querySelector('#samples');
   for (const tone of ['light', 'dark']) {
     const panel = document.createElement('div');
@@ -67,6 +101,7 @@ async function start() {
       for (const animation of stage.getAnimations({subtree:true})) animation.currentTime = 0;
     }
     stage.dataset.state = state;
+    motion.setState(state);
     for (const button of controls.children) {
       button.setAttribute('aria-pressed', String(button.value === state));
     }
@@ -102,3 +137,4 @@ async function start() {
   stage.disabled = false;
 }
 start().catch(() => { status.textContent = 'Unable to load character. Reload to retry.'; });
+

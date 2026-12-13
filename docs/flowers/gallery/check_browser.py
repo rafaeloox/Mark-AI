@@ -49,7 +49,8 @@ def check(browser, mobile, reduced, flower):
     event("Continue", "complete")
     page.clock.run_for(1450)
     expect(stage).to_have_attribute("data-state", "idle")
-    page.locator("summary").click()
+    if not page.locator("details").evaluate("el => el.open"):
+        page.locator("summary").click()
     for state in ("thinking", "executing", "complete", "interacting", "error", "idle"):
         control = page.locator(f'button[value="{state}"]')
         control.tap() if mobile else control.click()
@@ -122,3 +123,4 @@ if __name__ == "__main__":
         page.close()
         browser.close()
         server.shutdown()
+
